@@ -1,15 +1,9 @@
 import {mountWindow} from './study-window.js?v=20261225-f1';
-import {mountDiorama} from './diorama.js?v=20261225-f3';
-import {mountCat} from './study-cat.js?v=20261225-p1';
+import {mountDiorama} from './diorama.js?v=pastel1';
+import {mountCat} from './study-cat.js?v=pastel1';
 import {readNotebookArticles} from './notebook-articles.js';
 
 const mobile=document.querySelector('.nav-mobile');
-const seal=document.querySelector('.gilt-title');
-function showSeal(){
-  if(seal.naturalWidth)seal.parentElement.classList.add('engraved');
-}
-if(seal.complete)showSeal();
-else seal.addEventListener('load',showSeal,{once:true});
 document.addEventListener('click',e=>{
   if(!mobile.contains(e.target)||e.target.closest('a'))mobile.open=false;
 });
@@ -22,7 +16,7 @@ const sheets=new Map();
 function loadSheet(name){
   if(!sheets.has(name))sheets.set(name,new Promise((resolve,reject)=>{
     const sheet=document.createElement('link');
-    sheet.rel='stylesheet';sheet.href='css/'+name+'.css?v=20261225-p1';
+    sheet.rel='stylesheet';sheet.href='css/'+name+'.css?v=pastel1';
     sheet.onload=resolve;
     sheet.onerror=()=>{sheets.delete(name);sheet.remove();reject(new Error(name));};
     document.head.append(sheet);
@@ -62,7 +56,7 @@ async function readBook(event){
   busy=true;book.setAttribute('aria-busy','true');
   const card=document.createElement('div');
   card.className='study-link-card';
-  card.innerHTML='<span class="study-link-object">緑の手帖</span><a class="study-link-go" href="blog.html">ブログへ</a><button type="button" class="study-link-close" aria-label="手帖をしまう">×</button>';
+  card.innerHTML='<span class="study-link-object">薄紫の手帖</span><a class="study-link-go" href="blog.html">ブログへ</a><button type="button" class="study-link-close" aria-label="手帖をしまう">×</button>';
   const parking=document.createDocumentFragment();parking.append(card);
   const dismiss=()=>{dismissBook?.();dismissBook=null;card.remove();source.focus({preventScroll:true});};
   card.querySelector('button').onclick=dismiss;

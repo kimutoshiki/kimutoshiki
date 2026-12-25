@@ -43,18 +43,18 @@
   width: 34.5052083%;
   height: 38.4765625%;
   pointer-events: none;
-  --ribbon: #8c3440;
-  --ribbon-light: #b45b52;
-  --ribbon-dark: #581a27;
+  --ribbon: #ea8599;
+  --ribbon-light: #ffbbcc;
+  --ribbon-dark: #c36083;
 }
 #study-cat[data-gift="green"] .cat-detail {
-  --ribbon: #265c4c;
-  --ribbon-light: #518371;
-  --ribbon-dark: #0d3029;
+  --ribbon: #58b9ab;
+  --ribbon-light: #91dfd1;
+  --ribbon-dark: #499f99;
 }
 #study-cat .cat-lids, #study-cat .cat-hairs, #study-cat .cat-gift { visibility: hidden; }
 #study-cat[data-gift] .cat-gift { visibility: visible; }
-[data-light="night"] #study-cat .cat-lids { filter: brightness(.40) saturate(.55); }
+[data-light="night"] #study-cat .cat-lids { filter: brightness(.93); }
 [data-light="night"] #study-cat .cat-hairs { stroke: #a9a299; }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) #study-cat[data-blink] .cat-lids {
@@ -98,7 +98,7 @@
   }
 }
 @keyframes cat-blink {
-  0%, 100% { transform: translateY(-22px); }
+  0%, 100% { transform: translateY(-34px); }
   30%, 53% { transform: translateY(0); }
 }
 @keyframes cat-hair-light {

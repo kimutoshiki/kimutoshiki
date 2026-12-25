@@ -27,7 +27,7 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
   dialog.className='notebook-inspect';dialog.setAttribute('aria-label','ブログの手帖');
   const stage=document.createElement('div');stage.className='notebook-stage';
   canvas.setAttribute('role','img');
-  canvas.setAttribute('aria-label','緑の布張りの手帖。ブログの記事を見開きで読めます。');
+  canvas.setAttribute('aria-label','紙の手帖。ブログの記事を見開きで読めます。');
   stage.append(canvas);
   const tools=document.createElement('div');tools.className='notebook-tools';
   function button(text) {
@@ -95,7 +95,7 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
     stage.dataset.position=target===0?'closed':target===1?'spread':'first';
   }
   function arrived() {
-    canvas.setAttribute('aria-label',target===0?'金の模様が入った緑の布表紙と赤いしおり。':target===1?'ブログの記事を載せた見開き。':'最初のページの覚え書きと、表紙の裏の見返し。');
+    canvas.setAttribute('aria-label',target===0?'手帖の表紙としおり。':target===1?'ブログの記事を載せた見開き。':'最初のページの覚え書きと、表紙の裏の見返し。');
     if(posts.length&&target!==0)canvas.setAttribute('aria-label','ブログの記事を開いた手帖。'+posts[index].title);
     stateText.textContent=target===0?'表紙を閉じました。':'手帖を開きました。';
   }

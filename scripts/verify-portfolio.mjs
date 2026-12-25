@@ -27,6 +27,7 @@ async function checkFile(path){
 }
 for(const file of ['index.html',...links]){
   const page=await text(file);
+  assert.match(page,/js\/paper-press\.js/);
   for(const [,set] of page.matchAll(/\bsrcset="([^"]+)"/g)){
     for(const candidate of set.split(','))await checkFile(candidate.trim().split(/[?\s]/)[0]);
   }
@@ -37,6 +38,8 @@ for(const file of ['index.html',...links]){
   }
   for(const [,module] of page.matchAll(/from ['"](\.\/[^'"]+\.js)/g))await checkFile(module);
 }
+await checkFile('fonts/zen-maru-title.woff2');
+await checkFile('fonts/OFL-ZenMaruGothic.txt');
 const current=html.split('id="recent-entries"')[1].split('</ul>')[0];
 const ready=blog.split('<article class="blog-item"').slice(1).filter(section=>{
   const content=section.split('class="blog-content-inner">')[1].split('</div>')[0].replace(/<[^>]*>/g,'').trim();

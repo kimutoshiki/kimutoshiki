@@ -1,27 +1,72 @@
-/* The spine, index and tailpiece shared by all six leaves. */
-:root{--brass-ink:#efca87;--star-ivory:#fff4de;--star-sheen:linear-gradient(102deg,#997038,#f7d998 30%,#ffeeb9 49%,#be9559 71%,#f1d496)}
+/* The same cut-paper masthead and type scale on all six pages.
+   Zen Maru Gothic, subset of titles only. See fonts/OFL-ZenMaruGothic.txt. */
+@font-face{
+ font-family:"Paper Titles";font-weight:700;font-style:normal;font-display:swap;
+ src:local("Zen Maru Gothic Bold"),url(../fonts/zen-maru-title.woff2) format("woff2")
+}
+:root,body.study-detail{
+ --ink:#263952;--wine:#355675;--wine-dark:#233957;--muted:#4b637b;--forest:#275e62;
+ --brass:#6ba9c5;--rule:#b8d6e1;--line:#c1dbe6;--paper:#fff;--sheet:#fff;
+ --font:"BIZ UDPGothic","BIZ UDPゴシック","Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,"Noto Sans JP","Study Gothic","Study Gothic Reading",sans-serif;
+ --display:"Paper Titles","Zen Maru Gothic","UD Digi Kyokasho NK-B","UD デジタル 教科書体 NK-B",var(--font);
+ --sans:var(--font);--mincho:"UD Digi Kyokasho NK-R","UD デジタル 教科書体 NK-R","BIZ UDPGothic",var(--font);--serif:var(--mincho);
+ --wave:none;--plum:none
+}
+body#top,body.study-detail{background:#fff;color:var(--ink);font-family:var(--font)}
+::selection{color:#173553;background:#c3eff8}
 .mast,.study-detail .site-header{
-  --wine:var(--brass-ink);--rule:#937c55;--line:#786c55;
-  color:var(--star-ivory);border-top:2px solid #b8995b;border-bottom:1px solid #a88a55;
-  background:linear-gradient(101deg,#061421fa,#0b2632f7 58%,#071722fc),url(../images/study/cover-grain.svg) center/160px;
-  box-shadow:0 4px 16px #0007133b,inset 0 -4px 0 #14333b,inset 0 -5px 0 #a0834b59
+  color:#263952;border-top:none;border-bottom:1px solid #d7e6ee;
+  background:#fffefaee;box-shadow:0 3px 0 #cfe4ec5c,0 5px 10px #4465840d;
+  backdrop-filter:blur(16px)
 }
-.mast::before,.study-detail .site-header::before{top:-2px;height:2px}
-.mast .brand,.study-detail .site-header .logo,.study-detail .header-tools :is(.translation-link,.menu-toggle),.mast .nav-mobile summary{color:var(--star-ivory)}
-.study-detail .site-header .logo-copy small,.brand i,.study-detail .site-header .brand-monogram{color:#ffda95}
-.brand i,.study-detail .brand-monogram{text-shadow:0 2px 2px #030e19}
-.brand i::after,.brand-monogram::after{content:'';display:inline-block;width:.24em;height:.31em;vertical-align:top;margin:0 0 0 -.16em;background:#ffda94;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 38%)}
-.study-detail .motion-switch,.mast .toggle-lines{border-color:#bb9c5e}
-.mast .nav-desktop a,.study-detail .site-header #navigation a,.mast .nav-mobile nav a{color:#fff7e5}
-.mast .nav-desktop a:is(:last-child,:hover),.study-detail .site-header #navigation a:is([aria-current],:hover),.study-detail .site-header .header-tools a:hover,.mast .nav-mobile a:hover{color:#ffd992}
-.mast .nav-desktop a::after,.study-detail #navigation a::after{background:var(--star-sheen)}
-.mast :focus-visible,.study-detail .site-header :focus-visible,.personal :focus-visible{outline-color:#ffdf9f}
-@media(max-width:1180px){
-  .study-detail .site-header nav,.mast .nav-mobile nav{background:#0b2531fc;border:1px solid #997946;box-shadow:0 18px 26px #000d1a63;overflow:auto}
-  .study-detail .site-header #navigation a,.mast .nav-mobile a{border-color:#8b744e80}
+.mast::before,.study-detail .site-header::before{content:none}
+.mast .brand,.study-detail .site-header .logo,.study-detail .header-tools :is(.translation-link,.menu-toggle),.mast .nav-mobile summary{color:#263952}
+.mast .brand i,.study-detail .site-header .brand-monogram{color:#325471;font-family:Georgia,serif;text-shadow:1.5px 2px #bee3f2}
+.mast .brand span,.study-detail .site-header .logo-copy{
+  color:#284661;font-family:var(--display);font-weight:700;border-left-color:#bad9e4
 }
-.study-detail .site-footer,.colophon{background:linear-gradient(103deg,#061521f7,#10353cf7,#091825fa),url(../images/study/cover-grain.svg);color:var(--star-ivory);border-top:1px solid #d3b072;box-shadow:inset 0 4px #0c2632,inset 0 5px #e4be7477}
-.site-footer::before,.colophon::before{background:url(../images/study/chapter-sky.svg) 50% 45%/600px auto;opacity:.24;mask-image:none}
-.study-detail .site-footer .footer-logo,.colophon p,.colophon a:hover{color:#ffe0a1}
-@media(max-width:440px){.brand i::after,.brand-monogram::after{display:none}}
-@media(forced-colors:active){.mast a,.study-detail .site-header a{color:LinkText}}
+.study-detail .site-header .logo-copy small{font-family:Arial,sans-serif;font-weight:600;color:#456987;letter-spacing:.14em}
+.study-detail .site-header .motion-switch{background:#e3f5fc;border-color:#b4d7ea;color:#304e70}
+.study-detail .site-header .motion-switch[aria-pressed=true]{background:#def4e8}
+.mast .nav-desktop a,.study-detail .site-header #navigation a,.nav-mobile nav a{color:#284661;font-family:var(--display);font-weight:700}
+.mast .nav-desktop a:hover,.study-detail .site-header #navigation a:is([aria-current],:hover){color:#233a52}
+.mast .nav-desktop a::after,.study-detail .site-header #navigation a::after{
+  height:6px;border-radius:9px;background:#a9def5;bottom:1px
+}
+.study-detail .site-header #navigation a[aria-current]::before{display:none}
+.mast .nav-mobile nav,.study-detail .site-header #navigation.active{background:#fffffe;border-color:#d6e3ed}
+.mast .nav-mobile a,.study-detail .site-header #navigation.active a{border-color:#d2e5ee}
+body .site-header :focus-visible,body .mast :focus-visible,body#top :focus-visible{outline:3px solid #326099;outline-offset:3px}
+body.study-detail .site-footer,.colophon{
+  color:#284661;background:#e7f5fe;border:0;border-top:1px solid #b8deed;box-shadow:inset 0 5px #d6effb
+}
+.site-footer::before,.colophon::before{content:none}
+body.study-detail .site-footer :is(a,.footer-logo,.footer-brand p,.footer-bottom,.footer-col h2),.colophon a,.colophon p{color:#284661;border-color:#aecfdf}
+body.study-detail .site-footer a:hover,.colophon a:hover{color:#17324c}
+body.study-detail .site-footer a:focus-visible{outline-color:#234c82}
+.study-detail main>.return-study{background:#fff;color:#304a69}
+.study-detail main>.return-study a{color:#294969;font-family:var(--display)}
+.study-detail main>.return-study>span{color:#4b637b}
+@media(max-width:420px){.mast .brand span{font-size:clamp(12px,3.92vw,15px);letter-spacing:.005em}}
+@media(max-width:355px){.mast .brand span{padding-left:6px}.mast .brand i{padding-right:7px}}
+/* Fixed, non-interactive layer. Only the small folds and their shadows animate. */
+.paper-pop{display:block;pointer-events:none;position:fixed;z-index:2147483646;top:0;left:0;width:0;height:0}
+.paper-pop i,.paper-pop::before{position:absolute;top:-5px;left:-5px;width:10px;height:12px;pointer-events:none}
+.paper-pop i{
+  --card:#ffadc2;clip-path:polygon(0 18%,100% 0,89% 82%,12% 100%);
+  background:linear-gradient(55deg,#fff5 0 49%,#0001 50% 100%),var(--card);
+  animation:paper-scatter .55s ease-out both
+}
+.paper-pop i:nth-child(3n){--card:#72c7ee;width:9px;height:9px}
+.paper-pop i:nth-child(3n+2){--card:#a5e2ce;animation-duration:.61s}
+.paper-pop i:nth-child(4){--card:#bba6f4}
+.paper-pop i:last-child{--card:#ffd479}
+.paper-pop::before{content:"";border-radius:50%;width:16px;height:16px;top:-8px;left:-8px;box-shadow:0 0 0 1px #fff,0 0 0 2px #82c5ec;animation:paper-ring .36s ease-out both}
+@keyframes paper-ring{to{opacity:0;transform:scale(2.6)}}
+@keyframes paper-scatter{
+ from{transform:translate(0) scale(.18);opacity:1}
+ 65%{opacity:1}
+ to{transform:translate(var(--px),var(--py)) translateY(9px) rotate(var(--turn)) rotateY(52deg) scale(.68);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.paper-pop{display:none}}
+html[data-motion=off] .paper-pop{display:none}

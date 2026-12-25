@@ -77,6 +77,10 @@ async function screen(width,height,js=true) {
     }
     await tap('.cat-touch');
     assert(await page.locator('#study-cat').getAttribute('data-gift'));
+    if(width===320)assert.equal(await page.locator('.paper-pop').count(),0);
+    else await page.waitForSelector('.paper-pop i:nth-child(7)',{state:'attached',timeout:1100});
+    await page.waitForSelector('.paper-pop',{state:'detached'});
+    assert(await page.evaluate(()=>document.fonts.check('700 36px "Paper Titles"','木村紀喜')));
     await tap('#season-open');
     for(const season of ['spring','summer','autumn','winter','auto']){
       await tap('button[value="'+season+'"]');
@@ -90,6 +94,7 @@ async function screen(width,height,js=true) {
     const system=width===320;
     if(!system)await tap('#motion');
     assert.equal(await page.getAttribute('html','data-motion'),'off');
+    await page.waitForSelector('.paper-pop',{state:'detached'});
     if(!system)await tap('#motion');
     await page.keyboard.press('Escape');
     await tap('[data-object=lamp]');

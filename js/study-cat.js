@@ -6,19 +6,17 @@ const detail = `
   <svg class="cat-detail" viewBox="180 630 530 394" aria-hidden="true" focusable="false">
     <defs>
       <clipPath id="study-cat-eyes">
-        <path d="M254.7 898.8Q273 894.4 276 912.8Q255.8 915.3 254.7 898.8ZM300 911Q301 893.3 321 894.6Q321 910.1 300 911Z"/>
+        <ellipse cx="260" cy="907" rx="14.8" ry="13.5"/>
+        <ellipse cx="317" cy="905" rx="14.6" ry="13.4"/>
       </clipPath>
-      <linearGradient id="study-cat-coat" gradientUnits="userSpaceOnUse" x1="254" y1="896" x2="320" y2="900">
-        <stop stop-color="#d6aa7b"/><stop offset=".28" stop-color="#976b45"/>
-        <stop offset=".7" stop-color="#976a41"/><stop offset="1" stop-color="#654328"/>
-      </linearGradient>
+      <linearGradient id="study-cat-coat" x2="0" y2="1"><stop stop-color="#ac866c"/><stop offset="1" stop-color="#f1dfc6"/></linearGradient>
       <linearGradient id="study-cat-cloth">
         <stop stop-color="#2c170f"/><stop offset=".1" stop-color="var(--ribbon-light)"/>
         <stop offset=".4" stop-color="var(--ribbon)"/><stop offset=".85" stop-color="var(--ribbon-dark)"/>
         <stop offset=".97" stop-color="var(--ribbon)"/><stop offset="1" stop-color="#260f0f"/>
       </linearGradient>
       <linearGradient id="study-cat-gold" x1="0" x2=".5" y1="0" y2="1">
-        <stop stop-color="#fff0ba"/><stop offset=".55" stop-color="#efc57d"/><stop offset="1" stop-color="#b47e3e"/>
+        <stop stop-color="#fff9ed"/><stop offset=".55" stop-color="#ffefc2"/><stop offset="1" stop-color="#d49465"/>
       </linearGradient>
       <g id="study-cat-print">
         <path d="M-11 8C-11 5-8 4-6 1C-4-2-3-4 0-4S4-2 6 1C8 4 11 5 11 8C11 14 4 11 0 11S-11 14-11 8Z"/>
@@ -30,20 +28,13 @@ const detail = `
     </defs>
     <g clip-path="url(#study-cat-eyes)">
       <g class="cat-lids">
-        <path fill="url(#study-cat-coat)" d="M252 891H325V915H252Z"/>
-        <path fill="none" stroke="#ffebc3" opacity=".23" stroke-width=".8"
-          d="M254 898l9 7m-5-8 8 7m-5-8 9 10m-4-9 7 8m-5-10 6 8m27 0 7-8m-4 9 8-10m-5 10 10-11m-5 10 8-9m-5 9 8-7"/>
-        <path fill="none" stroke="#2c1a11" stroke-width="2.1" stroke-linecap="round"
-          d="M253 901Q262 911.8 276 908.3M300 906.8Q311 909 322 897"/>
-        <path fill="none" stroke="#fbe1ba" stroke-width=".9" opacity=".55"
-          d="M256 906Q268 913 275 910M302 909Q313 910 319 903"/>
+        <path fill="url(#study-cat-coat)" d="M240 885H335V925H240Z"/>
+        <path d="M246 906Q259 915 274 905M303 904Q317 913 330 903" fill="none" stroke="#533e36" stroke-width="2.2" stroke-linecap="round"/>
       </g>
     </g>
-    <g class="cat-hairs" fill="none" stroke="#fff1ca" stroke-width=".72" stroke-linecap="round">
-      <path class="cat-ear" d="M259 857Q248 844 231 844M257 855Q249 845 240 844M256 857Q239 854 231 860M248 846L241 841"/>
-      <path class="cat-ear-right" d="M306 859Q320 847 334 850M309 857Q324 847 331 844M315 856Q325 851 337 856M313 850L325 843"/>
-      <path class="cat-whiskers" d="M270 936Q242 930 209 940M269 939Q241 941 215 960M271 941Q250 943 232 971"/>
-      <path class="cat-whiskers-right" d="M304 934Q327 924 361 931M305 937Q332 933 370 949M304 939Q328 943 348 963"/>
+    <g class="cat-hairs" fill="none" stroke="#fffef5" stroke-width="2">
+      <path class="cat-whiskers" d="M259 922Q233 912 194 912 M258 926Q223 923 197 935 M258 929Q222 936 205 954"/>
+      <path class="cat-whiskers-right" d="M320 920Q353 907 377 904 M321 924Q349 919 376 922 M318 928Q348 927 373 941"/>
     </g>
     <g class="cat-gift">
       <g fill="url(#study-cat-gold)">
@@ -117,7 +108,7 @@ export function mountCat(container) {
       // A second pat can arrive after the first ribbon has started fading.
       for (const animation of container.getAnimations({ subtree: true })) animation.currentTime = 0;
     }
-    news.textContent = '猫をなでました。小さな足あとをたどると、引き出しに' + (red ? 'えんじ色' : '深緑') + 'の肉球のしおりが掛かっています。';
+    news.textContent = '猫をなでました。小さな足あとをたどると、引き出しに' + (red ? 'さくら色' : 'ミント色') + 'の肉球のしおりが掛かっています。';
     gift = setTimeout(() => {
       delete container.dataset.gift;
       news.textContent = '';

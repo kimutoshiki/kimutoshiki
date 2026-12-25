@@ -35,7 +35,7 @@ export function mountDiorama(){
   const clock=document.getElementById('clock');
   const face=art.querySelector('.clock-face');
   const dust=art.querySelector('.motes');
-  for(let i=0;i<16;i++){
+  for(let i=0;i<5;i++){
     const speck=document.createElement('i');
     speck.style.cssText='left:'+(3+i*17%54)+'%;top:'+(5+i*13%60)+'%;--delay:-'+(i*41%74)/10+'s;--drift:'+(5+i%5)+'s';
     dust.append(speck);
