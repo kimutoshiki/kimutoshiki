@@ -60,7 +60,8 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
   stateText.className='visually-hidden';stateText.setAttribute('role','status');stage.append(stateText);
   const oldOverflow=document.documentElement.style.overflow;
   const controller=new AbortController(), {signal}=controller;
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motion={ get matches(){return preference.matches || document.documentElement.dataset.motion==='off';} };
   const inline=motion.matches ? null : deskNotebook(artwork,pageAtlas);
   let progress=motion.matches?1:0,target=1,frame=0,last=0,alive=true,startDelay=0,w=0,h=0,ratio=1;
   function draw() {
@@ -105,7 +106,7 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
     const dt=last ? Math.max(0,now-last) : 0;last=now;
     if(startDelay>0 && dt<startDelay)startDelay-=dt;
     else {
-      const step=(dt-startDelay)/1860;startDelay=0;
+      const step=(dt-startDelay)/1100;startDelay=0;
       const change=Math.max(-step,Math.min(step,target-progress));
       progress+=change;
       if(Math.abs(target-progress)<.0001)progress=target;
@@ -151,11 +152,11 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
     if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dismiss();
   },{signal});
   const onMotion=()=>aim(target);
-  motion.addEventListener?.('change',onMotion);
+  preference.addEventListener?.('change',onMotion);
   let observer;
   function release() {
     if(!alive)return;
-    alive=false;clearTimeout(flip);controller.abort();motion.removeEventListener?.('change',onMotion);
+    alive=false;clearTimeout(flip);controller.abort();preference.removeEventListener?.('change',onMotion);
     observer?.disconnect();cancelAnimationFrame(frame);
     if(dialog.open)dialog.close();
     if(inline){inline.draw(progress);inline.fold(motion.matches);}

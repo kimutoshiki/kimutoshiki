@@ -3,3 +3,6 @@
 node_modules/
 work/
 /tools/blender/__pycache__/
+# The archived world builder is for offline asset checks only.
+/scene/world.bundle.js*
+/scene/world-chunk-*.js*

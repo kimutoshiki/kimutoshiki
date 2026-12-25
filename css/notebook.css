@@ -72,6 +72,10 @@
   letter-spacing: .075em;
 }
 .is-notebook .study-link-close {
+  width:44px;
+  height:44px;
+  background:transparent;
+  font-size:25px;
   grid-area: 1/2;
   justify-self: end;
   margin-bottom: 7px;

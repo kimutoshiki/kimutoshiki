@@ -1,11 +1,11 @@
-/* Keep the paper controls scoped to the postcard, including inside a tour. */
+/* Keep the paper controls scoped to the postcard, independent of the gallery. */
 .postcard-dialog {
   width:min(910px,94vw); max-width:none; max-height:94dvh; padding:0; margin:auto;
   border:1px solid #d7c6aa; border-radius:12px; background:#fbf6ed; color:#33281e;
   box-shadow:0 24px 70px #17100e77; font-family:var(--sans); overscroll-behavior:contain;
 }
 .postcard-dialog::backdrop { background:#180f0cd6; }
-html:has(.postcard-dialog[open], .study-tour[open]) { overflow:hidden; }
+html:has(.postcard-dialog[open]) { overflow:hidden; }
 .postcard-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:7px 12px 7px 22px; border-bottom:1px solid #d6c7b3; }
 .postcard-head h2 { font:600 22px/1.4 var(--serif); letter-spacing:.06em; margin:0; }
 .postcard-close { width:44px; height:44px; padding:0; border:1px solid #d6c7b3; border-radius:50%; background:none; font:24px/1 var(--sans); }

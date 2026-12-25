@@ -1,0 +1,127 @@
+/* The artwork and this layer share the same 3:2 frame and crop. */
+#study-cat {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#study-cat .cat-touch {
+  position: absolute;
+  left: 20.1%;
+  top: 85.8%;
+  width: 11.4%;
+  height: 28.4%;
+  min-width: 44px;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  border: 0;
+  border-radius: 60% 34% 44% 50%;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+#study-cat .cat-touch:focus-visible {
+  outline: 2px solid #ffe8b8;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px #4c2c18;
+}
+#study-cat .cat-news {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#study-cat .cat-detail {
+  position: absolute;
+  left: 11.71875%;
+  bottom: 0;
+  width: 34.5052083%;
+  height: 38.4765625%;
+  pointer-events: none;
+  --ribbon: #8c3440;
+  --ribbon-light: #b45b52;
+  --ribbon-dark: #581a27;
+}
+#study-cat[data-gift="green"] .cat-detail {
+  --ribbon: #265c4c;
+  --ribbon-light: #518371;
+  --ribbon-dark: #0d3029;
+}
+#study-cat .cat-lids, #study-cat .cat-hairs, #study-cat .cat-gift { visibility: hidden; }
+#study-cat[data-gift] .cat-gift { visibility: visible; }
+[data-light="night"] #study-cat .cat-lids { filter: brightness(.40) saturate(.55); }
+[data-light="night"] #study-cat .cat-hairs { stroke: #a9a299; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) #study-cat[data-blink] .cat-lids {
+    visibility: visible;
+    animation: cat-blink .32s ease-in-out both;
+  }
+  html:not([data-motion="off"]) #study-cat[data-blink="slow"] .cat-lids {
+    animation-duration: .86s;
+  }
+  html:not([data-motion="off"]) #study-cat[data-blink] .cat-hairs {
+    visibility: visible;
+    animation: cat-hair-light .94s ease-out both;
+  }
+  #study-cat .cat-hairs path, #study-cat .cat-bookmark {
+    transform-box: fill-box;
+    transform-origin: 100% 100%;
+  }
+  #study-cat .cat-hairs :is(.cat-ear-right, .cat-whiskers-right) {
+    transform-origin: 0 100%;
+    --flick: -6deg;
+  }
+  html:not([data-motion="off"]) #study-cat[data-blink] .cat-hairs path {
+    animation: cat-flick .72s ease-in-out both;
+  }
+  html:not([data-motion="off"]) #study-cat[data-blink] .cat-hairs .cat-ear-right {
+    animation-delay: .1s;
+  }
+  html:not([data-motion="off"]) #study-cat[data-gift] .cat-gift {
+    animation: cat-gift 4.8s ease-in-out both;
+  }
+  html:not([data-motion="off"]) #study-cat[data-gift] .cat-gift > g:first-child use {
+    animation: cat-footfall .36s var(--step-delay, 0s) ease-out both;
+  }
+  #study-cat .cat-gift > g:first-child use:nth-child(2) { --step-delay: .13s; }
+  #study-cat .cat-gift > g:first-child use:nth-child(3) { --step-delay: .26s; }
+  #study-cat .cat-gift > g:first-child use:nth-child(4) { --step-delay: .39s; }
+  #study-cat .cat-gift > g:first-child use:nth-child(5) { --step-delay: .52s; }
+  html:not([data-motion="off"]) #study-cat[data-gift] .cat-bookmark {
+    transform-origin: 50% 1%;
+    animation: cat-bookmark .88s .7s ease-out both;
+  }
+}
+@keyframes cat-blink {
+  0%, 100% { transform: translateY(-22px); }
+  30%, 53% { transform: translateY(0); }
+}
+@keyframes cat-hair-light {
+  0%, 100% { opacity: 0; }
+  26% { opacity: .56; }
+}
+@keyframes cat-flick {
+  0%, 100% { transform: rotate(0); }
+  24% { transform: rotate(var(--flick, 6deg)); }
+  59% { transform: rotate(calc(-.25 * var(--flick, 6deg))); }
+}
+@keyframes cat-footfall {
+  from { opacity: 0; }
+  65% { opacity: 1; }
+  to { opacity: .78; }
+}
+@keyframes cat-bookmark {
+  from { opacity: 0; transform: rotate(-6deg) scaleY(.08); }
+  37% { opacity: 1; transform: rotate(4deg) scaleY(1); }
+  70% { transform: rotate(-2deg); }
+  to { opacity: 1; transform: rotate(0); }
+}
+@keyframes cat-gift {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}

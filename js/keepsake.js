@@ -17,12 +17,10 @@ try {
 function save(){
   try { localStorage.setItem(storageKey,JSON.stringify([...marks])); persistent=true; }
   catch { persistent=false; }
-  window.dispatchEvent(new Event('travel-stamps'));
 }
-export function visit(key){
+function visit(key){
   if(!marks.has(key)&&sites.some(item=>item[0]===key)) { marks.add(key); save(); }
 }
-export const stampCount=()=>marks.size;
 const serif='"Yu Mincho","Hiragino Mincho ProN","Study Mincho",serif';
 function seal(ctx,site,x,y,size,ink,tilt=0){
   ctx.save();
@@ -39,29 +37,13 @@ function seal(ctx,site,x,y,size,ink,tilt=0){
   ctx.restore();
 }
 const ink=i=>i<2?'#8e3544':'#21615d';
-export function stampStrip(current,choose){
-  const row=document.createElement('div');row.className='stamp-strip';
-  sites.forEach((site,i)=>{
-    const button=document.createElement('button'), icon=document.createElement('canvas');
-    icon.width=icon.height=200;icon.setAttribute('aria-hidden','true');
-    const collected=marks.has(site[0]);
-    seal(icon.getContext('2d'),site,100,100,194,collected?ink(i):'#8b8176',collected?(i%2?.08:-.08):0);
-    button.type='button';button.append(icon);button.dataset.visited=String(collected);
-    button.setAttribute('aria-pressed',String(current===site[0]));
-    button.setAttribute('aria-label',site[1]+(collected?'（記念印あり）':'（未取得）'));
-    button.title=site[1];button.addEventListener('click',()=>choose(i));row.append(button);
-  });
-  return row;
-}
-
 function stampDate(date){
   return new Intl.DateTimeFormat('en-GB',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Tokyo'})
     .format(date).split('/').reverse().join('.');
 }
-export function openPostcard(source,key,region){
+export function openPostcard(source,key,frame){
   const site=sites.find(s=>s[0]===key);
-  const place=site?.[1]||(region==='karatsu'?'唐津':'早稲田');
-  const area=site?.[2]||(region==='karatsu'?'KARATSU':'WASEDA');
+  const place=site[1],area=site[2];
   const date=stampDate(new Date());
   const shot=document.createElement('canvas');
   const w=source.naturalWidth||source.width,h=source.naturalHeight||source.height;
@@ -70,10 +52,11 @@ export function openPostcard(source,key,region){
   shot.width=Math.round(w*scale);shot.height=Math.round(h*scale);
   const photo=shot.getContext('2d',{alpha:false});
   photo.imageSmoothingQuality='high';photo.drawImage(source,0,0,shot.width,shot.height);
+  if(frame)photo.drawImage(frame,0,0,shot.width,shot.height);
   visit(key);
   const dialog=document.createElement('dialog');
   dialog.className='postcard-dialog';dialog.setAttribute('aria-labelledby','postcard-title');
-  dialog.innerHTML=`<div class="postcard-head"><h2 id="postcard-title">散策の絵葉書</h2><button type="button" class="postcard-close" autofocus aria-label="絵葉書を閉じる">×</button></div>
+  dialog.innerHTML=`<div class="postcard-head"><h2 id="postcard-title">風景の絵葉書</h2><button type="button" class="postcard-close" autofocus aria-label="絵葉書を閉じる">×</button></div>
     <div class="postcard-body"><div class="postcard-mat"><canvas class="postcard-print" role="img"></canvas></div>
     <div class="postcard-options"><div class="postcard-place"></div><p class="stamp-note" role="status"></p><div class="postcard-stamps"></div>
     <label class="postcard-message">ひとこと<input type="text" maxlength="26" autocomplete="off" placeholder="自由に書き込めます"></label>

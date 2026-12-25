@@ -6,7 +6,7 @@
 <title>木村紀喜のホームページ</title>
 <meta name="description" content="佐賀県唐津市出身。早稲田大学で小学校教育の研究と実践に取り組む木村紀喜のホームページ。プロフィール、研究・活動、ブログ、写真を紹介します。">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#221a15">
+<meta name="theme-color" content="#f9f4ea">
 <link rel="canonical" href="https://kimutoshiki.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
@@ -23,155 +23,126 @@
 <link rel="alternate icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/site-fonts.css?v=20261118-fieldwalk"/>
-<link rel="stylesheet" href="css/world.css?v=20261118-study2">
-<link rel="stylesheet" href="css/study-display.css?v=20261225-1">
-<link rel="stylesheet" href="css/notebook.css?v=20261225-1">
-<link rel="stylesheet" href="css/keepsake.css?v=20261225-1">
+<link rel="stylesheet" href="css/portfolio.css?v=20261225-p1">
+<link rel="stylesheet" href="css/study-cat.css?v=20261225-p1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kimutoshiki.com/#website","url":"https://kimutoshiki.com/","name":"木村紀喜のホームページ","alternateName":["木村紀喜","Toshiki Kimura"],"inLanguage":"ja","publisher":{"@id":"https://kimutoshiki.com/#person"}},{"@type":"Person","@id":"https://kimutoshiki.com/#person","name":"木村紀喜","alternateName":["木村 紀喜","Toshiki Kimura"],"url":"https://kimutoshiki.com/","description":"早稲田大学教職大学院で小学校教育、授業づくり、生成AIの教育利用を研究。佐賀県唐津市出身。","sameAs":["https://github.com/kimutoshiki"]}]}</script>
 </head>
-<body>
-<a class="skip-link" href="#home-menu">ページを選ぶ</a>
-<main class="world" id="main" data-display-mode="2d">
-<header class="world-header">
-  <a class="world-mark" href="./" aria-label="木村紀喜のホームページ"><span aria-hidden="true" class="monogram">tk<span>.</span></span><span class="wordmark"><span>木村 紀喜</span><span class="wordmark-detail">のホームページ</span></span></a>
-  <nav class="world-nav" id="walking-navigation" aria-label="ページ">
-<a href="profile.html">プロフィール</a>
-<a href="research.html">研究・活動</a>
-<a href="blog.html">ブログ</a>
-<a href="photos.html">写真</a>
-<a href="contact.html">お問い合わせ</a>
-</nav>
-  <div class="header-tools">
-    <div class="home-clock"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.4"/><path d="M12 7v5l3.6 2"/></svg><span>日本時間</span><time id="world-clock" aria-label="現在の日本時間">--:--</time><span id="world-time-phase"></span></div>
-    <div class="study-switch" id="study-display-switch" role="group" aria-label="書斎の表示">
-      <button id="study-mode-2d" data-study-mode="2d" type="button" aria-pressed="true" aria-controls="study-artwork" aria-label="2Dの書斎を表示"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="m4 16 5.5-5 3.8 3 3.5-4 4 4.5"/><circle cx="15" cy="8.8" r="1"/></svg>2D</button>
-      <button id="study-mode-3d" data-study-mode="3d" type="button" aria-pressed="false" aria-controls="world-canvas" aria-label="3Dの書斎を表示"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 2.5 8.6 5v9l-8.6 5-8.6-5v-9zm-8 5.2 8 4.6 8-4.6M12 12.3v8.8"/></svg>3D</button>
-    </div>
-    <a class="mobile-menu-shortcut" href="#home-menu">メニュー <span aria-hidden="true">↓</span></a>
-    <button class="seat-return" id="world-seat" type="button" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 6.4 5.4 10m0 0 3.6 3.6M5.4 10h9A4.6 4.6 0 0 1 19 14.6v1.2"/></svg><span>席に戻る</span></button>
+<body id="top">
+<a class="skip-link" href="#main">本文へ</a>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="brand" href="./"><i aria-hidden="true">tk.</i><span>木村紀喜のホームページ</span></a>
+    <nav class="nav-desktop" id="home-menu" aria-label="メインメニュー">
+      <a href="profile.html">プロフィール</a>
+      <a href="research.html">研究・活動</a>
+      <a href="blog.html">ブログ</a>
+      <a href="photos.html">写真</a>
+      <a href="contact.html">お問い合わせ</a>
+    </nav>
+    <details class="nav-mobile">
+      <summary>メニュー<span class="toggle-lines" aria-hidden="true"></span></summary>
+      <nav aria-label="メインメニュー">
+        <a href="profile.html">プロフィール</a>
+      <a href="research.html">研究・活動</a>
+      <a href="blog.html">ブログ</a>
+      <a href="photos.html">写真</a>
+      <a href="contact.html">お問い合わせ</a>
+        <a href="#memories">思い出の地図</a><a href="#architecture">早稲田と唐津の風景</a>
+      </nav>
+    </details>
   </div>
 </header>
-<section class="home-studio" aria-label="書斎と散策">
-  <div class="studio-heading">
-    <h1 id="world-title">書斎</h1>
-    <p class="art-hint">机の番号を選ぶ</p>
-    <p class="look-hint"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/></svg><span>ドラッグで見回す</span></p>
-  </div>
-  <button type="button" class="study-light" id="study-light" hidden>
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-    <span>光を変える</span>
-  </button>
-  <div class="desk-view">
-    <div class="study-illustration" id="study-artwork">
-      <img class="study-image" id="study-image" src="images/study/study-960.webp?v=portrait2"
-           srcset="images/study/study-640.webp?v=portrait2 640w, images/study/study-960.webp?v=portrait2 960w, images/study/study-1200.webp?v=portrait2 1200w, images/study/study-1536.webp?v=portrait2 1536w"
-           sizes="(max-width: 640px) 640px, (max-width: 790px) max(100vw, 105svh), max(100vw, 150svh)"
-           width="1536" height="1024" fetchpriority="high" decoding="async" alt="窓から光が差し込む書斎。木の机に早稲田の時計塔と大隈重信像、唐津城の模型、緑のノート、封筒が並ぶ。">
-      <span class="illustrated-nameplate" aria-hidden="true">木村 紀喜</span>
-      <nav class="study-pins" aria-label="机の小物から各ページへ">
-        <a href="profile.html" class="study-pin" data-illustration-link="profile" data-study-link="profile" aria-label="銅製の大隈重信像からプロフィールへ" title="銅製の大隈重信像 · プロフィール"><span class="pin-dot" aria-hidden="true">1</span><span class="pin-label">プロフィール</span></a>
-        <a href="research.html" class="study-pin" data-illustration-link="research" data-study-link="research" aria-label="大隈講堂の時計塔から研究・活動へ" title="大隈講堂の時計塔 · 研究・活動"><span class="pin-dot" aria-hidden="true">2</span><span class="pin-label">研究・活動</span></a>
-        <a href="blog.html" class="study-pin" data-illustration-link="blog" data-study-link="blog" aria-label="緑のノートからブログへ" title="緑のノート · ブログ"><span class="pin-dot" aria-hidden="true">3</span><span class="pin-label">ブログ</span></a>
-        <a href="photos.html" class="study-pin" data-illustration-link="photos" data-study-link="photos" aria-label="唐津城の模型から写真へ" title="唐津城の模型 · 写真"><span class="pin-dot" aria-hidden="true">4</span><span class="pin-label">写真</span></a>
-        <a href="contact.html" class="study-pin" data-illustration-link="contact" data-study-link="contact" aria-label="赤い封蝋の付いた封筒からお問い合わせへ" title="赤い封蝋の付いた封筒 · お問い合わせ"><span class="pin-dot" aria-hidden="true">5</span><span class="pin-label">お問い合わせ</span></a>
-      </nav>
-    </div>
-    <div class="world-stage" aria-hidden="true"><picture class="world-poster" hidden>
-<source media="(max-width:650px)" data-srcset="images/world/seated-day-mobile.webp">
-<img data-src="images/world/seated-day.webp" width="1400" height="1100" alt="" decoding="async">
-</picture>
-</div>
-    <canvas class="world-canvas" id="world-canvas" tabindex="-1" aria-hidden="true" aria-label="木村紀喜の書斎。机の小物を押すと動きます。席を立つと早稲田と唐津をモチーフにした風景を自由に歩けます。" aria-describedby="world-prop-feedback seated-keyboard-guide world-help"></canvas>
-    <p class="keyboard-guide" id="seated-keyboard-guide">矢印キーで見回す・＋／−でズーム</p>
-  </div>
-  <div class="home-entry" id="home-entry">
-    <p class="study-mode-status" id="study-mode-status" role="status"></p>
-    <div class="desk-controls">
-      <p class="desk-prompt" id="world-prop-feedback" role="status">小物をクリックすると動きます。</p>
-      <div class="prop-actions" role="group" aria-label="机の小物を動かす">
-        <button type="button" id="world-prop-notebook" data-desk-action="notebook" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M5 3.5h13a1.5 1.5 0 0 1 1.5 1.5v15.5H6.3A2.3 2.3 0 0 1 4 18.2V5a1.5 1.5 0 0 1 1-1.5zM8 3.5v14M4 18.5c0-1.1.8-1.7 2-1.7h13.5M11 8h5"/></svg>ノート</button>
-        <button type="button" id="world-prop-lamp" data-desk-action="lamp" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 12.8l4.6-8.6 6.7 2.2.8 7.8zM13 14.1l1.1 5.7M9 20h9"/></svg>ライト</button>
-        <button type="button" id="world-prop-letter" data-desk-action="letter" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 6h18v13H3zM3 6l9 7 9-7"/></svg>封筒</button>
-        <button type="button" id="world-prop-drawer" data-desk-action="drawer" aria-pressed="false" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 8l2-3.5h14L21 8v12H3zM3 8h18M3 14h18M10 10.8h4M10 16.8h4"/></svg>引き出し</button>
+<main id="main">
+  <section class="opening" aria-labelledby="name">
+    <div class="personal">
+      <div class="personal-inner">
+        <img class="frontispiece" src="images/study/skyline.svg" alt="" width="268" height="67">
+        <h1 id="name">木村 紀喜</h1>
+        <p class="latin-name" lang="en">Toshiki Kimura</p>
+        <p class="bio">佐賀県唐津市出身。<br>早稲田大学で小学校教育の<span>研究と実践に取り組んでいます。</span></p>
+        <div class="entry-links"><a class="primary" href="profile.html">プロフィール <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a><a class="border-link" href="research.html">研究・活動 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
       </div>
     </div>
-    <div class="stand-wrap">
-      <button type="button" id="world-stand"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 20V4h9v16M2 20h13M10.5 12H21m-4.3-4.3L21 12l-4.3 4.3"/></svg><span class="stand-copy"><span id="world-stand-label">外をのぞいてみる</span><small>早稲田と唐津の4か所</small></span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+    <div class="still" role="group" aria-label="書斎の小物からページを開く">
+      <div id="study-artwork">
+        <img class="study-image" id="study-image" src="images/study/study-960.webp?v=portrait2"
+          srcset="images/study/study-640.webp?v=portrait2 640w, images/study/study-960.webp?v=portrait2 960w, images/study/study-1200.webp?v=portrait2 1200w, images/study/study-1536.webp?v=portrait2 1536w"
+          sizes="(max-width: 840px) 100vw, (min-width: 2000px) 1280px, 64vw"
+          width="1536" height="1024" fetchpriority="high" alt="木の机に大隈講堂、大隈重信像、唐津城、旧唐津銀行の模型と緑の手帖。足元には猫が一匹。">
+        <div class="window-weather" aria-hidden="true"></div>
+        <div class="sunlight" aria-hidden="true"></div>
+        <span class="nameplate" aria-hidden="true">木村 紀喜</span>
+        <a href="profile.html" class="desk-sign" aria-label="木村 紀喜のプロフィール"></a>
+        <a class="desk-object" data-object="profile" href="profile.html" aria-label="大隈重信像からプロフィール"><span>プロフィール</span></a>
+        <a class="desk-object" data-object="research" href="research.html" aria-label="大隈講堂から研究・活動"><span>研究・活動</span></a>
+        <a class="desk-object" data-object="photos" href="photos.html" aria-label="唐津城から写真"><span>写真</span></a>
+        <a class="desk-object" data-object="bank" href="#architecture" aria-label="旧唐津銀行から早稲田と唐津の風景"><span>早稲田と唐津の風景</span></a>
+        <a class="desk-object" data-object="blog" href="blog.html" aria-label="机の上の緑の手帖を開く"><span>手帖を開く</span></a>
+        <a class="desk-object" data-object="contact" href="contact.html" aria-label="封筒からお問い合わせ"><span>お問い合わせ</span></a>
+        <button type="button" class="desk-object" data-object="lamp" hidden aria-label="卓上ランプで書斎の光を変える"><span>光を変える</span></button>
+        <div id="study-cat"></div>
+      </div>
+      <div class="desk-tools" hidden>
+        <button type="button" id="book-open" aria-label="ブログの手帖を開く"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>手帖を開く</button>
+        <button type="button" id="season-open" aria-controls="preferences" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 17h11m4 0h3"/><circle cx="11" cy="6" r="2.4"/><circle cx="16" cy="17" r="2.4"/></svg><span>書斎の光</span></button>
+      </div>
+      <div id="preferences" hidden role="group" aria-label="書斎の設定">
+        <div class="prefs-title">書斎のしつらえ <button type="button" id="prefs-close" aria-label="設定を閉じる">×</button></div>
+        <fieldset data-pref="season"><legend>季節</legend>
+          <button type="button" value="auto">自動</button><button type="button" value="spring">春</button><button type="button" value="summer">夏</button><button type="button" value="autumn">秋</button><button type="button" value="winter">冬</button>
+        </fieldset>
+        <fieldset data-pref="light"><legend>光</legend>
+          <button type="button" value="auto">自動</button><button type="button" value="day">昼</button><button type="button" value="dusk">夕暮れ</button><button type="button" value="night">夜</button>
+        </fieldset>
+        <div class="jst">日本時間 <time id="clock"></time><button type="button" id="motion" aria-pressed="false">動きを抑える</button></div>
+      </div>
     </div>
-    <p class="home-entry-note" id="world-entry-note" hidden>3Dの書斎を読み込んでいます…</p>
+  </section>
+  <div class="folio">
+    <div class="current">
+      <section aria-labelledby="posts-title">
+        <div class="section-line"><h2 id="posts-title">新しい記事</h2><a href="blog.html">ブログ一覧 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
+        <ul id="recent-entries">
+          <li><a href="blog.html#post-20260615-8"><time datetime="2026-06-15">2026.06.15</time><span>活動</span><strong>生成AIリテラシー検定（2026年1月）を受験しました。</strong></a></li>
+          <li><a href="blog.html#post-20260526-10"><time datetime="2026-05-26">2026.05.26</time><span>思考</span><strong>生成AIによって出力された情報の鵜呑みについて</strong></a></li>
+          <li><a href="blog.html#post-20260525-11"><time datetime="2026-05-25">2026.05.25</time><span>お知らせ</span><strong>ITパスポート試験に合格しました。</strong></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="pictures-title">
+        <div class="section-line"><h2 id="pictures-title">写真帖</h2><a href="photos.html">写真一覧 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="print-strip">
+          <a href="photos.html#photo-waseda-night"><figure><img loading="lazy" decoding="async" src="images/journeys/waseda-night-thumb.webp" alt="夜の大隈講堂と大隈重信像" width="320" height="320"><figcaption>早稲田</figcaption></figure></a>
+          <a href="photos.html#photo-kyukeisha-karatsu"><figure><img loading="lazy" decoding="async" src="images/journeys/kyukeisha-karatsu-thumb.webp" alt="東京唐津くんち" width="320" height="320"><figcaption>久敬社</figcaption></figure></a>
+          <a href="photos.html#photo-paris-blue-hour"><figure><img loading="lazy" decoding="async" src="images/journeys/paris-blue-hour-thumb.webp" alt="エッフェル塔からの夜景" width="320" height="320"><figcaption>パリ</figcaption></figure></a>
+        </div>
+        <div class="folio-links"><a href="#memories">思い出の地図 <span aria-hidden="true">↓</span></a><a href="#architecture">早稲田と唐津の風景 <span aria-hidden="true">↓</span></a></div>
+      </section>
+    </div>
+    <section id="memories" class="feature" aria-labelledby="memory-title">
+      <div class="section-line"><h2 id="memory-title">思い出の地図</h2><a href="photos.html">写真一覧 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
+      <div id="memory-map"><p class="static-fallback"><a href="photos.html">地名から写真を探す</a></p></div>
+    </section>
+    <section id="architecture" class="feature" aria-labelledby="architecture-title">
+      <div class="section-line"><h2 id="architecture-title">早稲田と唐津の風景</h2>
+        <div id="corners" role="group" aria-label="風景と絵葉書の季節飾り" hidden><span>季節飾り</span>
+          <button type="button" value="" aria-pressed="true">なし</button>
+          <button type="button" value="spring" aria-label="春の桜" aria-pressed="false">春</button>
+          <button type="button" value="summer" aria-label="夏の青葉" aria-pressed="false">夏</button>
+          <button type="button" value="autumn" aria-label="秋の紅葉" aria-pressed="false">秋</button>
+          <button type="button" value="winter" aria-label="冬の雪" aria-pressed="false">冬</button>
+        </div>
+      </div>
+      <div id="architecture-view"><p class="static-fallback"><a href="images/outdoors/okuma-auditorium-1536.webp">大隈講堂</a>　<a href="images/outdoors/okuma-statue-1536.webp">大隈重信像</a>　<a href="images/outdoors/karatsu-castle-1536.webp">唐津城</a>　<a href="images/outdoors/karatsu-bank-1536.webp">旧唐津銀行</a></p></div>
+    </section>
   </div>
-</section>
-<section class="home-panel" id="home-panel" aria-label="プロフィールとメニュー">
-  <div class="home-intro" id="home-intro">
-    <h2>木村 紀喜</h2>
-    <p class="name-en" lang="en">Toshiki Kimura</p>
-    <p class="bio">佐賀県唐津市出身。早稲田大学で小学校教育の研究と実践に取り組んでいます。</p>
-  </div>
-  <nav class="home-menu" id="home-menu" tabindex="-1" aria-label="各ページへ">
-    <a href="profile.html" data-study-link="profile"><span class="menu-symbol" aria-hidden="true">1</span><span class="menu-text">プロフィール<small>大隈重信像</small></span><span class="menu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-<a href="research.html" data-study-link="research"><span class="menu-symbol" aria-hidden="true">2</span><span class="menu-text">研究・活動<small>大隈講堂の時計塔</small></span><span class="menu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-<a href="blog.html" data-study-link="blog"><span class="menu-symbol" aria-hidden="true">3</span><span class="menu-text">ブログ<small>緑のノート</small></span><span class="menu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-<a href="photos.html" data-study-link="photos"><span class="menu-symbol" aria-hidden="true">4</span><span class="menu-text">写真<small>唐津城</small></span><span class="menu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-<a href="contact.html" data-study-link="contact"><span class="menu-symbol" aria-hidden="true">5</span><span class="menu-text">お問い合わせ<small>封筒</small></span><span class="menu-arrow"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-  </nav>
-  <div class="home-memories" aria-label="掲載写真">
-    <a href="photos.html"><img src="images/home/waseda.webp" width="320" height="240" alt="" decoding="async" loading="lazy"><span>早稲田</span></a>
-    <a href="blog.html"><img src="images/home/kyukeisha.webp" width="320" height="180" alt="" decoding="async" loading="lazy"><span>東京唐津くんち・久敬社</span></a>
-  </div>
-</section>
-<div class="world-location"><span class="location-dot" aria-hidden="true"></span><span id="world-location-name">書斎</span></div>
-<button type="button" id="walk-camera" hidden>
-  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
-  絵葉書<span class="camera-count"></span>
-</button>
-<aside class="world-caption" id="world-caption" aria-label="行き先" hidden>
-  <p id="world-caption-name"></p>
-  <a id="world-caption-link" href="profile.html">関連するページへ <span aria-hidden="true">↗</span></a>
-</aside>
-<footer class="world-footer">
-<div class="world-live-controls" id="world-live-controls" hidden>
-<div class="world-walkpad" id="world-walkpad" role="group" aria-label="歩く方向">
-<button type="button" data-walk="forward" aria-label="前へ歩く">↑</button>
-<button type="button" data-walk="left" aria-label="左へ歩く">←</button>
-<button type="button" data-walk="back" aria-label="後ろへ歩く">↓</button>
-<button type="button" data-walk="right" aria-label="右へ歩く">→</button>
-<span>歩く</span>
-</div>
-<div class="world-controlbar">
-<button class="world-travel" id="world-travel" type="button" disabled><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 17V3h9v14M3 17h10M10 10h7m-3-3 3 3-3 3"/></svg><span id="world-travel-label">外へ歩く</span></button>
-<details class="world-places" id="world-places">
-<summary><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m12.7 7.3-1.4 4-4 1.4 1.4-4z"/></svg>行き先<span class="summary-plus" aria-hidden="true">＋</span></summary>
-<div class="places-panel">
-<p class="places-heading">行き先</p>
-<div class="place-row"><button type="button" data-world-focus="landmark-karatsu-castle" disabled><span>唐津城</span><small>佐賀県唐津市</small></button><a href="photos.html" aria-label="写真のページへ">↗</a></div>
-<div class="place-row"><button type="button" data-world-focus="landmark-karatsu-bank" disabled><span>旧唐津銀行</span><small>佐賀県唐津市</small></button><a href="blog.html" aria-label="ブログのページへ">↗</a></div>
-<div class="place-row"><button type="button" data-world-focus="landmark-okuma-auditorium" disabled><span>大隈講堂</span><small>早稲田大学</small></button><a href="research.html" aria-label="研究・活動のページへ">↗</a></div>
-<div class="place-row"><button type="button" data-world-focus="landmark-okuma-statue" disabled><span>大隈重信像</span><small>早稲田大学</small></button><a href="profile.html" aria-label="プロフィールのページへ">↗</a></div>
-<div class="place-row place-cat"><button type="button" data-world-focus="cat" disabled><span>書斎の猫</span><small>猫のそばに戻る</small></button><span class="cat-paw" aria-hidden="true">⌾</span></div>
-<p class="places-hint" id="world-retry-row" hidden>建物を読み込めませんでした。<button type="button" id="world-retry">建物を再読み込み</button></p>
-<p class="places-hint">近くへは歩いて移動し、遠くへは景色が切り替わります。歩いている途中でも止まれます。</p>
-</div>
-</details>
-<details class="world-settings" id="world-settings">
-<summary aria-label="操作と設定"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14M7 3v4M13 8v4M8 13v4"/></svg><span class="settings-label">操作と設定</span></summary>
-<div class="settings-panel">
-<p class="places-heading">操作と設定</p>
-<p class="world-help" id="world-help" hidden>ドラッグで見回す<br><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> または矢印キーで歩く<br><kbd>Q</kbd><kbd>E</kbd> で左右を向く・<kbd>R</kbd><kbd>F</kbd> で上下を見る<br>画面の矢印を押し続けても歩けます。<br><kbd>Esc</kbd>で移動を止めます。</p>
-<button class="setting-row" id="world-motion" type="button" aria-pressed="false"><span>風景と猫の動き</span><span id="world-motion-label">動いています</span></button>
-<button class="setting-row" id="world-lighting" type="button"><span>部屋と屋外の光</span><span id="world-lighting-label">現在の時刻</span></button>
-<button class="setting-row" id="world-reset" type="button"><span>書斎に戻る</span><span aria-hidden="true">↩</span></button>
-</div>
-</details>
-
-</div>
-<p class="world-gesture-hint">ドラッグで見回す <span>·</span> 矢印キーで歩く</p>
-</div>
-</footer>
-<p class="visually-hidden" id="world-status" role="status" aria-live="polite"></p>
-<noscript><style>.home-clock,.home-entry,.study-switch,.look-hint{display:none!important}</style></noscript>
 </main>
-<script src="js/world-ui.js?v=20261225-1" defer></script>
-<script type="module" src="js/study-links.js?v=20261225-1"></script>
-<script type="module" src="js/study-extras.js?v=20261225-1"></script>
+<footer class="colophon">
+  <div><p>© Toshiki Kimura</p><nav aria-label="ページ末尾"><a href="profile.html">プロフィール</a>
+      <a href="research.html">研究・活動</a>
+      <a href="blog.html">ブログ</a>
+      <a href="photos.html">写真</a>
+      <a href="contact.html">お問い合わせ</a></nav><a href="#top">上へ ↑</a></div>
+</footer>
+<script type="module" src="js/portfolio.js?v=20261225-p1"></script>
 </body>
 </html>

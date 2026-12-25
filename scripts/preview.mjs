@@ -13,12 +13,7 @@ createServer(async (req, res) => {
     const file = resolve(root, '.' + pathname);
     if (!(file === root || file.startsWith(root + sep)) || pathname.split('/').some(p=>p.startsWith('.'))) { res.writeHead(403); res.end(); return; }
     const path = (await stat(file)).isDirectory() ? resolve(file, 'index.html') : file;
-    let data = await readFile(path);
-    // Opt-in local measurement; production HTML never loads the GL wrappers.
-    if (args.includes('--performance') && requestUrl.searchParams.get('performance') === '1' && path === resolve(root, 'index.html')) {
-      data = data.toString().replace(/<script src="js\/study-ui\.js[^\"]*" defer>\s*<\/script>/,
-        '<script type="module" src="scripts/performance-audit.js"></script>');
-    }
+    const data = await readFile(path);
     res.writeHead(200, {'Content-Type':mime[extname(path)] || 'application/octet-stream','Cache-Control':'no-store'});
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch { res.writeHead(404); res.end('Not found'); }

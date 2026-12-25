@@ -1,6 +1,5 @@
 // Article titles, dates and excerpts come from the same page visitors will read.
-// The GLB surface and the accessible reader share one in-flight request, even
-// when the rendering module was compiled into its own code-split bundle.
+// The front page, notebook and map share one request for the published entries.
 const articleCache=Symbol.for("kimutoshiki.study.notebookArticles");
 export function readNotebookArticles(){
   if(!document[articleCache])document[articleCache]=fetch('blog.html',{credentials:'same-origin',cache:'no-cache'}).then(async response=>{

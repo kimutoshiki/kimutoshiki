@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {readFile,access} from 'node:fs/promises';
+import {PHOTO_CATALOG} from '../scene/photo-catalog.js';
+const base=new URL('../',import.meta.url);
+const text=file=>readFile(new URL(file,base),'utf8');
+const html=await text('index.html');
+const blog=await text('blog.html');
+const links=['profile','research','blog','photos','contact'].map(k=>k+'.html');
+const nav=html.match(/<nav\b[^>]*id="home-menu"[^>]*>([\s\S]+?)<\/nav>/)[1];
+assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),links);
+assert.match(html,/<h1 id="name">木村 紀喜<\/h1>/);
+assert.match(html,/class="nameplate"[^>]*>木村 紀喜</);
+const seen=new Set();
+async function checkFile(path){
+  if(seen.has(path))return;
+  seen.add(path);
+  assert.doesNotMatch(path,/world[-.]|study-tour|three\.|software-world|\.glb|\.gltf|\.wasm/i);
+  const url=new URL(path,base);
+  await access(url);
+  if(!path.endsWith('.js'))return;
+  const js=await text(path);
+  for(const [,module] of js.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*)['"](\.{1,2}\/[^'"]+)/g)){
+    const name=new URL(module.split('?')[0],url).href.slice(base.href.length);
+    await checkFile(name);
+  }
+}
+for(const file of ['index.html',...links]){
+  const page=await text(file);
+  assert.doesNotMatch(page,/world-canvas|data-walk=|3Dの書斎|席を立つ|席に戻る|world-stand|world-nav|study-mode-3d/i);
+  for(const [,resource] of page.matchAll(/\b(?:href|src)="([^"?#]+)[^"]*"/g)){
+    if(resource.startsWith('/')||resource.includes(':'))continue;
+    await checkFile(resource);
+  }
+  for(const [,module] of page.matchAll(/from ['"](\.\/[^'"]+\.js)/g))await checkFile(module);
+}
+const current=html.split('id="recent-entries"')[1].split('</ul>')[0];
+const ready=blog.split('<article class="blog-item"').slice(1).filter(section=>{
+  const content=section.split('class="blog-content-inner">')[1].split('</div>')[0].replace(/<[^>]*>/g,'').trim();
+  return content&&!/^(本文は)?準備中[。.!！…\s]*$/.test(content);
+});
+for(const post of ready.slice(0,3)){
+  const title=post.match(/class="blog-title">([^<]*)</)[1];
+  const id=post.match(/id="([^"]+)"/)[1];
+  assert(current.includes('blog.html#'+id)&&current.includes(title),'Refresh the static entry for '+id);
+}
+for(const [,id] of html.matchAll(/href="photos.html#photo-([^"]+)"/g))assert(PHOTO_CATALOG.some(p=>p.id===id));
+for(const file of ['architecture','memory-map','keepsake','notebook','study-cat'])await checkFile('css/'+file+'.css');
+console.log('Native links, dependencies and static excerpts OK.',seen.size,'paths.',ready.length,'published entries.');
