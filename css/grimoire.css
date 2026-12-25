@@ -1,0 +1,64 @@
+/* The existing shoji track runs from 13% to 108%. Align the two leaves at
+   its first frame and carry their edges just out of sight at the last one.
+   Counter-scale the engraved plate so the equator stays a true circle. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion=off]) .theatre:not(.opened) .fusuma {
+    --hinge: right;
+    --plate: left;
+    --shading: to left;
+    transform-origin: var(--hinge) center;
+    scale: 1.06 1;
+    translate: calc(-13.78% * var(--slide));
+    border: 0;
+    box-shadow: 0 0 17px #010812bf;
+    background:
+      url(../images/study/cover-grain.svg) repeat 0 0 / 148px 148px,
+      radial-gradient(ellipse 114% 77% at var(--hinge) 41%, #194547, #10353c 43%, #071727 92%);
+  }
+  html:not([data-motion=off]) .theatre:not(.opened) .right-door {
+    --hinge: left;
+    --plate: right;
+    --shading: to right;
+  }
+  .theatre .fusuma::before {
+    transform-origin: var(--hinge) center;
+    scale: calc(1 / 1.06) 1;
+    opacity: 1;
+    mask-image: none;
+    background:
+      url(../images/study/cover-heavens.svg) var(--plate) center / 200% 100% no-repeat,
+      url(../images/study/cover-binding.svg) var(--plate) center / 200% 100% no-repeat;
+    box-shadow: inset 0 0 16px #0007;
+  }
+  .theatre .fusuma::after {
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: linear-gradient(var(--shading), #020b16 0.5px, #f9db984d 1.5px, #03091157 3px, transparent 3%);
+  }
+}
+
+/* Brass fillets and a recessed diamond stud on each corner of the frame. */
+.theatre .moulding {
+  box-shadow: inset 0 0 0 2px #071727, inset 0 0 0 3px #bd8e4a, inset 0 0 0 6px #10353c,
+    inset 0 0 0 7px #e4be74, inset 0 2px 18px 7px #01081280;
+}
+.theatre .moulding i::before {
+  background: linear-gradient(135deg, #8e6135, #fff1bf 16%, #e4be74 24%, #ae7134 39%, #f3d693 52%, #7c4925 68%);
+  clip-path: polygon(0 0, 100% 0, 87% 13%, 57% 13%, 49% 20%, 39% 20%, 32% 32%, 20% 39%, 20% 49%, 13% 57%, 13% 87%, 0 100%);
+}
+.theatre .moulding i::after {
+  width: 12%;
+  height: 12%;
+  top: 10%;
+  left: 10%;
+  background: linear-gradient(130deg, #071727, #2f6563);
+  outline: 1px solid #ffe6a0;
+  box-shadow: 0 0 0 2px #835529;
+}
+@media (max-width: 840px) {
+  .theatre .moulding {
+    box-shadow: inset 0 0 0 2px #071727, inset 0 0 0 3px #e4be74, inset 0 0 0 5px #10353c, inset 0 0 10px 5px #020b1670;
+  }
+}

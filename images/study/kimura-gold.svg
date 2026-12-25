@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 232" width="960" height="232" role="img" aria-labelledby="title">
+<title id="title">木村 紀喜</title>
+<defs>
+ <linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="10" y2="204">
+  <stop stop-color="#cf9853"/><stop offset=".16" stop-color="#fff0ba"/><stop offset=".39" stop-color="#ffe2a1"/>
+  <stop offset=".57" stop-color="#d6a25b"/><stop offset=".78" stop-color="#ffe5a6"/><stop offset="1" stop-color="#bf8448"/>
+ </linearGradient>
+ <path id="shaft" d="M-18 5L0 -8 18 5 10 11 8 108 11 181 0 211 -11 181 -8 107 -10 11Z"/>
+ <path id="star" d="M0 -26 Q2 -4 17 0 Q2 3 0 26 Q-2 3 -17 0 Q-2 -4 0 -26Z"/>
+ <g id="letters">
+  <g transform="translate(13 17)">
+   <path d="M6 52 32 56 165 54 179 40 202 58 195 63 33 64 16 68Z"/>
+   <path d="M78 59C69 94 36 144 -8 175Q42 162 91 89L100 60Z"/>
+   <path d="M109 60Q145 121 212 149L191 155 181 172Q137 142 105 64Z"/>
+   <use xlink:href="#shaft" x="102"/>
+  </g>
+  <g transform="translate(239 18)">
+   <path d="M3 50 20 54 72 53 83 41 101 57 96 61 19 62 8 66Z"/>
+   <path d="M40 58Q29 111 -5 160Q21 148 50 93L54 59Z"/>
+   <path d="M58 79Q90 92 99 116L91 128 80 121Q74 101 56 84Z"/>
+   <use xlink:href="#shaft" transform="translate(53) scale(.88 .99)"/>
+   <path d="M96 51 105 54 177 53 189 40 208 56 201 61 103 62Z"/>
+   <path d="M141 4 158 -5 176 4 168 11 169 170Q171 192 143 205Q137 187 110 181L111 177 143 179Q150 179 150 169L149 11Z"/>
+   <path d="M100 83Q127 96 134 116L131 130 118 129Q112 102 98 87Z"/>
+  </g>
+  <g transform="translate(505 17)">
+   <path d="M50 -3 72 8 63 13Q50 32 28 51L31 57 22 55Q44 19 50 -3Z"/>
+   <path d="M5 37Q34 45 49 67L44 79 34 77Q23 55 5 41Z"/>
+   <path d="M75 27 96 42 85 45Q53 81 24 104L17 103Q55 66 75 27Z"/>
+   <path d="M0 98Q26 100 86 91L89 96 14 114 10 120Z"/>
+   <path d="M71 72Q95 83 101 100L98 111 87 113Q83 93 69 75Z"/>
+   <path d="M43 103 60 100 59 169 62 187 51 206 43 192 44 155Z"/>
+   <path d="M17 123 37 131 30 136Q24 161 0 186Q13 156 17 123Z"/>
+   <path d="M68 119Q93 140 95 163L88 174 79 170Q76 142 65 121Z"/>
+   <path d="M101 12 117 17 169 16 179 6 200 20 192 26 190 88 171 96 172 25 107 26Z"/>
+   <path d="M99 73 123 82 181 80 181 90 123 91 122 163Q122 177 135 177L171 176Q183 176 185 167L194 130 197 130 197 164Q198 173 207 178Q203 194 171 194L130 195Q103 195 103 172L104 88Z"/>
+  </g>
+  <g transform="translate(742 17)">
+   <path d="M6 17 26 21 165 19 177 7 198 23 191 27 23 29 12 32Z"/>
+   <path d="M87 0 100 -7 116 0 110 8 109 46 91 46 91 8Z"/>
+   <path d="M24 39 44 42 148 41 159 30 176 44 171 49 32 51Z"/>
+   <path fill-rule="evenodd" d="M39 55 60 62 140 61 151 53 169 65 162 72 160 100 142 105 142 99 58 100 56 104 41 105ZM58 69 58 92 143 91 144 68Z"/>
+   <path d="M52 102Q73 108 78 122L70 132 60 127Q59 116 50 104Z"/>
+   <path d="M135 99 156 109 148 113 122 131 116 130Q129 112 135 99Z"/>
+   <path d="M-3 124 21 129 170 126 183 114 206 131 198 135 25 136 6 140Z"/>
+   <path fill-rule="evenodd" d="M30 143 53 150 146 149 158 140 178 155 170 162 169 198 150 205 150 192 51 194 51 200 33 206ZM51 158 51 186 151 184 151 157Z"/>
+  </g>
+  <use xlink:href="#star" x="479" y="114"/>
+ </g>
+</defs>
+<use xlink:href="#letters" transform="translate(1 3)" fill="#62391a" stroke="#542b12" stroke-width="2"/>
+<use xlink:href="#letters" fill="url(#leaf)" stroke="#ffecae" stroke-width="1.35" stroke-linejoin="round"/>
+<g fill="#fff6d7" opacity=".7">
+ <path d="M115 10V223L106 195 109 118 107 28 99 22Z M292 11V220L284 198 286 28 278 23Z M397 14L398 177 391 192 390 30 382 23Z M556 222L558 118 564 117 565 206Z"/>
+ <path d="M756 44 907 37 919 25 938 39 920 32 910 40Z M778 167V215L787 209 787 174Z M629 108 L626 180Q625 196 642 197L677 196 635 203Q619 202 618 185L618 111Z"/>
+</g>
+<path fill="#ffeab1" d="M479 37l2.2 35-2.2 9-2.2-9ZM479 191l2.2-35-2.2-9-2.2 9Z"/>
+</svg>

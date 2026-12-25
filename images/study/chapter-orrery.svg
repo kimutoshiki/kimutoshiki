@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="g" x2=".88" y2=".66">
+      <stop stop-color="#a97e40"/><stop offset=".28" stop-color="#ffebad"/><stop offset=".62" stop-color="#d6a65c"/><stop offset="1" stop-color="#ffe7a6"/>
+    </linearGradient>
+    <radialGradient id="h">
+      <stop stop-color="#1d5961" stop-opacity=".75"/><stop offset=".78" stop-color="#0b2b39" stop-opacity=".48"/><stop offset="1" stop-color="#0b2938" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-12Q.9-1.2 8 0Q.9 1.2 0 12Q-.9 1.2-8 0Q-.9-1.2 0-12Z" fill="#f6d88c"/>
+    <g id="bearing" stroke="#ebc782">
+      <path d="M160 3l6 14-6 15-6-15zM160 4v27M144 17h8m16 0h8"/>
+      <circle cx="160" cy="17" r="2" fill="#f7df99"/>
+    </g>
+    <g id="leaf" stroke="#f0ce8a">
+      <path d="M160 238Q140 220 83 218L92 167Q132 168 160 184" fill="#0a2230" stroke-width="2"/>
+      <path d="M85 211L79 224Q128 225 153 239Q160 246 167 239M88 215Q136 219 156 234M89 211Q130 212 157 231M92 207Q132 207 160 228"/>
+      <path d="M160 227Q141 206 94 204L107 146Q144 151 160 184Z" fill="#133643" stroke-width="1.7"/>
+      <path d="M160 220Q139 201 102 199L110 157Q144 163 160 184M113 166Q140 171 154 185M111 175Q139 178 154 192M109 183Q136 185 151 198M107 191Q129 193 142 201" opacity=".8"/>
+      <path d="M160 181Q154 157 128 138L123 149Q143 154 160 181" fill="#c29856"/>
+    </g>
+  </defs>
+  <circle cx="160" cy="160" r="156" fill="url(#h)"/>
+  <g stroke="url(#g)">
+    <circle cx="160" cy="160" r="143" stroke-width=".8"/>
+    <circle cx="160" cy="160" r="135" stroke-width="1.9"/>
+    <circle cx="160" cy="160" r="129" stroke-dasharray=".55 5.078" stroke-width="4" stroke-linecap="butt"/>
+    <circle cx="160" cy="160" r="128" stroke-dasharray="1.45 32.06" stroke-width="10" stroke-linecap="butt"/>
+    <circle cx="160" cy="160" r="120"/>
+    <circle cx="160" cy="160" r="109" stroke-dasharray=".8 4.907" opacity=".8"/>
+    <ellipse cx="160" cy="160" rx="114" ry="48" transform="rotate(-34 160 160)"/>
+    <ellipse cx="160" cy="160" rx="112" ry="47" transform="rotate(34 160 160)" opacity=".68"/>
+    <path d="M160 33V74M160 251V286M33 160H65M255 160H287M60 60L79 79M241 241L260 260M60 260L79 241M241 79L260 60"/>
+  </g>
+  <use href="#bearing"/><use href="#bearing" transform="rotate(90 160 160)"/>
+  <use href="#bearing" transform="rotate(180 160 160)"/><use href="#bearing" transform="rotate(270 160 160)"/>
+  <g stroke="#eacd82" fill="#193744">
+    <circle cx="59" cy="59" r="4"/><circle cx="261" cy="261" r="4"/>
+    <circle cx="59" cy="261" r="4"/><circle cx="261" cy="59" r="4"/>
+    <circle cx="66" cy="151" r="5"/><circle cx="258" cy="127" r="3"/>
+  </g>
+  <g fill="url(#g)">
+    <path d="M173 79a27 27 0 1 0 11 43 25 25 0 0 1-11-43Z"/>
+    <path d="M160 129l4 10 9 4-9 4-4 12-4-12-9-4 9-4Z"/>
+  </g>
+  <use href="#star" transform="translate(183 94) scale(.73)"/>
+  <use href="#star" transform="translate(118 110) scale(.62)"/>
+  <use href="#star" transform="translate(213 124) scale(.75)"/>
+  <use href="#star" transform="translate(94 140) scale(.43)"/>
+  <use href="#star" transform="translate(233 155) scale(.43)"/>
+  <use href="#star" transform="translate(142 69) scale(.31)"/>
+  <use href="#leaf"/><use href="#leaf" transform="translate(320 0) scale(-1 1)"/>
+  <path d="M160 182V235" stroke="#ffe2a5" stroke-width="2.3"/>
+  <path d="M183 211l-2 37 8-9 6 4-3-35Z" stroke="#f4cc80" fill="#9d5535"/>
+</svg>

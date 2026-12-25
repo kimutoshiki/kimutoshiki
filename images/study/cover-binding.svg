@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" preserveAspectRatio="none" fill="none" stroke="#e4be74">
+  <defs>
+    <linearGradient id="plate" x1=".25" y1=".2" x2=".6" y2=".58">
+      <stop stop-color="#996437"/><stop offset=".31" stop-color="#e4be74"/>
+      <stop offset=".67" stop-color="#fff0b5"/><stop offset="1" stop-color="#b78744"/>
+    </linearGradient>
+    <g id="corner">
+      <path d="M52 255Q60 190 104 170T170 104Q190 60 255 52M52 318V218Q52 170 118 166A60 60 0 0 0 166 118Q170 52 218 52H318" stroke-width="2"/>
+      <path d="M44 44H220L199 55Q148 56 144 91T98 144Q56 148 55 199L44 220Z" fill="url(#plate)" stroke="#906332" stroke-width="2"/>
+      <path d="M58 58H157Q128 65 129 87T87 129Q65 128 58 157Z" fill="#071727"/>
+      <path d="M69 69 115 86 96 96 86 115Z" fill="url(#plate)"/>
+      <circle cx="62" cy="62" r="4" fill="#f8e4ab"/>
+      <path d="M100 100Q130 123 158 158L208 208Q168 161 100 100" fill="url(#plate)"/>
+      <path d="M160 160Q214 198 242 149C265 109 224 82 206 110C196 126 216 140 223 126M160 160Q198 214 149 242C109 265 82 224 110 206C126 196 140 216 126 223" stroke-width="2"/>
+      <path d="M157 159Q190 97 216 100Q194 87 179 104T157 159M159 157Q97 190 100 216Q87 194 104 179T159 157M159 161Q206 164 220 140Q211 169 159 161M161 159Q164 206 140 220Q169 211 161 159" fill="url(#plate)"/>
+      <circle cx="125" cy="125" r="12" fill="#12353b" stroke-width="2"/>
+      <path d="m125 117 7 8-7 8-7-8Z" fill="url(#plate)"/>
+      <path d="M293 52 329 46 355 52 329 58ZM52 293 46 329 52 355 58 329Z" fill="url(#plate)"/>
+    </g>
+    <g id="phase" transform="translate(82 400)">
+      <path d="M0-31V31M41 0H214" stroke-width="1.5"/>
+      <path d="M164 0 199-5 212 0 199 5Z" fill="url(#plate)"/>
+      <circle r="19" stroke-width="2" fill="#0f2834"/>
+      <path d="M5-12A13 13 0 1 0 5 12Q-11 0 5-12Z" fill="url(#plate)"/>
+      <circle cx="41" r="3" fill="#e4be74"/>
+      <circle cx="88" r="10" fill="#10353c" stroke-width="2"/>
+      <circle cx="119" r="7" fill="url(#plate)"/>
+    </g>
+  </defs>
+  <rect x="26" y="26" width="1148" height="748" rx="3" stroke-width="3" stroke="#010a11"/>
+  <rect x="30" y="30" width="1140" height="740" rx="2" stroke-width="2.5"/>
+  <rect x="37" y="37" width="1126" height="726" stroke-width="2" stroke-dasharray="2 6"/>
+  <rect x="44" y="44" width="1112" height="712" stroke-width="3"/>
+  <rect x="52" y="52" width="1096" height="696" stroke-width="1.5"/>
+  <use xlink:href="#corner"/>
+  <use xlink:href="#corner" transform="translate(1200) scale(-1 1)"/>
+  <use xlink:href="#corner" transform="translate(0 800) scale(1 -1)"/>
+  <use xlink:href="#corner" transform="translate(1200 800) scale(-1 -1)"/>
+  <use xlink:href="#phase"/>
+  <use xlink:href="#phase" transform="translate(1200 800) scale(-1 -1)"/>
+</svg>

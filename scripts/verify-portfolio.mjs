@@ -27,6 +27,9 @@ async function checkFile(path){
 }
 for(const file of ['index.html',...links]){
   const page=await text(file);
+  for(const [,set] of page.matchAll(/\bsrcset="([^"]+)"/g)){
+    for(const candidate of set.split(','))await checkFile(candidate.trim().split(/[?\s]/)[0]);
+  }
   assert.doesNotMatch(page,/world-canvas|data-walk=|3Dの書斎|席を立つ|席に戻る|world-stand|world-nav|study-mode-3d/i);
   for(const [,resource] of page.matchAll(/\b(?:href|src)="([^"?#]+)[^"]*"/g)){
     if(resource.startsWith('/')||resource.includes(':'))continue;
@@ -45,5 +48,9 @@ for(const post of ready.slice(0,3)){
   assert(current.includes('blog.html#'+id)&&current.includes(title),'Refresh the static entry for '+id);
 }
 for(const [,id] of html.matchAll(/href="photos.html#photo-([^"]+)"/g))assert(PHOTO_CATALOG.some(p=>p.id===id));
-for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat'])await checkFile('css/'+file+'.css');
+for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat','star-library','star-study','grimoire','astral-notebook','astral-chapters']){
+  const path='css/'+file+'.css';
+  await checkFile(path);
+  for(const [,asset] of (await text(path)).matchAll(/url\(["']?\.\.\/([^"')?#]+)/g))await checkFile(asset);
+}
 console.log('Native links, dependencies and static excerpts OK.',seen.size,'paths.',ready.length,'published entries.');

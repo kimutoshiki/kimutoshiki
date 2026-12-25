@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 640" preserveAspectRatio="none" fill="none">
+ <defs>
+  <linearGradient id="edge" x2=".8" y2=".4"><stop stop-color="#b1874e"/><stop offset=".5" stop-color="#ffdfa1"/><stop offset="1" stop-color="#ac803c"/></linearGradient>
+  <g id="cap">
+   <path d="M7 98V50Q7 29 26 26Q29 7 50 7H118M7 77Q11 47 27 43Q43 40 43 27Q47 11 77 7" stroke="#d7b26d" stroke-width="1.2"/>
+   <path d="M5 49V5H52C15 8 39 23 22 22C8 23 9 27 5 49M8 8V29L18 18 29 8Z" fill="url(#edge)" fill-rule="evenodd"/>
+   <path d="m20 20-3-6-7-4 6 9Z M46 26Q40 45 26 46Q44 48 47 68Q48 48 64 46Q49 43 46 26M8 86L12 107 8 124 4 107Z" fill="url(#edge)"/>
+   <path d="M5 122H9V126H5ZM84 7L105 4 129 7 105 10Z" fill="#e6c07e"/>
+   <path d="M71 9Q52 15 57 26Q58 31 67 29Q73 21 63 23M9 71Q15 52 26 57Q31 58 29 67Q21 73 23 63" stroke="#c29e5f" stroke-width="1.6"/>
+  </g>
+  <g id="axis" fill="#ebc788">
+   <path d="M210 7H269L285 5 288 7 285 9 269 8ZM390 7H331L315 5 312 7 315 9 331 8Z"/>
+   <path d="M300 0 310 7 300 14 290 7Z M300 4 304 7 300 10 296 7Z" fill-rule="evenodd"/>
+  </g>
+ </defs>
+ <rect x="1" y="1" width="598" height="638" stroke="url(#edge)" opacity=".66" stroke-width="1.4"/>
+ <rect x="7" y="7" width="586" height="626" stroke="#cca967" stroke-width="1.5"/>
+ <rect x="12" y="12" width="576" height="616" rx="29" stroke-dasharray="1.35 5" stroke="#967244"/>
+ <use xlink:href="#cap"/><use xlink:href="#cap" transform="translate(600) scale(-1 1)"/>
+ <use xlink:href="#cap" transform="translate(0 640) scale(1 -1)"/><use xlink:href="#cap" transform="translate(600 640) scale(-1)"/>
+ <use xlink:href="#axis"/><use xlink:href="#axis" transform="translate(0 640) scale(1 -1)"/>
+</svg>

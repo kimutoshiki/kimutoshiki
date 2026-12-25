@@ -84,7 +84,13 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
   function showState() {
     cover.textContent=target===0?'表紙を開く':'表紙を閉じる';
     cover.setAttribute('aria-expanded',String(target!==0));
+    const focused=document.activeElement;
     previous.disabled=target===0||index===0; next.disabled=target===0||index+2>=posts.length;
+    // Keep arrow keys inside the dialog at the first and last spread.
+    if((focused===previous||focused===next)&&focused.disabled){
+      const other=focused===previous?next:previous;
+      (other.disabled?cover:other).focus({preventScroll:true});
+    }
     entries.hidden=target===0;
     stage.dataset.position=target===0?'closed':target===1?'spread':'first';
   }

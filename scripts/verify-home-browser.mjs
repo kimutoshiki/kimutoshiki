@@ -98,6 +98,10 @@ async function screen(width,height,js=true) {
     assert.match(await page.innerText('.notebook-counter'),/1–2/);
     await page.keyboard.press('ArrowRight');
     assert.match(await page.innerText('.notebook-counter'),/3–4/);
+    await page.getByRole('button',{name:'前のページ',exact:true}).click();
+    assert.match(await page.innerText('.notebook-counter'),/1–2/);
+    await page.keyboard.press('ArrowRight');
+    assert.match(await page.innerText('.notebook-counter'),/3–4/);
     await page.keyboard.press('Escape');
     await page.waitForSelector('.notebook-inspect',{state:'detached'});
     assert.equal(await page.locator('#memories,#architecture,.arch-card,.mm-sheet').count(),0);

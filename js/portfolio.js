@@ -4,6 +4,12 @@ import {mountCat} from './study-cat.js?v=20261225-p1';
 import {readNotebookArticles} from './notebook-articles.js';
 
 const mobile=document.querySelector('.nav-mobile');
+const seal=document.querySelector('.gilt-title');
+function showSeal(){
+  if(seal.naturalWidth)seal.parentElement.classList.add('engraved');
+}
+if(seal.complete)showSeal();
+else seal.addEventListener('load',showSeal,{once:true});
 document.addEventListener('click',e=>{
   if(!mobile.contains(e.target)||e.target.closest('a'))mobile.open=false;
 });
@@ -61,7 +67,10 @@ async function readBook(event){
   const dismiss=()=>{dismissBook?.();dismissBook=null;card.remove();source.focus({preventScroll:true});};
   card.querySelector('button').onclick=dismiss;
   try{
-    const [{presentNotebook}]=await Promise.all([import('./notebook-view.js?v=20261225-p1'),loadSheet('notebook')]);
+    const [{presentNotebook}]=await Promise.all([
+      import('./notebook-view.js?v=stars1'),loadSheet('notebook'),
+      loadSheet('astral-notebook').catch(()=>{}) // The reader can run without its decorative layer.
+    ]);
     dismissBook=presentNotebook({card,artwork:document.getElementById('study-artwork'),dismiss,keyboard:!event.detail});
     if(!dismissBook)location.assign('blog.html');
   }catch{location.assign('blog.html');}

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" fill="none">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2=".75">
+      <stop stop-color="#ac8244"/><stop offset=".36" stop-color="#ffdfa0"/><stop offset=".55" stop-color="#bf9757"/><stop offset=".76" stop-color="#f1cf87"/><stop offset="1" stop-color="#996d34"/>
+    </linearGradient>
+    <radialGradient id="globe" cx=".3" cy=".25" r=".8">
+      <stop stop-color="#f6d795"/><stop offset=".7" stop-color="#bea064"/><stop offset="1" stop-color="#967346"/>
+    </radialGradient>
+    <g id="star" fill="#ffdf94"><path d="M0-8Q.4-.45 6 0Q.4.45 0 8Q-.4.45-6 0Q-.4-.45 0-8Z"/></g>
+    <path id="marks" d="M0-96v8m4-7.9-.2 3m4-2.8-.3 3m4.2-2.6-.4 3m4.2-2.3-.6 3m4.4-2.2-1 4.9m4.7-4-.8 3m4.6-2-.9 3m4.6-1.8-1 3m4.7-1.5-1.1 3m4.7-1.5-2 4.6m5.6-3-.9 2.5m4.6-.7-1.6 3" stroke="#e9c581" stroke-width=".86"/>
+    <g id="ticks"><use href="#marks"/><use href="#marks" transform="rotate(30)"/><use href="#marks" transform="rotate(60)"/></g>
+    <g id="dial">
+      <circle r="99" stroke="#edc879" stroke-width="1.15"/>
+      <circle r="96" stroke="#edc879" stroke-width=".8"/>
+      <circle r="86" stroke="#edc879" stroke-width=".6"/>
+      <use href="#ticks"/><use href="#ticks" transform="rotate(90)"/><use href="#ticks" transform="rotate(180)"/><use href="#ticks" transform="rotate(270)"/>
+      <g fill="#11353b" stroke="#ffe2a1">
+        <path d="M0-106 4-99 0-92-4-99Z M0 106 4 99 0 92-4 99Z M-106 0-99 4-92 0-99-4Z M106 0 99 4 92 0 99-4Z"/>
+      </g>
+    </g>
+    <g id="sky">
+      <g stroke="#c9ac77" stroke-width=".65" opacity=".54">
+        <path d="M14 188 55 134 49 87 114 64 145 29 209 61 258 57 289 31 376 51 405 117M42 224 95 206 111 218 163 178 200 181 212 213 270 196 285 210 338 173 340 119"/>
+        <path d="M7 61Q198 230 489 142M430 13Q323 107 147 236" stroke-dasharray="3 4" opacity=".52"/>
+      </g>
+      <g fill="#ffe8b2">
+        <circle cx="14" cy="188" r="1.5"/><circle cx="55" cy="134" r="1.7"/><circle cx="49" cy="87" r="1.2"/><circle cx="114" cy="64" r="1"/><circle cx="145" cy="29" r="1.25"/>
+        <circle cx="209" cy="61" r="2"/><circle cx="258" cy="57" r="1.6"/><circle cx="289" cy="31" r="2.2"/><circle cx="376" cy="51" r="1.5"/><circle cx="405" cy="117" r="1.6"/>
+        <circle cx="42" cy="224" r="1.3"/><circle cx="95" cy="206" r="1.4"/><circle cx="111" cy="218" r="1.7"/><circle cx="163" cy="178" r="2"/><circle cx="200" cy="181" r="1.6"/>
+        <circle cx="212" cy="213" r="1.5"/><circle cx="270" cy="196" r="2"/><circle cx="285" cy="210" r="1.4"/><circle cx="338" cy="173" r="1.8"/><circle cx="340" cy="119" r="1.3"/>
+      </g>
+      <use href="#star" x="44" y="39"/><use href="#star" x="270" y="196"/><use href="#star" x="338" y="74"/>
+      <use href="#star" transform="translate(230 130) scale(.6)"/><use href="#star" transform="translate(68 195) scale(.55)"/>
+      <use href="#star" transform="translate(288 99) scale(.5)"/><use href="#star" transform="translate(317 230) scale(.6)"/>
+    </g>
+    <clipPath id="cut"><circle r="44"/></clipPath>
+  </defs>
+  <use href="#sky"/><use href="#sky" transform="translate(1000 250) rotate(180)"/>
+  <g transform="translate(157 125)">
+    <use href="#dial" opacity=".75"/>
+    <g transform="rotate(-23)" stroke="url(#foil)">
+      <circle r="71" stroke-width="1.65"/><circle r="68"/>
+      <ellipse rx="38" ry="68"/><ellipse rx="55" ry="68" opacity=".55"/>
+      <ellipse rx="68" ry="14"/><ellipse rx="65" ry="13" cy="-21" opacity=".7"/><ellipse rx="65" ry="13" cy="21" opacity=".7"/>
+      <ellipse rx="52" ry="11" cy="-42"/><ellipse rx="52" ry="11" cy="42"/>
+      <path d="M0-83V83M-76-1 76 1" stroke="#d7ae6b"/>
+      <ellipse rx="80" ry="23" transform="rotate(33)" stroke-width="2.1"/>
+      <ellipse rx="80" ry="27" transform="rotate(33)" stroke-width=".7"/>
+      <circle cy="-79" r="3" fill="#f2c778"/><circle cy="79" r="3" fill="#f2c778"/>
+    </g>
+    <circle r="11" fill="#103137" stroke="#e4be74"/><use href="#star" transform="scale(1.3)"/>
+  </g>
+  <g transform="translate(843 125)">
+    <use href="#dial" opacity=".75"/>
+    <g transform="rotate(-28)">
+      <circle r="77" stroke="#ba955b" stroke-width=".8" stroke-dasharray="2 4"/>
+      <path d="M-120 0H120M0-85V85" stroke="#c79a5e" stroke-width=".6"/>
+      <circle r="44" fill="url(#globe)" stroke="#edc581" stroke-width="1.8"/>
+      <g clip-path="url(#cut)" stroke="#614420" stroke-width=".85" opacity=".65">
+        <path d="M-50-38Q0-25 50-38M-50-33Q0-21 50-33M-50-23Q0-10 50-23M-50-20Q0-6 50-20M-50-17Q0-3 50-17M-50-8Q0 6 50-8M-50 0Q0 14 50 0M-50 18Q0 32 50 18M-50 23Q0 37 50 23M-50 26Q0 40 50 26M-50 32Q0 46 50 32"/>
+      </g>
+      <path d="M-42-13C-152-9-120 21 0 21S152-9 42-13" stroke="#103137" stroke-width="9"/>
+      <path d="M-42-14C-152-10-120 20 0 20S152-10 42-14" stroke="#d8b879" stroke-width="3"/>
+      <path d="M-42-10C-129-7-106 15 0 15S129-7 42-10M-42-17C-169-14-135 25 0 25S169-14 42-17" stroke="#ffe2a3" stroke-width="1"/>
+      <circle cx="59" cy="-49" r="6" fill="url(#globe)"/><circle cx="-38" cy="67" r="4.5" fill="url(#globe)"/>
+    </g>
+  </g>
+</svg>
