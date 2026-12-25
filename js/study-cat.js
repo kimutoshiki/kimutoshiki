@@ -1,6 +1,48 @@
 // All measurements are in the drawing's 1536 × 1024 coordinate system.
 // Each hinge reuses the responsive image, including the exact stripe pattern.
 // The wall, rug and back are only exposed while the paper pieces are lifted.
+const paperBall = `
+  <button type="button" class="cat-ball-touch" aria-label="猫と紙のボールで遊ぶ"></button>
+  <svg class="cat-paper" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="ball-shadow">
+        <stop stop-color="#6a4258" stop-opacity=".52"/>
+        <stop offset="1" stop-color="#663852" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="paper-round" cx=".3" cy=".2" r=".86">
+        <stop stop-color="#fffbde" stop-opacity=".39"/>
+        <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".83" stop-color="#635176" stop-opacity=".18"/>
+        <stop offset="1" stop-color="#65496e" stop-opacity=".45"/>
+      </radialGradient>
+      <path id="paper-spark" d="M0-14Q1-2 10 0Q1 1 0 14Q-1 1-10 0Q-1-2 0-14" fill="#fffae4" stroke="#de936b" stroke-width="1.5"/>
+    </defs>
+    <g class="cat-rolling">
+      <g class="cat-contact">
+        <ellipse cx="8" cy="36" rx="54" ry="15" fill="url(#ball-shadow)"/>
+        <ellipse cx="3" cy="36" rx="26" ry="7" fill="url(#ball-shadow)"/>
+      </g>
+      <g class="cat-bounce">
+        <g class="cat-spinning" stroke-width="1.1" stroke-linejoin="round">
+          <path d="M-39-6-28-29-7-39 18-36 36-18 39 8 25 31 2 40-22 33-37 16Z" fill="#80cbe4" stroke="#668eb1"/>
+          <path d="M-39-6-28-29-7-39 18-36-7-20Z" fill="#ffe69f" stroke="#fff2c9"/>
+          <path d="M-39-6-7-20-16 9-37 16Z" fill="#9cdccf" stroke="#d3f6e9"/>
+          <path d="M-7-20 18-36 36-18 19-2Z" fill="#f79cb1" stroke="#ffc6ce"/>
+          <path d="M36-18 39 8 25 31 19-2Z" fill="#bcaff3" stroke="#d7d2ff"/>
+          <path d="M-37 16-16 9 2 40-22 33Z" fill="#f5a1b0" stroke="#ffcad6"/>
+          <path d="M-16 9 19-2 25 31 2 40Z" fill="#ffe294" stroke="#fff1bc"/>
+          <path d="M-7-20 19-2-16 9Z" fill="#fef8df" stroke="#fffdf3"/>
+          <path d="M-7-20-28-29-39-6ZM19-2 18-36 36-18ZM2 40-16 9-22 33Z" fill="#83597e" opacity=".13"/>
+          <path d="M-39-6-28-29-7-39 18-36 36-18 39 8 25 31 2 40-22 33-37 16Z" fill="url(#paper-round)"/>
+        </g>
+      </g>
+      <g class="cat-sparks">
+        <use href="#paper-spark" x="-31" y="-55"/>
+        <use href="#paper-spark" x="24" y="-67"/>
+      </g>
+    </g>
+  </svg>`;
+
 const puppet = `
   <svg class="cat-play" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <defs>
@@ -21,6 +63,8 @@ const puppet = `
       <clipPath id="cat-tip"><path d="M349 732Q354 719 369 719Q383 719 387 734Z"/></clipPath>
       <clipPath id="cat-belly"><path d="M300 938H359L354 964Q332 986 293 969Z"/></clipPath>
       <clipPath id="cat-elbow"><ellipse cx="329" cy="953" rx="21" ry="17"/></clipPath>
+      <clipPath id="cat-shoulder"><path d="M257 837Q280 784 323 783Q350 780 367 799Q394 823 391 880L378 881Q373 842 354 818Q339 810 306 842Q283 835 257 837Z"/></clipPath>
+      <clipPath id="cat-gaze"><ellipse cx="260" cy="907" rx="14" ry="12.5"/><ellipse cx="317" cy="905" rx="14" ry="12.5"/></clipPath>
       <radialGradient id="cat-shade"><stop stop-color="#462d26" stop-opacity=".54"/><stop offset="1" stop-color="#65423e" stop-opacity="0"/></radialGradient>
     </defs>
     <g class="cat-parts">
@@ -31,6 +75,8 @@ const puppet = `
           <use href="#cat-stock" clip-path="url(#cat-tail-cut)"/>
         </g>
       </g>
+      <g class="cat-arch"><use href="#cat-stock" clip-path="url(#cat-shoulder)"/></g>
+      <g class="cat-watch" clip-path="url(#cat-gaze)"><use class="cat-pupils" href="#cat-stock"/></g>
       <g clip-path="url(#cat-forehead)">
         <g clip-path="url(#cat-left-back)">
           <use href="#cat-stock" x="47"/>
@@ -129,8 +175,9 @@ const detail = `
   </svg>`;
 
 export function mountCat(container) {
-  container.innerHTML = puppet + detail;
+  container.innerHTML = paperBall + puppet + detail;
   const cat = container.querySelector('.cat-touch');
+  const ball = container.querySelector('.cat-ball-touch');
   const news = container.querySelector('.cat-news');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
@@ -155,6 +202,7 @@ export function mountCat(container) {
     clearTimeout(gift);
     clearTimeout(play);
     delete container.dataset.play;
+    delete container.dataset.roll;
     delete container.dataset.near;
     delete container.dataset.blink;
     delete container.dataset.gift;
@@ -167,11 +215,11 @@ export function mountCat(container) {
   }
   // The tail leads, one ear answers and the other follows. No animation
   // loop or pointer tracking. The original drawing is visible between poses.
-  function move(kind) {
+  function move(kind, duration = kind === 'bat' ? 2850 : 2100) {
     if (still() || !active()) return;
     container.dataset.play = kind;
     clearTimeout(play);
-    play = setTimeout(() => { delete container.dataset.play; }, kind === 'bat' ? 2850 : 2100);
+    play = setTimeout(() => { delete container.dataset.play; }, duration);
   }
   function schedule(first = false) {
     if (!active() || still()) return;
@@ -187,6 +235,28 @@ export function mountCat(container) {
     settle();
     schedule(true);
   }
+  // The button and other desk toys can start the same single gesture.
+  function roll() {
+    if (!active() || container.hasAttribute('data-roll')) return;
+    settle();
+    container.dataset.roll = '';
+    move('roll', 2700);
+    news.textContent = still() ? '猫が紙のボールを見つけました。' : '猫が前足で紙のボールを転がし、目で追っています。';
+    gift = setTimeout(() => {
+      delete container.dataset.roll;
+      news.textContent = '';
+      schedule();
+    }, still() ? 1700 : 2700);
+  }
+  ball.addEventListener('click', roll, { signal });
+  // Match the paper plane's low pass at 80% of its 3.2-second flight.
+  container.addEventListener('cat-plane', () => {
+    if (!active() || still()) return;
+    settle();
+    move('plane', 3200);
+    news.textContent = '猫が付箋の紙飛行機に前足を伸ばしています。';
+    gift = setTimeout(() => { news.textContent = ''; schedule(); }, 3200);
+  }, { signal });
   cat.addEventListener('click', event => {
     event.stopPropagation();
     const repeating = !!(container.dataset.gift || container.dataset.play);
@@ -211,7 +281,7 @@ export function mountCat(container) {
     }, 4800);
   }, { signal });
   cat.addEventListener('pointerenter', e => {
-    if (e.pointerType !== 'mouse' || container.dataset.gift) return;
+    if (e.pointerType !== 'mouse' || container.dataset.gift || container.hasAttribute('data-roll')) return;
     blink('quiet');
     if (!container.dataset.play) move('listen');
   }, { signal });

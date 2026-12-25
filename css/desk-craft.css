@@ -1,0 +1,293 @@
+/* The desk shares the artwork's original 3:2 coordinate system. */
+#study-artwork .craft-tool,
+#desk-colors button {
+  appearance:none; padding:0; margin:0; color:inherit;
+  cursor:pointer; border:0; background:none; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.craft-tool {
+  position:absolute; z-index:2; border-radius:14%;
+}
+#study-artwork :is(.craft-tool,.color-pencil):focus-visible {
+  outline:2px solid #264568; outline-offset:2px; box-shadow:0 0 0 4px #fff9;
+}
+#study-artwork .craft-tool > * { pointer-events:none; }
+#study-artwork .craft-tool .cutout {
+  position:absolute; display:block; margin:0; width:100%; top:0; left:0;
+  filter:drop-shadow(.14cqw .31cqw .19cqw #384a6566);
+}
+[data-light=night] .craft-tool:not(:hover,:focus-visible) .cutout {
+  opacity:.88;
+}
+.craft-result {
+  position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+}
+.desk-pencils {
+  left:12%; top:33.5%; width:9.4%; height:15%;
+  transform-origin:50% 100%;
+}
+#study-artwork .desk-pencils .cutout { transform-origin:54% 85%; rotate:-5deg; }
+#study-artwork .desk-pencils::after {
+  content:""; display:block; position:absolute; left:33%; top:67%; width:38%; height:34%;
+  border-radius:6% 6% 2% 2%; box-shadow:inset -.4cqw 0 #d9817844,inset .25cqw 0 #ffebe240;
+  background:linear-gradient(90deg,#ffc1bc99,#e8908bae),url(../images/materials/plaster.webp) 0 0 / 17cqw;
+}
+.desk-pad {
+  /* Rasterize the SVG at reading size and shrink it when closed. */
+  --rise:14.5cqw; --shrink:.3125;
+  --hang:translate(-50%,-50%) translate(-10.15cqw,var(--rise));
+  left:50%; top:calc(45.17cqw - var(--rise)); width:48%; aspect-ratio:360/232;
+  transform:var(--hang) rotate(-5deg) scale(var(--shrink));
+}
+.pad-art {
+  width:100%; height:auto; display:block; overflow:visible;
+  filter:drop-shadow(.08cqw .38cqw .22cqw #182e4850);
+}
+.pad-lead {
+  transform-origin:0 0; transform-box:view-box;
+  transform:translate(253px,183px) rotate(-48deg);
+  filter:drop-shadow(1px 3px 1px #412b1844);
+}
+.desk-pad.inked .pad-lead { transform:translate(156px,180px) rotate(-7deg); }
+#study-artwork .desk-pad.is-writing {
+  z-index:10; transform:translate(-50%,-50%) translate(0,0) rotate(-2deg) scale(1);
+}
+.desk-pad.is-writing .pad-art { filter:drop-shadow(.04cqw .54cqw .51cqw #142b4954); }
+@container (max-width: 600px) {
+  .desk-pad { --rise:16.5cqw; --shrink:.25; width:60%; }
+}
+/* A folded seedling on the bookshelf, a flight from the pad of sticky notes. */
+.desk-seed {
+  top:12.5%; width:10%; height:15%; right:5.6%; transform-origin:50% 91%;
+}
+#study-artwork .desk-seed .cutout { transform-origin:50% 93%; }
+#study-artwork .desk-seed [data-paper=tulip] {
+  top:-26%; left:7%; width:89%; transform:scale(0); opacity:0;
+}
+#study-artwork .desk-seed[aria-pressed=true] [data-paper=tulip] { transform:scale(1); opacity:1; }
+#study-artwork .desk-seed[aria-pressed=true] [data-paper=plant] { clip-path:inset(45% 0 0 0); }
+.cut-petals { position:absolute; left:50%; top:18%; }
+.cut-petals i {
+  --dx:4cqw; position:absolute; width:.85cqw; height:1.4cqw; border-radius:90% 0;
+  background:#ffafc0; box-shadow:inset .25cqw .25cqw #ffdae4; opacity:0;
+}
+.cut-petals i:nth-child(2) { --dx:-6cqw; }
+.cut-petals i:nth-child(3) { --dx:6cqw; }
+.cut-petals i:nth-child(4) { --dx:-3cqw; }
+.desk-memo { left:25.6%; top:48.2%; width:8.3%; height:10.7%; }
+#study-artwork .desk-memo .cutout { transform:rotate(-14deg) scaleY(.72); transform-origin:50% 50%; }
+.memo-fold {
+  display:block; position:absolute; left:0; top:7%; width:100%; aspect-ratio:1.36;
+  opacity:0; filter:drop-shadow(.12cqw .32cqw .32cqw #304a725a);
+}
+.memo-fold i,.memo-fold i::before,.memo-fold i::after {
+  content:""; display:block; position:absolute; inset:0;
+}
+.memo-fold i {
+  background:#ffda79; clip-path:polygon(0 20%,100% 0,43% 100%,33% 66%,21% 79%,21% 50%);
+}
+.memo-fold i::before { background:#d48b48; clip-path:polygon(100% 0,21% 50%,21% 80%); }
+.memo-fold i::after { background:#fff5b3; clip-path:polygon(100% 0,43% 100%,29% 58%); }
+.desk-memo.folded .memo-fold { opacity:1; }
+.desk-memo.folded .cutout { visibility:hidden; }
+
+/* The drawer front stays anchored to the painted handle. */
+.pencil-case { position:absolute; left:50.8%; top:61.4%; width:35%; height:8.7%; z-index:3; pointer-events:none; }
+.pencil-case > * { pointer-events:auto; }
+.pencil-case .drawer-pull { position:absolute; left:0; top:0; height:100%; width:75%; border-radius:.45cqw; }
+#study-artwork .drawer-pull .cutout {
+  left:6%; top:50%; width:30%; translate:0 -50%; rotate:8deg; transform-origin:50% 24%;
+}
+.pencil-case:has([aria-expanded=true]) { z-index:9; }
+#study-artwork .pencil-case:has([aria-expanded=true]) .drawer-pull {
+  height:82%; width:100%; top:4%; transform:translateY(158%);
+  box-shadow:inset 0 .25cqw #fff,0 .48cqw .04cqw #8cb7cf,0 1.2cqw 1.3cqw #17395454;
+  background:linear-gradient(90deg,#e3eff6cf,#fffcf7e6),url(../images/materials/plaster.webp) 0 0 / 32cqw;
+}
+#study-artwork .drawer-pull[aria-expanded=true] .cutout { width:23%; }
+.drawer-pull[aria-expanded=true] i {
+  display:block; position:absolute; width:29%; height:45%; top:30%; left:38%;
+  border:solid #80adde; border-width:0 .8cqw .83cqw; border-radius:0 0 1.2cqw 1.2cqw;
+  box-shadow:0 .21cqw .13cqw #34547280;
+}
+#desk-colors {
+  position:absolute; display:flex; inset:auto -2% auto -2%; top:-8%; height:146%;
+  padding:.55cqw .38cqw .2cqw; gap:.38cqw; z-index:-1;
+  border:.48cqw solid #c8ebfa; border-bottom:0; border-radius:.8cqw .8cqw 0 0;
+  background:#87afc8; box-shadow:inset 0 .48cqw 1cqw #163d6060;
+  transform-origin:50% 0;
+}
+#desk-colors .color-pencil {
+  flex:1; border-radius:.43cqw; position:relative;
+  background:linear-gradient(#e3f1f3,#fcfdff);
+}
+.color-pencil i {
+  display:block; position:absolute; width:33%; left:33%; height:90%; bottom:0;
+  background:linear-gradient(90deg,#fff5 33%,transparent 33% 70%,var(--lead) 71%),var(--paint);
+  transform:rotate(10deg); box-shadow:.18cqw .22cqw .18cqw #203a4930;
+  clip-path:polygon(0 100%,0 34%,50% 0,100% 34%,100% 100%);
+}
+.color-pencil i::before { content:""; position:absolute; inset:0 0 65%; background:linear-gradient(var(--lead) 42%,#f5d297 43%); }
+#desk-colors .color-pencil:is(:hover,:focus-visible) { background:#fff9d1; }
+@container (max-width: 570px) {
+  .pencil-case:has([aria-expanded=true]) { top:54%; width:44%; height:9.5%; left:49%; }
+}
+@container (max-width: 480px) {
+  #study-artwork [data-object=blog] { top:49%; min-height:24px; }
+}
+/* Separate the rows for models, desktop objects and drawers when the whole
+   room is only ~213px tall. Keep at least 24px for each touch target. */
+@container (max-width: 380px) {
+  #study-artwork [data-object=profile] { height:20.9%; }
+  #study-artwork [data-object=castle] { height:16.9%; }
+  #study-artwork [data-object=bank] { top:35%; height:11.9%; min-height:24px; }
+  #study-artwork [data-object=lamp] { height:22.9%; }
+  #study-artwork :is([data-object=blog],[data-object=contact],[data-object=pen]) {
+    top:47.2%; height:11%; min-height:24.5px;
+  }
+}
+@container (max-width: 368px) {
+  .pencil-case:has([aria-expanded=true]) { top:50%; }
+  .desk-pad { --shrink:.22; --rise:16.25cqw; top:27.8cqw; }
+}
+/* Let the ball catch a little light without changing the cat's lighting. */
+[data-light=night] #study-artwork .cat-paper { z-index:1; opacity:.87; }
+@media (hover:hover) and (pointer:fine) {
+  #study-artwork .craft-tool:not(.desk-pad):is(:hover,:focus-visible)::before {
+    content:attr(aria-label); position:absolute; inset:auto auto calc(100% + .65cqw) 50%;
+    translate:-50% 0; padding:.27rem .7rem; white-space:nowrap; pointer-events:none;
+    font:500 14px/1.55 var(--font); border-radius:10px; color:#263952;
+    background:#fffefa; border:1px solid #b6d8ea; box-shadow:0 2px 5px #3f597533;
+  }
+  #study-artwork .desk-seed:is(:hover,:focus-visible)::before { left:auto; right:-14%; translate:0; }
+  #study-artwork .desk-pencils:is(:hover,:focus-visible)::before { left:15%; translate:0; }
+  #study-artwork .drawer-pull[aria-expanded=true]::before,
+  #study-artwork .desk-pencils.tipped::before,
+  #study-artwork .desk-memo.launched::before { display:none; }
+}
+/* Adapted from Animate.css v4.1.1 (swing, headShake) and Magic.css
+   (perspectiveUpReturn, spaceInUp). MIT notices at the end of this sheet. */
+@keyframes palette-swing {
+  20% { transform:rotate(15deg); }
+  40% { transform:rotate(-10deg); }
+  60% { transform:rotate(5deg); }
+  80% { transform:rotate(-5deg); }
+  to { transform:rotate(0); }
+}
+@keyframes pencil-rattle {
+  0%,50%,100% { transform:translateX(0); }
+  6.5% { transform:translateX(-6%) rotateY(-9deg); }
+  18.5% { transform:translateX(5%) rotateY(7deg); }
+  31.5% { transform:translateX(-3%) rotateY(-5deg); }
+  43.5% { transform:translateX(2%) rotateY(3deg); }
+}
+@keyframes slide-tray {
+  from { transform:perspective(52cqw) rotateX(-85deg); }
+  to { transform:perspective(52cqw) rotateX(0); }
+}
+@keyframes slide-pull {
+  from { transform:translateY(0); }
+  to { transform:translateY(158%); }
+}
+@keyframes pencil-pop {
+  from { opacity:0; transform:scale(.2) translateY(-150%) rotate(-8deg); }
+  to { opacity:1; transform:scale(1) translateY(0) rotate(10deg); }
+}
+@keyframes cut-petal {
+  0% { transform:scale(.35); opacity:0; }
+  17% { opacity:1; }
+  48% { transform:translate(var(--dx),-2cqw) rotate(141deg); }
+  100% { transform:translate(calc(var(--dx) * .76),11cqw) rotate(380deg); opacity:0; }
+}
+@keyframes memo-flight {
+  0% { opacity:0; transform:translate(0,0) scale(.42) rotateX(65deg); }
+  10% { opacity:1; transform:translate(0,-4cqw) rotateX(0) rotate(-25deg); }
+  28% { transform:translate(12cqw,-19cqw) rotate(-12deg); }
+  45% { transform:translate(30cqw,-25cqw) rotate(18deg); }
+  54% { transform:translate(43cqw,-14cqw) rotate(68deg) rotateY(0); }
+  61% { transform:translate(38cqw,-2cqw) rotate(-38deg) rotateY(153deg); }
+  73% { transform:translate(12cqw,14cqw) rotate(-20deg) rotateY(180deg) scale(.8); }
+  78% { transform:translate(-1.5cqw,26.5cqw) rotate(-15deg) rotateY(173deg) scale(.67); }
+  80% { transform:translate(-2.1cqw,27cqw) rotate(-10deg) rotateY(179deg) scale(.67); }
+  85% { transform:translate(5cqw,13cqw) rotate(-37deg) rotateY(14deg) scale(.74); }
+  96% { opacity:1; transform:translate(2cqw,2cqw) scale(.85) rotateY(180deg); }
+  100% { opacity:0; transform:scale(.46) rotateY(180deg); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) .desk-pad {
+    transition:transform .42s cubic-bezier(.24,.72,.21,1.06),z-index 0s .4s;
+  }
+  html:not([data-motion=off]) #study-artwork .desk-pad.is-writing { transition-delay:0s; }
+  html:not([data-motion=off]) .craft-tool:not(.desk-pad) .cutout {
+    transition:transform .4s cubic-bezier(.17,.8,.3,1.35),opacity .25s ease,translate .32s ease;
+  }
+  html:not([data-motion=off]) .desk-pencils.tipped .cutout { animation:pencil-rattle .94s ease-in-out; }
+  html:not([data-motion=off]) .desk-memo.launched .memo-fold { animation:memo-flight 3.2s linear both; }
+  html:not([data-motion=off]) .desk-memo.launched { z-index:6; }
+  html:not([data-motion=off]) .desk-seed[aria-pressed=true] i { animation:cut-petal 1.35s ease-out both; }
+  html:not([data-motion=off]) .desk-seed i:nth-child(2) { animation-delay:.13s; }
+  html:not([data-motion=off]) .desk-seed i:nth-child(3) { animation-delay:.36s; }
+  html:not([data-motion=off]) .desk-seed i:nth-child(4) { animation-delay:.55s; }
+  html:not([data-motion=off]) .drawer-pull[aria-expanded=true] { animation:slide-pull .36s cubic-bezier(.27,.69,.3,1.15); }
+  html:not([data-motion=off]) #desk-colors { animation:slide-tray .36s ease-out; }
+  html:not([data-motion=off]) .color-pencil i {
+    animation:pencil-pop .34s .17s cubic-bezier(.22,.8,.21,1.31) backwards;
+    transition:translate .18s ease;
+  }
+  html:not([data-motion=off]) .color-pencil:nth-child(2) i { animation-delay:.22s; }
+  html:not([data-motion=off]) .color-pencil:nth-child(3) i { animation-delay:.27s; }
+  html:not([data-motion=off]) .color-pencil:nth-child(4) i { animation-delay:.32s; }
+  html:not([data-motion=off]) .color-pencil:is(:hover,:focus-visible) i { translate:0 -15%; }
+  html:not([data-motion=off]) .drawer-pull:is(:hover,:focus-visible) .cutout { animation:palette-swing .76s both; }
+  @media(hover:hover) {
+    html:not([data-motion=off]) .desk-pad:not(.is-writing):hover { transform:var(--hang) rotate(-9deg) scale(calc(var(--shrink) * 1.08)); }
+    html:not([data-motion=off]) #study-artwork :is(.desk-seed,.desk-pencils,.desk-memo):hover .cutout { translate:0 -10%; }
+  }
+}
+
+/* https://github.com/animate-css/animate.css/tree/v4.1.1
+The MIT License (MIT)
+
+Copyright (c) 2020 Daniel Eden
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/* https://github.com/miniMAC/magic
+The MIT License (MIT)
+
+Copyright (c) 2022 Christian Pucci
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/

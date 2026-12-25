@@ -52,7 +52,7 @@ for(const post of ready.slice(0,3)){
 }
 await assert.rejects(access(new URL('photos.html',base)),{code:'ENOENT'});
 assert.doesNotMatch(await text('sitemap.xml'),/photos\.html/);
-for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat','star-library','star-study','grimoire','astral-notebook','astral-chapters','fold-reader','fold-desk','paper-tabs','blog-book','research-fold','profile-fold','contact-fold','classroom']){
+for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat','star-library','star-study','grimoire','astral-notebook','astral-chapters','fold-reader','fold-desk','paper-tabs','blog-book','research-fold','profile-fold','contact-fold','classroom','hand-lettering','desk-craft']){
   const path='css/'+file+'.css';
   await checkFile(path);
   for(const [,asset] of (await text(path)).matchAll(/url\(["']?\.\.\/([^"')?#]+)/g))await checkFile(asset);

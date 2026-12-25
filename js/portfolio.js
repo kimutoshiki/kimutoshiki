@@ -1,6 +1,7 @@
 import {mountWindow} from './study-window.js?v=20261225-f1';
 import {mountDiorama} from './diorama.js?v=pastel1';
-import {mountCat} from './study-cat.js?v=fold1';
+import {mountCat} from './study-cat.js?v=desk2';
+import {mountCraft} from './desk-craft.js?v=desk2';
 import {mountFolds} from './fold-desk.js?v=craft1';
 import {readNotebookArticles} from './notebook-articles.js';
 
@@ -83,3 +84,4 @@ mountWindow();
 mountCat(document.getElementById('study-cat'));
 mountDiorama();
 mountFolds();
+mountCraft();
