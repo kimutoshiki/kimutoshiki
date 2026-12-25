@@ -2,19 +2,14 @@
 (() => {
   const card = document.querySelector('#main .contact-card');
   if (!card) return;
-  const toggle = card.querySelector('.letter-toggle');
-  const action = toggle.querySelector('span');
   const address = card.querySelector('.email-address');
   const copy = card.querySelector('.copy-email');
   const status = card.querySelector('.copy-status');
   let timer;
 
-  toggle.addEventListener('click', () => {
-    const raised = card.classList.toggle('letter-raised');
-    action.textContent = raised ? '便箋を戻す' : '便箋を出す';
-  });
-
   copy.addEventListener('click', async () => {
+    if (copy.hasAttribute('aria-busy')) return;
+    copy.setAttribute('aria-busy', 'true');
     clearTimeout(timer);
     status.textContent = '';
     copy.classList.remove('copied');
@@ -31,11 +26,13 @@
       selection?.removeAllRanges();
       selection?.addRange(range);
       status.textContent = '手動でコピーしてください';
+    } finally {
+      copy.removeAttribute('aria-busy');
     }
     timer = setTimeout(() => {
       status.textContent = '';
       copy.classList.remove('copied');
     }, 4400);
   });
-  toggle.hidden = copy.hidden = false;
+  copy.hidden = false;
 })();

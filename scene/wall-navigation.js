@@ -4,8 +4,7 @@ export const WALL_LINKS = [
   {id:'profile',label:'プロフィール',href:'profile.html',x:-1.95,y:5.17,angle:.008},
   {id:'research',label:'研究・活動',href:'research.html',x:0,y:5.17,angle:-.006},
   {id:'blog',label:'ブログ',href:'blog.html',x:1.95,y:5.17,angle:.012},
-  {id:'gallery',label:'写真',href:'photos.html',x:-.98,y:4.55,angle:-.012},
-  {id:'contact',label:'お問い合わせ',href:'contact.html',x:.98,y:4.55,angle:.009},
+  {id:'contact',label:'お問い合わせ',href:'contact.html',x:0,y:4.55,angle:.009},
 ];
 // The original PNGs are 1536 × 1024 and share this paper/tape silhouette.
 // These pixel coordinates also drive UVs, picking, and projected accessible links.

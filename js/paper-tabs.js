@@ -1,31 +1,47 @@
-// A local, reversible peel. The page and its links remain usable without the sticker.
+// Two pieces of paper share each tab. Native navigation works independently.
 (() => {
-  const page = document.body.dataset.page;
-  const labels = new Map([
-    ['profile', '本と名札'],
-    ['research', 'ノートと鉛筆'],
-    ['blog', '便箋と万年筆'],
-    ['photos', 'カメラと写真'],
-    ['contact', '手紙'],
-  ]);
+  const tabs = {
+    profile: ['ランドセル', 'bag', 'books'],
+    research: ['地球儀', 'globe', 'lens'],
+    blog: ['ノート', 'notebook', 'pencils'],
+    contact: ['折り紙の船', 'ship', 'tulip']
+  };
   const heading = document.querySelector('#main .page-heading-inner');
-  if (!heading || !labels.has(page) || heading.querySelector('.paper-tab')) return;
-
-  const sticker = document.createElement('button');
-  sticker.type = 'button';
-  sticker.className = 'paper-tab';
-  sticker.setAttribute('aria-label', labels.get(page) + 'のシールをめくる');
-  sticker.setAttribute('aria-pressed', 'false');
-  sticker.addEventListener('click', () => {
-    sticker.setAttribute('aria-pressed', String(sticker.getAttribute('aria-pressed') !== 'true'));
-  });
-
-  const art = new Image(256, 208);
-  art.alt = '';
-  art.draggable = false;
-  art.addEventListener('load', () => {
-    sticker.append(art);
+  const tab = tabs[document.body.dataset.page];
+  const stickers = [...document.querySelectorAll('.scrap')];
+  if (heading && tab && !heading.querySelector('.paper-tab')) {
+    const sticker = document.createElement('button');
+    sticker.type = 'button';
+    sticker.className = 'paper-tab';
+    sticker.hidden = true;
+    sticker.setAttribute('aria-label', tab[0] + 'のシールをめくる');
+    sticker.setAttribute('aria-pressed', 'false');
+    for (const name of tab.slice(1)) {
+      const cut = document.createElement('span');
+      cut.className = 'cutout';
+      cut.dataset.paper = name;
+      cut.setAttribute('aria-hidden', 'true');
+      sticker.append(cut);
+    }
     heading.append(sticker);
-  }, { once: true });
-  art.src = 'images/stickers/tab-' + page + '.svg';
+    stickers.push(sticker);
+  }
+
+  // Reserve the heading space, but don't offer an empty button on a slow connection.
+  if (!stickers.length) return;
+  const sheets = ['classroom', 'learning'].map(name => {
+    const art = new Image();
+    art.src = 'images/stickers/' + name + '.webp';
+    return art.decode();
+  });
+  Promise.all(sheets).then(() => {
+    for (const sticker of stickers) {
+      sticker.hidden = false;
+      sticker.addEventListener('click', () => {
+        sticker.setAttribute('aria-pressed', String(sticker.getAttribute('aria-pressed') !== 'true'));
+      });
+    }
+  }, () => {
+    for (const sticker of stickers) sticker.remove();
+  });
 })();

@@ -89,6 +89,11 @@ try {
           const copy = leaf.querySelector('.leaf-copy');
           if (copy.scrollHeight>copy.clientHeight+2 || copy.scrollWidth>copy.clientWidth+1)
             overflow.push([num,copy.scrollHeight-copy.clientHeight,copy.scrollWidth-copy.clientWidth]);
+          const motif = leaf.querySelector('.leaf-coda');
+          if (leaf.classList.contains('leaf-short')) {
+            const gap = motif.getBoundingClientRect().top - leaf.querySelector('p').getBoundingClientRect().bottom;
+            if (gap < 0 || !motif.dataset.paper) overflow.push([num,'sticker',gap]);
+          }
           const link = leaf.querySelector('h3 a');
           if (!link.parentElement.hidden) texts.push([link.hash.slice(1),'']);
           texts.at(-1)[1]+=leaf.querySelector('p').textContent;

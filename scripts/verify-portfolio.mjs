@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
-import {PHOTO_CATALOG} from '../scene/photo-catalog.js';
 const base=new URL('../',import.meta.url);
 const text=file=>readFile(new URL(file,base),'utf8');
 const html=await text('index.html');
 const blog=await text('blog.html');
-const links=['profile','research','blog','photos','contact'].map(k=>k+'.html');
+const links=['profile','research','blog','contact'].map(k=>k+'.html');
 const nav=html.match(/<nav\b[^>]*id="home-menu"[^>]*>([\s\S]+?)<\/nav>/)[1];
 assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),links);
 assert.doesNotMatch(html,/思い出の地図|早稲田と唐津の風景|#architecture|#memories/);
@@ -27,6 +26,7 @@ async function checkFile(path){
 }
 for(const file of ['index.html',...links]){
   const page=await text(file);
+  assert.doesNotMatch(page,/href="(?:\.\/)?photos\.html|写真帖|写真一覧/);
   assert.match(page,/js\/paper-press\.js/);
   for(const [,set] of page.matchAll(/\bsrcset="([^"]+)"/g)){
     for(const candidate of set.split(','))await checkFile(candidate.trim().split(/[?\s]/)[0]);
@@ -50,8 +50,9 @@ for(const post of ready.slice(0,3)){
   const id=post.match(/id="([^"]+)"/)[1];
   assert(current.includes('blog.html#'+id)&&current.includes(title),'Refresh the static entry for '+id);
 }
-for(const [,id] of html.matchAll(/href="photos.html#photo-([^"]+)"/g))assert(PHOTO_CATALOG.some(p=>p.id===id));
-for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat','star-library','star-study','grimoire','astral-notebook','astral-chapters','fold-reader','fold-desk','paper-tabs','blog-book','research-fold','profile-fold','contact-fold']){
+await assert.rejects(access(new URL('photos.html',base)),{code:'ENOENT'});
+assert.doesNotMatch(await text('sitemap.xml'),/photos\.html/);
+for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat','star-library','star-study','grimoire','astral-notebook','astral-chapters','fold-reader','fold-desk','paper-tabs','blog-book','research-fold','profile-fold','contact-fold','classroom']){
   const path='css/'+file+'.css';
   await checkFile(path);
   for(const [,asset] of (await text(path)).matchAll(/url\(["']?\.\.\/([^"')?#]+)/g))await checkFile(asset);

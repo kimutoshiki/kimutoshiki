@@ -105,7 +105,7 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
   function enlarge() {
     if(dialog.open || !alive)return;
     dialog.append(card);card.classList.add('is-notebook');
-    object.textContent='ブログの手帖';close.setAttribute('aria-label','手帖をしまう');
+    object.textContent='ブログの手帖';close.setAttribute('aria-label','閉じる');
     card.append(stage,entries,tools);dialog.showModal();document.documentElement.style.overflow='hidden';
     if(keyboard)go.focus({preventScroll:true});else close.focus({preventScroll:true});
     resize();

@@ -99,7 +99,7 @@ assert.deepEqual({ writes, selectors, worldUpdates, frustumUpdates }, { writes: 
 // Replacing the accessible container is a real dirty condition, even if the
 // camera and viewport are unchanged. Cached references must not target old DOM.
 ({ anchors, container } = createAnchors());
-checkProjection(320, 568); assert.equal(selectors, 5);
+checkProjection(320, 568); assert.equal(selectors, WALL_LINKS.length);
 
 // Once initialized, camera motion updates projection only, never fixed geometry.
 worldUpdates = selectors = 0;

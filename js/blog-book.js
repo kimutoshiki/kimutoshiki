@@ -2,6 +2,7 @@
 // Only posts with a real body receive an expanded-state button in blog-reader.js.
 (() => {
   'use strict';
+  const motifs = ['pencils','plant','books','crane','bulb','bag','notes','tulip','rulers','blocks','globe','ship','sakura','palette'];
   const tools = document.getElementById('blog-tools');
   const posts = Array.from(document.querySelectorAll('#blog-posts .blog-item[id]'))
     .filter(item => item.querySelector('.blog-header[aria-expanded]'))
@@ -175,6 +176,9 @@
     }
     const { post, offset, text } = sheet;
     page.dataset.number = i;
+    const motif = page.querySelector('.leaf-coda');
+    motif.classList.add('cutout');
+    motif.dataset.paper = motifs[posts.indexOf(post) % motifs.length];
     fill(page,post,offset,text);
     page.querySelector('.leaf-number').textContent = String(i+1).padStart(2,'0');
     const corner = page.querySelector('.leaf-corner');
@@ -238,10 +242,11 @@
     old.append(...spread.children);
     current = target;
     for (let side = 0; side < columns; side++) spread.append(renderPage(current + side));
+    const motifSpace = 5.6 * parseFloat(getComputedStyle(document.documentElement).fontSize);
     for (const page of spread.querySelectorAll('[data-number]')) {
       const content = page.querySelector('.leaf-copy');
       const room = content.getBoundingClientRect().bottom - page.querySelector('p').getBoundingClientRect().bottom;
-      if (room > 89) page.classList.add('leaf-short');
+      if (room > motifSpace) page.classList.add('leaf-short');
       if (content.scrollHeight > content.clientHeight + 2) {
         content.tabIndex = 0;
         content.classList.add('leaf-long');

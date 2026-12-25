@@ -28,7 +28,7 @@
 #study-artwork [data-object=pen] span { bottom: calc(100% + 5.9cqw); }
 #study-artwork [data-object=contact] span { bottom: calc(100% + 5.45cqw); }
 #study-artwork [data-object=blog] span { bottom: calc(100% + 3.1cqw); }
-#study-artwork :is([data-object=profile],[data-object=research],[data-object=photos],[data-object=bank]) span {
+#study-artwork :is([data-object=profile],[data-object=research],[data-object=castle],[data-object=bank]) span {
   bottom: calc(100% + 1.7cqw);
 }
 #study-artwork [data-object=pen]:focus-visible { outline: 2px solid #355675; }

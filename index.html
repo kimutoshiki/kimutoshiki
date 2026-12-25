@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>木村紀喜のホームページ</title>
-<meta name="description" content="佐賀県唐津市出身。早稲田大学で小学校教育の研究と実践に取り組む木村紀喜のホームページ。プロフィール、研究・活動、ブログ、写真を紹介します。">
+<meta name="description" content="佐賀県唐津市出身。早稲田大学で小学校教育の研究と実践に取り組む木村紀喜のホームページ。プロフィール、研究・活動、ブログを紹介します。">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#e8f8ff">
 <link rel="canonical" href="https://kimutoshiki.com/">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="木村紀喜のホームページ">
 <meta property="og:title" content="木村紀喜のホームページ">
-<meta property="og:description" content="プロフィール、研究・活動、ブログ、写真を掲載しています。">
+<meta property="og:description" content="プロフィール、研究・活動、ブログを掲載しています。">
 <meta property="og:url" content="https://kimutoshiki.com/">
 <meta property="og:image" content="https://kimutoshiki.com/images/study/papercraft-1536.webp">
 <meta property="og:image:width" content="1536">
@@ -23,16 +23,18 @@
 <link rel="alternate icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/site-fonts.css?v=20261118-fieldwalk"/>
-<link rel="stylesheet" href="css/portfolio.css?v=20261225-f1">
+<link rel="stylesheet" href="css/portfolio.css?v=craft1">
 <link rel="stylesheet" href="css/study-cat.css?v=fold1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kimutoshiki.com/#website","url":"https://kimutoshiki.com/","name":"木村紀喜のホームページ","alternateName":["木村紀喜","Toshiki Kimura"],"inLanguage":"ja","publisher":{"@id":"https://kimutoshiki.com/#person"}},{"@type":"Person","@id":"https://kimutoshiki.com/#person","name":"木村紀喜","alternateName":["木村 紀喜","Toshiki Kimura"],"url":"https://kimutoshiki.com/","description":"早稲田大学教職大学院で小学校教育、授業づくり、生成AIの教育利用を研究。佐賀県唐津市出身。","sameAs":["https://github.com/kimutoshiki"]}]}</script>
 <script>try{if(localStorage.getItem("kimutoshiki.reduceMotion")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.motion="off"}catch{}</script>
 <link rel="stylesheet" href="css/binding.css?v=20261225-f2">
-<link rel="stylesheet" href="css/diorama.css?v=fold1">
+<link rel="stylesheet" href="css/diorama.css?v=craft1">
 <link rel="stylesheet" href="css/grimoire.css?v=pastel1">
 <link rel="stylesheet" href="css/star-library.css?v=fold1">
-<link rel="stylesheet" href="css/star-study.css?v=fold1">
-<link rel="stylesheet" href="css/fold-desk.css?v=fold1">
+<link rel="stylesheet" href="css/star-study.css?v=craft1">
+<link rel="stylesheet" href="css/fold-desk.css?v=craft1">
+<link rel="stylesheet" href="css/classroom.css?v=craft1">
+<script defer src="js/paper-tabs.js?v=craft1"></script>
 <script defer src="js/paper-press.js?v=pastel1"></script>
 </head>
 <body id="top">
@@ -44,7 +46,6 @@
       <a href="profile.html">プロフィール</a>
       <a href="research.html">研究・活動</a>
       <a href="blog.html">ブログ</a>
-      <a href="photos.html">写真</a>
       <a href="contact.html">お問い合わせ</a>
     </nav>
     <details class="nav-mobile">
@@ -53,7 +54,6 @@
         <a href="profile.html">プロフィール</a>
       <a href="research.html">研究・活動</a>
       <a href="blog.html">ブログ</a>
-      <a href="photos.html">写真</a>
       <a href="contact.html">お問い合わせ</a>
 
       </nav>
@@ -65,13 +65,13 @@
     <div class="personal">
       <div class="personal-inner">
         <div class="paper-plane" aria-hidden="true"><i></i></div>
-        <button type="button" class="scrap scrap-left" aria-label="本のシールをめくって万年筆を見る" aria-pressed="false" hidden>
-          <img src="images/stickers/home-ink.svg" alt="" width="120" height="112">
-          <img src="images/stickers/home-books.svg" alt="" width="120" height="112">
+        <button type="button" class="scrap scrap-left" aria-label="色鉛筆のシールをめくる" aria-pressed="false" hidden>
+          <span class="cutout" data-paper="books" aria-hidden="true"></span>
+          <span class="cutout" data-paper="pencils" aria-hidden="true"></span>
         </button>
-        <button type="button" class="scrap scrap-right" aria-label="桜のシールをめくってカメラを見る" aria-pressed="false" hidden>
-          <img src="images/stickers/home-camera.svg" alt="" width="120" height="112">
-          <img src="images/stickers/home-blossom.svg" alt="" width="120" height="112">
+        <button type="button" class="scrap scrap-right" aria-label="折り鶴のシールをめくる" aria-pressed="false" hidden>
+          <span class="cutout" data-paper="tulip" aria-hidden="true"></span>
+          <span class="cutout" data-paper="crane" aria-hidden="true"></span>
         </button>
         <h1 id="name">木村 紀喜</h1>
         <p class="latin-name" lang="en">Toshiki Kimura</p>
@@ -97,18 +97,18 @@
         <a href="profile.html" class="desk-sign" aria-label="木村 紀喜のプロフィール"></a>
         <a class="desk-object" data-object="profile" href="profile.html" aria-label="大隈重信像からプロフィール"><span>プロフィール</span></a>
         <a class="desk-object" data-object="research" href="research.html" aria-label="大隈講堂から研究・活動"><span>研究・活動</span></a>
-        <a class="desk-object" data-object="photos" href="photos.html" aria-label="唐津城から写真"><span>写真</span></a>
+        <a class="desk-object" data-object="castle" href="research.html#activities" aria-label="活動実績"><span>活動実績</span></a>
         <a class="desk-object" data-object="bank" href="blog.html" aria-label="旧唐津銀行からブログ"><span>ブログ</span></a>
-        <a class="desk-object" data-object="blog" href="blog.html" aria-label="机の上の薄紫の手帖を開く"><span>手帖を開く</span></a>
+        <a class="desk-object" data-object="blog" href="blog.html" aria-label="ブログを読む"><span>ブログを読む</span></a>
         <a class="desk-object" data-object="contact" href="contact.html" aria-label="封筒からお問い合わせ"><span>お問い合わせ</span></a>
         <button type="button" class="desk-object" data-object="lamp" hidden aria-label="卓上ランプで書斎の光を変える"><span>光を変える</span></button>
       </div>
       <div class="desk-tools" hidden>
-        <button type="button" id="book-open" aria-label="ブログの手帖を開く"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>手帖を開く</button>
+        <button type="button" id="book-open" aria-label="ブログを読む"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>ブログを読む</button>
         <button type="button" id="season-open" aria-controls="preferences" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 17h11m4 0h3"/><circle cx="11" cy="6" r="2.4"/><circle cx="16" cy="17" r="2.4"/></svg><span>書斎の光</span></button>
       </div>
       <div id="preferences" hidden role="group" aria-label="書斎の設定">
-        <div class="prefs-title">書斎のしつらえ <button type="button" id="prefs-close" aria-label="設定を閉じる">×</button></div>
+        <div class="prefs-title">書斎の設定 <button type="button" id="prefs-close" aria-label="設定を閉じる">×</button></div>
         <fieldset data-pref="season"><legend>季節</legend>
           <button type="button" value="auto">自動</button><button type="button" value="spring">春</button><button type="button" value="summer">夏</button><button type="button" value="autumn">秋</button><button type="button" value="winter">冬</button>
         </fieldset>
@@ -122,21 +122,12 @@
   <div class="folio">
     <div class="current">
       <section aria-labelledby="posts-title">
-        <div class="section-line"><h2 id="posts-title">新しい記事</h2><a href="blog.html">ブログ一覧 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
+        <div class="section-line"><h2 id="posts-title"><span class="cutout" data-paper="notebook" aria-hidden="true"></span>新しい記事</h2><a href="blog.html">ブログ一覧 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
         <ul id="recent-entries">
-          <li><a href="blog.html#post-20260615-8"><time datetime="2026-06-15">2026.06.15</time><span>活動</span><strong>生成AIリテラシー検定（2026年1月）を受験しました。</strong></a></li>
-          <li><a href="blog.html#post-20260526-10"><time datetime="2026-05-26">2026.05.26</time><span>思考</span><strong>生成AIによって出力された情報の鵜呑みについて</strong></a></li>
-          <li><a href="blog.html#post-20260525-11"><time datetime="2026-05-25">2026.05.25</time><span>お知らせ</span><strong>ITパスポート試験に合格しました。</strong></a></li>
+          <li><a href="blog.html#post-20260615-8"><span class="cutout" data-paper="palette" aria-hidden="true"></span><time datetime="2026-06-15">2026.06.15</time><span>活動</span><strong>生成AIリテラシー検定（2026年1月）を受験しました。</strong></a></li>
+          <li><a href="blog.html#post-20260526-10"><span class="cutout" data-paper="bulb" aria-hidden="true"></span><time datetime="2026-05-26">2026.05.26</time><span>思考</span><strong>生成AIによって出力された情報の鵜呑みについて</strong></a></li>
+          <li><a href="blog.html#post-20260525-11"><span class="cutout" data-paper="notes" aria-hidden="true"></span><time datetime="2026-05-25">2026.05.25</time><span>お知らせ</span><strong>ITパスポート試験に合格しました。</strong></a></li>
         </ul>
-      </section>
-      <section aria-labelledby="pictures-title">
-        <div class="section-line"><h2 id="pictures-title">写真帖</h2><a href="photos.html">写真一覧 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
-        <div class="print-strip">
-          <a href="photos.html#photo-waseda-night"><figure><img loading="lazy" decoding="async" src="images/journeys/waseda-night-thumb.webp" alt="夜の大隈講堂と大隈重信像" width="320" height="320"><figcaption>早稲田</figcaption></figure></a>
-          <a href="photos.html#photo-kyukeisha-karatsu"><figure><img loading="lazy" decoding="async" src="images/journeys/kyukeisha-karatsu-thumb.webp" alt="東京唐津くんち" width="320" height="320"><figcaption>久敬社</figcaption></figure></a>
-          <a href="photos.html#photo-paris-blue-hour"><figure><img loading="lazy" decoding="async" src="images/journeys/paris-blue-hour-thumb.webp" alt="エッフェル塔からの夜景" width="320" height="320"><figcaption>パリ</figcaption></figure></a>
-        </div>
-
       </section>
     </div>
   </div>
@@ -145,9 +136,8 @@
   <div><p>© Toshiki Kimura</p><nav aria-label="ページ末尾"><a href="profile.html">プロフィール</a>
       <a href="research.html">研究・活動</a>
       <a href="blog.html">ブログ</a>
-      <a href="photos.html">写真</a>
       <a href="contact.html">お問い合わせ</a></nav><a href="#top">上へ ↑</a></div>
 </footer>
-<script type="module" src="js/portfolio.js?v=fold1"></script>
+<script type="module" src="js/portfolio.js?v=craft1"></script>
 </body>
 </html>

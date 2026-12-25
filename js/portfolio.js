@@ -1,7 +1,7 @@
 import {mountWindow} from './study-window.js?v=20261225-f1';
 import {mountDiorama} from './diorama.js?v=pastel1';
 import {mountCat} from './study-cat.js?v=fold1';
-import {mountFolds} from './fold-desk.js?v=fold1';
+import {mountFolds} from './fold-desk.js?v=craft1';
 import {readNotebookArticles} from './notebook-articles.js';
 
 const mobile=document.querySelector('.nav-mobile');
@@ -36,12 +36,16 @@ whenNear(document.querySelector('#recent-entries'),async()=>{
   document.querySelector('.current').classList.add('in-view');
   try{
     const articles=await readNotebookArticles();
-    const entries=articles.slice(0,3).map(post=>{
+    const entries=articles.slice(0,3).map((post,i)=>{
       const row=document.createElement('li'),link=document.createElement('a'),title=document.createElement('strong');
       const date=document.createElement('time'),category=document.createElement('span');
       link.href=post.href;date.dateTime=post.date.replaceAll('.','-');date.textContent=post.date;
       category.textContent=post.category;title.textContent=post.title;
-      link.append(date,category,title);row.append(link);return row;
+      const art=document.createElement('span');
+      art.className='cutout';
+      art.dataset.paper=['palette','bulb','notes'][i];
+      art.setAttribute('aria-hidden','true');
+      link.append(art,date,category,title);row.append(link);return row;
     });
     document.querySelector('#recent-entries').replaceChildren(...entries);
   }catch{}
@@ -57,13 +61,13 @@ async function readBook(event){
   busy=true;book.setAttribute('aria-busy','true');
   const card=document.createElement('div');
   card.className='study-link-card';
-  card.innerHTML='<span class="study-link-object">薄紫の手帖</span><a class="study-link-go" href="blog.html">ブログへ</a><button type="button" class="study-link-close" aria-label="手帖をしまう">×</button>';
+  card.innerHTML='<span class="study-link-object">ブログ</span><a class="study-link-go" href="blog.html">ブログへ</a><button type="button" class="study-link-close" aria-label="閉じる">×</button>';
   const parking=document.createDocumentFragment();parking.append(card);
   const dismiss=()=>{dismissBook?.();dismissBook=null;card.remove();source.focus({preventScroll:true});};
   card.querySelector('button').onclick=dismiss;
   try{
     const [{presentNotebook}]=await Promise.all([
-      import('./notebook-view.js?v=fold1'),loadSheet('notebook'),
+      import('./notebook-view.js?v=craft1'),loadSheet('notebook'),
       loadSheet('fold-reader').catch(()=>{}),
       loadSheet('astral-notebook').catch(()=>{}) // The reader can run without its decorative layer.
     ]);
@@ -79,9 +83,3 @@ mountWindow();
 mountCat(document.getElementById('study-cat'));
 mountDiorama();
 mountFolds();
-for (const sticker of document.querySelectorAll('.scrap')) {
-  sticker.hidden = false;
-  sticker.addEventListener('click', () => {
-    sticker.setAttribute('aria-pressed', String(sticker.getAttribute('aria-pressed') !== 'true'));
-  });
-}

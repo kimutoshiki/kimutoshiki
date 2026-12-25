@@ -35,7 +35,7 @@ function solid(hit){
   const material=Array.isArray(hit.object.material)?hit.object.material[hit.face.materialIndex]:hit.object.material;
   return material.visible!==false&&(!material.transparent||material.opacity>=.2);
 }
-assert.equal(menu.targets.length,5);
+assert.equal(menu.targets.length,WALL_LINKS.length);
 for(const target of menu.targets){
   const paper=target.object,geometry=paper.geometry,positions=geometry.attributes.position,uv=geometry.attributes.uv;
   assert.equal(paper.userData.targetId,target.id);
@@ -88,7 +88,7 @@ if(!markup.length){
     return [all,attributes,key,content];
   });
 }
-assert.equal(markup.length,5,'Exactly five real HTML navigation links remain available');
+assert.equal(markup.length,WALL_LINKS.length,'The HTML and wall have the same destinations');
 for(const [all,attributes,key,content] of markup){
   const expected=WALL_LINKS.find(link=>link.id===key);assert(expected);
   assert.equal(attributes.match(/\bhref="([^"]+)"/)?.[1],expected.href,'Link goes to its corresponding standalone page');
@@ -114,14 +114,14 @@ for(const [width,height] of [[1280,720],[390,844],[320,568]]){
   for(const link of anchors.values()){assert.equal(link.style.visibility,'hidden');assert.equal(link.tabIndex,-1);}
 }
 const labelRequests=requests.filter(request=>request.url.includes('/images/navigation/'));
-assert.equal(labelRequests.length,6);
+assert.equal(labelRequests.length,WALL_LINKS.length+1);
 let readyResolved=false;menu.ready.then(()=>{readyResolved=true;});
 for(const request of labelRequests.filter(request=>request.url!==WALL_TITLE.src)){
   const bytes=await readFile(new URL('..'+request.url,import.meta.url));
   assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
   request.onLoad(new T.Texture());
 }
-await Promise.resolve();assert.equal(readyResolved,false,'Readiness waits for the supplied title, not just the five labels');assert.equal(menu.progress,5/6);
+await Promise.resolve();assert.equal(readyResolved,false,'Readiness waits for the supplied title, in addition to all labels');assert.equal(menu.progress,WALL_LINKS.length/labelRequests.length);
 const titleBytes=await readFile(new URL('..'+WALL_TITLE.src,import.meta.url));
 let lossless;
 for(let offset=12;offset+8<titleBytes.length;){const length=titleBytes.readUInt32LE(offset+4);if(titleBytes.toString('ascii',offset,offset+4)==='VP8L')lossless=titleBytes.subarray(offset+8,offset+8+length);offset+=8+length+(length%2);}
@@ -138,4 +138,4 @@ for(const request of requests.slice(failureStart)){if(request.url===WALL_TITLE.s
 await failedMenu.ready;assert.equal(failedMenu.progress,1);assert.equal(failedTitle.visible,false);assert.equal(failedTitle.userData.wallTitle.state,'failed');failedMenu.dispose();
 const lateStart=requests.length,lateMenu=createWallNavigation(T);lateMenu.dispose();const lateTexture=new T.Texture();let releasedLate=false;lateTexture.addEventListener('dispose',()=>{releasedLate=true;});requests.slice(lateStart).find(request=>request.url===WALL_TITLE.src).onLoad(lateTexture);assert(releasedLate,'A title arriving after disposal is released immediately');
 surfaces.dispose();room.photoWall.dispose();
-console.log(JSON.stringify({result:'PASS',physicalVisibilityRays:testedRays,rectangles,title:{sourcePixels:[2172,724],lossless:true,alpha:true,width:Number(titleSize.x.toFixed(3)),height:Number(titleSize.y.toFixed(3))},checks:['Every physical label triangle is visible in front of the real room and atlas','Original image UVs and background-excluding paper/tape silhouette','Unobstructed full-resolution alpha title with preserved aspect and spacing','Five standalone HTML links with keyboard names and projected hit areas','Desktop, mobile and small-mobile bounds; hidden inspection state','Title-aware readiness, failed-load fallback and safe late-load disposal']},null,2));
+console.log(JSON.stringify({result:'PASS',physicalVisibilityRays:testedRays,rectangles,title:{sourcePixels:[2172,724],lossless:true,alpha:true,width:Number(titleSize.x.toFixed(3)),height:Number(titleSize.y.toFixed(3))},checks:['Every physical label triangle is visible in front of the real room and atlas','Original image UVs and background-excluding paper/tape silhouette','Unobstructed full-resolution alpha title with preserved aspect and spacing','Standalone HTML links with keyboard names and projected hit areas','Desktop, mobile and small-mobile bounds; hidden inspection state','Title-aware readiness, failed-load fallback and safe late-load disposal']},null,2));

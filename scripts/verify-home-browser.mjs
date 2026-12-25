@@ -35,7 +35,7 @@ async function screen(width,height,js=true) {
     await page.goto(base,{waitUntil:'networkidle'});
     await page.evaluate(()=>document.fonts.ready);
     await overflow();
-    assert.equal(await page.locator('#home-menu a').count(),5);
+    assert.equal(await page.locator('#home-menu a').count(),4);
     assert.equal(await page.locator('#recent-entries li a').count(),3);
     assert(await page.locator('#study-image').evaluate(e=>e.naturalWidth>0));
     assert.equal(await page.locator('#world-canvas, #world-stand, [data-study-mode], [data-walk]').count(),0);
@@ -128,7 +128,9 @@ async function screen(width,height,js=true) {
     await page.keyboard.press('Escape');
     await page.waitForSelector('.notebook-inspect',{state:'detached'});
     assert.equal(await page.locator('#memories,#architecture,.arch-card,.mm-sheet').count(),0);
-    const expected={profile:'profile',research:'research',photos:'photos',bank:'blog',contact:'contact'};
+    const expected={profile:'profile',research:'research',bank:'blog',contact:'contact'};
+    assert.equal(await page.locator('[data-object=castle]').getAttribute('href'),'research.html#activities');
+    assert.equal(await page.locator('#pictures-title,.print-strip,a[href*="photos.html"]').count(),0);
     for(const [key,dest] of Object.entries(expected)){
       assert.equal(await page.locator('[data-object='+key+']').getAttribute('href'),dest+'.html');
     }

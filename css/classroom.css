@@ -1,0 +1,162 @@
+/* Transparent paper illustrations. The classroom sheet has slightly
+   offset columns. The cut lines stay within the empty gutters at 1x–3x. */
+.cutout {
+  --plate:url(../images/stickers/classroom.webp);
+  --art-size:313.5%;
+  --x:1.8%;
+  --y:1.35%;
+  display:inline-block;
+  width:4rem;
+  aspect-ratio:1;
+  flex-shrink:0;
+  pointer-events:none;
+  vertical-align:middle;
+  user-select:none;
+  background:var(--plate) var(--x) var(--y) / var(--art-size) var(--art-size) no-repeat;
+  filter:drop-shadow(1px 3px 1.7px #2b4f681e);
+}
+:is([data-paper=crane],[data-paper=globe],[data-paper=rulers]) { --x:48.7%; }
+:is([data-paper=notebook],[data-paper=tulip],[data-paper=palette]) { --x:96%; }
+:is([data-paper=notes],[data-paper=globe],[data-paper=tulip]) { --y:50%; }
+:is([data-paper=scissors],[data-paper=rulers],[data-paper=palette]) { --y:98.5%; }
+.cutout:is([data-paper=books],[data-paper=bulb],[data-paper=plant],[data-paper=blocks],[data-paper=lens],[data-paper=sakura],[data-paper=abacus],[data-paper=ship],[data-paper=bag]) {
+  --plate:url(../images/stickers/learning.webp);
+  --art-size:300%;
+  --x:0%;
+  --y:0%;
+}
+.cutout:is([data-paper=bulb],[data-paper=lens],[data-paper=ship]) { --x:50%; }
+.cutout:is([data-paper=plant],[data-paper=sakura],[data-paper=bag]) { --x:100%; }
+.cutout:is([data-paper=blocks],[data-paper=lens],[data-paper=sakura]) { --y:50%; }
+.cutout:is([data-paper=abacus],[data-paper=ship],[data-paper=bag]) { --y:100%; }
+
+/* Notes are cut from three sheets of construction paper. */
+#main .scrap[aria-pressed=false] .cutout:first-child { opacity:0; transform:scale(.36); }
+#main .scrap .cutout:last-child { filter:drop-shadow(1px 3px 2px #3e577229); }
+#main .scrap:not([aria-pressed=true]) .cutout[data-paper=pencils] { rotate:4deg; }
+#main .scrap:not([aria-pressed=true]) .cutout[data-paper=crane] { rotate:-21deg; }
+#main .personal .entry-links a { position:relative; isolation:isolate; }
+#main .personal .entry-links a::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  border-radius:inherit; background:url(../images/materials/plaster.webp) center/270px; mix-blend-mode:multiply; opacity:.24;
+}
+.folio #recent-entries {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.4vw,36px);
+  margin:clamp(28px,2.6vw,44px) 2px 14px;
+}
+.folio #recent-entries li {
+  --card:#e1f5ef; --strip:#ffd486; --edge:#a6d3c3; --angle:-5deg;
+  position:relative; isolation:isolate; min-width:0; display:flex;
+}
+.folio #recent-entries li:nth-child(2) { --card:#efeaff; --strip:#a7e1eb; --edge:#ccc2ec; --angle:3deg; }
+.folio #recent-entries li:nth-child(3) { --card:#fff3cf; --strip:#f8b7c4; --edge:#eccb94; --angle:-2deg; }
+.folio #recent-entries li::before {
+  content:''; position:absolute; inset:6px 1px -4px; background:var(--edge); border-radius:4px;
+  transform:rotate(calc(var(--angle)*.3)); box-shadow:1px 4px 8px #344b6620; z-index:-1;
+}
+.folio #recent-entries a {
+  position:relative; isolation:isolate; display:grid; grid-template-columns:auto 1fr; width:100%;
+  grid-template-rows:2.5rem auto; gap:.6rem .85rem; align-items:center;
+  background:var(--card); border:0; color:#203c56;
+  padding:1.18rem clamp(1.14rem,1.75vw,1.75rem) 1.65rem;
+  border-radius:4px 4px 17px 4px;
+  box-shadow:inset 0 1px #fff9, 0 2px 1px #30486321, 0 8px 12px #35577512;
+  transform-origin:top center;
+}
+.folio #recent-entries a::before, #main :is(.theme-card,.type-card)::before {
+  content:''; position:absolute; z-index:0; pointer-events:none;
+  width:100%; height:100%; inset:0; border-radius:inherit;
+  background:url(../images/materials/plaster.webp) center/340px;
+  mix-blend-mode:multiply; opacity:.25; mask:none; box-shadow:none;
+}
+.folio #recent-entries a::after {
+  content:''; position:absolute; height:1.24rem; width:28%; top:-.5rem; left:36%; pointer-events:none;
+  transform:rotate(var(--angle)); opacity:.82; background-color:var(--strip);
+  background-image:repeating-linear-gradient(120deg,#ffffff4a 0 4px,transparent 4px 10px);
+  clip-path:polygon(0 0,100% 0,98% 22%,100% 43%,98% 72%,100% 100%,0 100%,2% 70%,0 45%,2% 23%);
+}
+.folio #recent-entries a time { font:500 1rem/1.5 var(--label); color:#345475; letter-spacing:.025em; }
+.folio #recent-entries a span:not(.cutout) { font:600 .85rem/1.4 var(--font); color:#345475; }
+.folio #recent-entries strong {
+  position:relative; align-self:start; grid-column:1/-1;
+  font:600 clamp(1.04rem,1.3vw,1.23rem)/1.73 var(--font);
+  padding-right:.45rem; text-decoration-thickness:1px;
+}
+.folio #recent-entries a .cutout {
+  position:absolute; width:clamp(49px,5.2vw,70px); top:-.83rem; right:.72rem;
+  transform:rotate(calc(-2 * var(--angle))); transform-origin:60% 80%;
+}
+.folio #recent-entries a strong::after {
+  content:''; position:absolute; border:solid #416176; border-width:0 1.5px 1.5px 0;
+  width:.43rem; height:.43rem; transform:rotate(-45deg); right:-.55rem; top:.48em;
+}
+
+/* Six small cut-outs occupy only the number row of the research notes. */
+#main .theme-card { isolation:isolate; grid-template-columns:auto minmax(0,1fr) auto; }
+#main .theme-card>.cutout {
+  grid-area:1/3; width:clamp(53px,5.2vw,74px); align-self:center; justify-self:end; rotate:4deg;
+  margin:-.3rem 0; transform-origin:50% 85%;
+}
+#main .theme-card:nth-child(even)>.cutout { rotate:-6deg; }
+#main .theme-card .theme-tag { margin-inline-end:0; padding-right:0; }
+#main .types-grid .type-card { position:relative; isolation:isolate; }
+#main .types-grid .type-card>.cutout { display:block; width:4.45rem; margin:0 0 .7rem; transform-origin:50% 80%; }
+#main :is(.theme-card,.type-card) :is(h3,p,.theme-tag,.theme-num) { position:relative; }
+#main h2:not(#posts-title) .cutout { width:1.81em; margin:-.24em .3em -.05em 0; rotate:-6deg; }
+#main .leaf-short .leaf-coda.cutout {
+  width:5.25rem; height:auto; left:calc(50% - 2.625rem);
+  background:var(--plate) var(--x) var(--y) / var(--art-size) var(--art-size) no-repeat;
+}
+#main .leaf-short .leaf-coda.cutout::before { left:-1.7rem; }
+#main .leaf-short .leaf-coda.cutout::after { left:calc(100% + 1.18rem); }
+#main .journal .leaf-ribbon span {
+  background-image:repeating-linear-gradient(120deg,#fff2 0 2px,transparent 2px 5px);
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  html:not([data-motion=off]) .folio #recent-entries a,
+  html:not([data-motion=off]) #main :is(.theme-card,.type-card)::after {
+    transition:transform .36s cubic-bezier(.18,.7,.23,1.18),box-shadow .35s;
+  }
+  html:not([data-motion=off]) .folio #recent-entries a:is(:hover,:focus-visible) {
+    transform:perspective(720px) rotateX(4.5deg) rotateZ(calc(var(--angle)*.27)) translateY(-4px);
+    box-shadow:0 13px 18px #33557222;
+  }
+  #main .folio #recent-entries a:active { transform:translateY(2px); }
+  html:not([data-motion=off]) #main :is(.theme-card,.type-card):hover::after { transform-origin:100% 0; transform:scale(1.35); }
+  html:not([data-motion=off]) #main :is(.theme-card,.type-card):hover>.cutout,
+  html:not([data-motion=off]) .folio #recent-entries a:is(:hover,:focus-visible) .cutout {
+    animation:paper-nod .67s cubic-bezier(.18,.67,.35,1) both;
+  }
+  html:not([data-motion=off]) #main .theme-card:hover::before { transform:none; }
+}
+@keyframes paper-nod {
+  26% { rotate:9deg; translate:0 -6px; }
+  58% { rotate:-5deg; translate:0 -2px; }
+}
+@media(max-width:65rem) {
+  .folio #recent-entries a { padding-inline:1rem; column-gap:.6rem; }
+  .folio #recent-entries a time { font-size:.94rem; }
+  .folio #recent-entries a span:not(.cutout) { font-size:.8rem; }
+  .folio #recent-entries a .cutout { right:.4rem; }
+  #main .theme-card { column-gap:.85rem; }
+}
+@media(max-width:57rem) {
+  .folio #recent-entries { grid-template-columns:1fr; gap:1.48rem; }
+  .folio #recent-entries a {
+    grid-template-rows:1.65rem auto; padding:1.15rem 1.3rem 1.04rem 1.2rem; row-gap:.36rem;
+  }
+  .folio #recent-entries a::after { width:4.6rem; left:36%; height:1rem; }
+  .folio #recent-entries strong { font-size:1.03rem; line-height:1.65; padding-right:.6rem; }
+  .folio #recent-entries a .cutout { width:3.14rem; right:.83rem; top:-.38rem; }
+  .folio #recent-entries a strong::after { right:-.25rem; }
+}
+@media(max-width:32rem) {
+  #main .theme-card { column-gap:.52rem; }
+  #main .theme-card .theme-tag { padding-left:.6rem; }
+  #main .theme-card>.cutout { width:2.95rem; }
+  #main .types-grid .type-card>.cutout { width:3.38rem; }
+}
+@media(forced-colors:active) {
+  #main .folio #recent-entries a { border:1px solid CanvasText; }
+}

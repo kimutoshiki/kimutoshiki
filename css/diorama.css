@@ -131,12 +131,12 @@
   .theatre.paused *,.theatre.paused *::before{animation-play-state:paused!important}
   .desk-object:not(:hover,:focus-visible)::before{animation:pinpoint 6.8s 1.6s ease-in-out 2}
   .desk-object[data-object=research]::before{animation-delay:1.2s}
-  .desk-object[data-object=photos]::before{animation-delay:2s}
+  .desk-object[data-object=castle]::before{animation-delay:2s}
   .desk-object[data-object=contact]::before{animation-delay:2.4s}
   .desk-object[data-object=blog]::before{animation-delay:2.8s}
   .desk-object[data-object=lamp]::before{animation-delay:3s}
   .theatre .desk-object:is(:hover,:focus-visible)::before{transition:transform .25s;rotate:90deg}
-  .print-strip a:hover img{transform:perspective(660px) translateY(-5px) rotateY(-7deg) rotateZ(-1deg)}
+
 }
 @keyframes shoji{
   0%{transform:translateX(calc(13% * var(--slide)))}
