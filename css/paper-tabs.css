@@ -1,0 +1,66 @@
+/* Use the existing paper plane's space. Keep the plane if a drawing fails to load. */
+#main .page-heading-inner:has(.paper-tab)::before { content: none; }
+#main .paper-tab {
+  --tilt: -6deg;
+  position: absolute;
+  top: 50%;
+  right: 33%;
+  width: clamp(108px, 16%, 188px);
+  aspect-ratio: 256 / 208;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 28%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-page="research"] #main .paper-tab, [data-page="contact"] #main .paper-tab { --tilt: 5deg; }
+[data-page="photos"] #main .paper-tab { right: 49%; }
+#main .paper-tab img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 48% 86%;
+  transform: rotate(var(--tilt));
+  filter: drop-shadow(1px 2px 1px #26395218) drop-shadow(1px 5px 5px #2639521a);
+}
+#main .paper-tab:focus-visible { outline: 3px solid #355675; outline-offset: 4px; }
+#main .paper-tab[aria-pressed="true"] img {
+  transform: perspective(480px) rotateX(18deg) rotate(calc(-1 * var(--tilt))) translateY(-5%);
+  filter: drop-shadow(0 3px 0 #fff) drop-shadow(2px 12px 6px #26395238);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) #main .paper-tab[aria-pressed="false"]:hover img {
+    transform: perspective(480px) rotateX(9deg) rotate(-1deg) translateY(-4%);
+    filter: drop-shadow(0 2px 0 #fff) drop-shadow(2px 9px 4px #26395230);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) #main .paper-tab img {
+    transition: transform .45s cubic-bezier(.2,.82,.27,1.42), filter .32s ease;
+  }
+  html:not([data-motion="off"]) #main .paper-tab:active img {
+    transform: rotate(var(--tilt)) scale(.94);
+    transition-duration: .08s;
+  }
+}
+@media (max-width: 60rem) {
+  #main .paper-tab { width: 14%; right: 32%; }
+  [data-page="photos"] #main .paper-tab {
+    right: calc(26rem + max(.5rem, (100% - 40rem) * .32));
+    width: clamp(64px, 100% - 39rem, 112px);
+  }
+}
+@media (max-width: 45rem) {
+  body:not([data-page="photos"]) #main .page-heading-inner:has(.paper-tab) { margin-bottom: 2.2rem; }
+  #main .paper-tab { width: 4.8rem; top: calc(100% + 2.22rem); right: 5%; }
+  [data-page="photos"] #main .paper-tab { width: clamp(76px, 27%, 108px); top: 22%; right: 4%; }
+}
+@media print {
+  #main .paper-tab { display: none; }
+}

@@ -4,7 +4,12 @@
  font-family:"Paper Titles";font-weight:700;font-style:normal;font-display:swap;
  src:local("Zen Maru Gothic Bold"),url(../fonts/zen-maru-title.woff2) format("woff2")
 }
+/* Local lettering subsets. The corresponding licenses are in fonts/OFL-*.txt. */
+@font-face{font-family:"Kiwi Labels";font-weight:500;font-display:swap;src:url(../fonts/kiwimaru.woff2) format("woff2")}
+@font-face{font-family:"Margin Notes";font-weight:400;font-display:swap;src:url(../fonts/yomogi.woff2) format("woff2")}
+@font-face{font-family:"Paper Signature";font-weight:600;font-display:swap;src:url(../fonts/caveat.woff2) format("woff2")}
 :root,body.study-detail{
+ --memo:"Margin Notes",var(--font);--label:"Kiwi Labels",var(--display);--signature:"Paper Signature",var(--display);
  --ink:#263952;--wine:#355675;--wine-dark:#233957;--muted:#4b637b;--forest:#275e62;
  --brass:#6ba9c5;--rule:#b8d6e1;--line:#c1dbe6;--paper:#fff;--sheet:#fff;
  --font:"BIZ UDPGothic","BIZ UDPゴシック","Hiragino Kaku Gothic ProN","Yu Gothic Medium",Meiryo,"Noto Sans JP","Study Gothic","Study Gothic Reading",sans-serif;
@@ -13,6 +18,8 @@
  --wave:none;--plum:none
 }
 body#top,body.study-detail{background:#fff;color:var(--ink);font-family:var(--font)}
+body.study-detail #main h2.section-title{font-family:var(--label);font-weight:500}
+body.study-detail #main .section-title .name-en{font:600 clamp(22px,2vw,30px)/1.1 var(--signature);letter-spacing:.02em}
 ::selection{color:#173553;background:#c3eff8}
 .mast,.study-detail .site-header{
   color:#263952;border-top:none;border-bottom:1px solid #d7e6ee;

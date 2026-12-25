@@ -28,7 +28,9 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
   const stage=document.createElement('div');stage.className='notebook-stage';
   canvas.setAttribute('role','img');
   canvas.setAttribute('aria-label','紙の手帖。ブログの記事を見開きで読めます。');
-  stage.append(canvas);
+  const stickers=document.createElement('span');
+  stickers.className='folio-cuts';stickers.setAttribute('aria-hidden','true');
+  stage.append(canvas,stickers);
   const tools=document.createElement('div');tools.className='notebook-tools';
   function button(text) {
     const el=document.createElement('button');el.type='button';el.textContent=text;
@@ -41,6 +43,7 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
   entries.append(listing,counter);counter.textContent='記事を読み込んでいます…';
   let posts=[],index=0,flip=0;
   function updateEntries(){
+    dialog.dataset.folio=String((index/2)%7);
     listing.replaceChildren();
     for(const post of posts.slice(index,index+2)){
       const entry=document.createElement('article'),date=document.createElement('small'),link=document.createElement('a'),copy=document.createElement('p');

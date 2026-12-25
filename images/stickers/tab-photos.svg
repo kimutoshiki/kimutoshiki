@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="208" viewBox="0 0 256 208">
+  <title>小さな旅のカメラとプリント写真</title>
+  <defs>
+    <path id="cut" d="M22 68Q19 50 34 48L40 48 40 33Q40 25 49 25L94 24 104 15 149 14 161 33 180 32 186 20Q188 16 194 20L240 51Q245 55 242 61L224 90 225 146Q225 161 208 163L109 170 60 190Q53 194 49 187L22 141Q20 138 22 127Z"/>
+    <radialGradient id="glass" cx=".29" cy=".21" r=".8">
+      <stop stop-color="#80cecf"/><stop offset=".55" stop-color="#536f9f"/><stop offset="1" stop-color="#344a6d"/>
+    </radialGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#cut" stroke="#cedae7" fill="#cedae7" stroke-width="16" y="3"/>
+    <use xlink:href="#cut" stroke="#fff" fill="#fff" stroke-width="16"/>
+    <g stroke="#344e69" stroke-width="3.7">
+      <g transform="translate(-6 0) rotate(34 194 73)">
+        <rect x="163" y="29" width="66" height="80" rx="4" fill="#fff"/>
+        <path fill="#c5ebfb" stroke="none" d="M170 36H222V92H170Z"/>
+        <circle cx="207" cy="49" r="8" fill="#ffe18e" stroke="none"/>
+        <path d="M170 68 192 51 222 78V92H170Z" fill="#7fc8bd" stroke="none"/>
+        <path d="m170 81 39-16 13 13v14h-52Z" fill="#9ddda5" stroke="none"/>
+      </g>
+      <g transform="rotate(-4 121 101)">
+        <rect x="46" y="29" width="36" height="18" rx="5" fill="#ffd47b"/>
+        <path fill="#f7f9ff" d="M27 57Q27 43 41 43H90L102 21H147L157 43H204Q218 43 218 57V147Q218 161 204 161H41Q27 161 27 147Z"/>
+        <path fill="#ffaebe" d="M27 75H218V144H27Z"/>
+        <path d="M34 82H72M177 82H210" stroke="#ffe2eb" stroke-width="4"/>
+        <path fill="#879fbd" d="M108 30H141L147 43H101Z"/>
+        <path d="M114 35H132" stroke="white" stroke-width="3"/>
+        <rect x="171" y="52" width="32" height="14" rx="4" fill="#364c69"/>
+        <path d="M179 57H193" stroke="#d3c9fa" stroke-width="3"/>
+        <circle cx="48" cy="60" r="6" fill="#85d5c9"/>
+        <circle cx="127" cy="106" r="53" stroke="none" fill="#344e69" opacity=".18"/>
+        <circle cx="122" cy="101" r="53" fill="#a6b5d1"/>
+        <circle cx="122" cy="99" r="49" fill="#fff6e9"/>
+        <circle cx="122" cy="99" r="40" fill="#7cb4cb"/>
+        <circle cx="122" cy="99" r="32" fill="url(#glass)"/>
+        <circle cx="122" cy="99" r="18" fill="#364d70" stroke="none"/>
+        <circle cx="111" cy="88" r="9" fill="white" stroke="none"/>
+        <circle cx="130" cy="106" r="4" fill="#9fe0df" stroke="none"/>
+        <path d="M149 103Q147 117 132 123" stroke="#e4dbfa" stroke-width="3" fill="none"/>
+        <path d="M152 71Q145 60 129 58" stroke="white" stroke-width="3" fill="none"/>
+        <path d="M188 114Q173 102 182 97Q187 94 192 100Q197 94 202 97Q210 103 192 117Z" stroke="none" fill="white"/>
+      </g>
+      <g transform="rotate(-29 64 152)">
+        <rect x="37" y="117" width="55" height="64" rx="3" fill="#fff"/>
+        <path fill="#c8e7ff" stroke="none" d="M42 122H87V166H42Z"/>
+        <circle cx="55" cy="132" r="6" fill="#ffe083" stroke="none"/>
+        <path fill="#83b6ce" stroke="none" d="m42 156 33-21 12 8v23H42Z"/>
+        <path fill="#98d7ab" stroke="none" d="m42 144 45 15v7H42Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

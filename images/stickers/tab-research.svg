@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="208" viewBox="0 0 256 208">
+  <title>方眼ノートと削った鉛筆</title>
+  <defs>
+    <path id="cut" d="M26 40 64 39 65 28Q66 20 76 20L177 18Q189 19 191 28L194 49 208 32Q215 25 221 32L238 48Q244 55 238 63L194 113 199 149Q202 168 185 169L175 171 167 188 135 179 48 188Q36 189 35 176L21 163Q15 157 16 142L20 51Q20 43 26 40Z"/>
+    <pattern id="squares" width="15" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 15V0H15" fill="none" stroke="#b7dcef" stroke-width="1.4"/>
+    </pattern>
+    <g id="ring">
+      <circle cx="68" cy="46" r="5.5" fill="#647c96"/>
+      <path d="M68 46Q66 30 53 41Q49 45 51 51" fill="none" stroke="#344e69" stroke-width="3.8"/>
+      <path d="M55 40Q61 36 65 41" fill="none" stroke="#fff" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#cut" stroke="#c7d9e9" fill="#c7d9e9" stroke-width="16" y="3"/>
+    <use xlink:href="#cut" stroke="#fff" fill="#fff" stroke-width="16"/>
+    <g stroke="#344e69" stroke-width="3.8">
+      <path fill="#ffd3df" d="m20 52q1-10 11-9l103 5 22 131-128-8q-12-1-11-11Z"/>
+      <path fill="#b3dffa" d="M46 45Q45 35 55 34L175 19Q184 19 185 30L199 157Q200 166 189 167L59 182Z"/>
+      <path fill="#9fc2ea" d="m149 156 23-3-3 34-11-10-13 8Z"/>
+      <path fill="#d9dfef" d="m54 41 123-17 14 130q1 7-8 8L51 178 39 51Z"/>
+    </g>
+    <g transform="rotate(-6 111 98)">
+      <rect x="55" y="23" width="126" height="145" rx="8" fill="#fffffc" stroke="#344e69" stroke-width="3.7"/>
+      <rect x="79" y="38" width="93" height="119" fill="url(#squares)"/>
+      <path d="M79 25V166" stroke="#f698ab" stroke-width="2"/>
+      <use xlink:href="#ring"/><use xlink:href="#ring" y="26"/><use xlink:href="#ring" y="52"/><use xlink:href="#ring" y="78"/><use xlink:href="#ring" y="104"/>
+      <path d="M92 52H139" stroke="#8b93bd" stroke-width="6"/>
+      <path fill="#acf0d7" stroke="#408575" stroke-width="2.6" d="M96 107V91H107V107ZM116 107V81H127V107ZM136 107V74H147V107Z"/>
+      <path d="M92 112H153M92 112V72" stroke="#456887" stroke-width="3" fill="none"/>
+      <path d="M94 131l5 5 11-12" stroke="#e2778d" stroke-width="4" fill="none"/>
+    </g>
+    <path d="m109 164 17-37 60-71 6 54-45 48Z" fill="#344e69" opacity=".14"/>
+    <g transform="translate(225 40) rotate(44)" stroke="#344e69" stroke-width="3.7">
+      <path d="M-15 1Q-15-7-7-7H7Q15-7 15 1V132L0 167-15 132Z" fill="#ffd574"/>
+      <path d="M-13 24H-5V130H-13Z" fill="#fff1a1" stroke="none"/>
+      <path d="M5 24H13V132H5Z" fill="#f6aa56" stroke="none"/>
+      <path d="M-15 1Q-15-7-7-7H7Q15-7 15 1V14H-15Z" fill="#ffaec0"/>
+      <path d="M-8-1H2" stroke="#fff" stroke-width="3"/>
+      <rect x="-16" y="10" width="32" height="15" rx="3" fill="#c8e9f4"/>
+      <path d="M-11 17H10" stroke="#84aec3" stroke-width="2"/>
+      <path fill="#ffedca" d="M-15 132Q-8 123-5 132Q0 125 5 132Q10 124 15 132L0 167Z"/>
+      <path fill="#344e69" d="M-5 156Q0 153 5 156L0 167Z"/>
+    </g>
+  </g>
+</svg>

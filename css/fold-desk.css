@@ -1,0 +1,138 @@
+/* Below the sunlight, above the flat paper. All dimensions scale with the artwork. */
+#study-artwork .desk-folds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.desk-fold, .desk-fold > *, .df-note svg { position: absolute; }
+.desk-fold {
+  opacity: 0;
+  transition: opacity .11s .28s;
+}
+.desk-fold.df-up { opacity: 1; transition-delay: 0s; }
+.desk-fold > *, .df-note svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: left center;
+  transition: transform .34s cubic-bezier(.2,.75,.26,1), filter .32s;
+}
+#study-artwork [data-object=pen] {
+  left: 69.3%;
+  top: 52%;
+  height: 4.7%;
+  width: 12.8%;
+  cursor: pointer;
+}
+#study-artwork [data-object=pen] span { bottom: calc(100% + 5.9cqw); }
+#study-artwork [data-object=contact] span { bottom: calc(100% + 5.45cqw); }
+#study-artwork [data-object=blog] span { bottom: calc(100% + 3.1cqw); }
+#study-artwork :is([data-object=profile],[data-object=research],[data-object=photos],[data-object=bank]) span {
+  bottom: calc(100% + 1.7cqw);
+}
+#study-artwork [data-object=pen]:focus-visible { outline: 2px solid #355675; }
+
+/* A hinged lilac cover and three independently fanned leaves. */
+.df-blog > i {
+  clip-path: polygon(7.4% 0, 95.6% 0, 100% 92%, 99.5% 99%, 0 99%);
+  background: linear-gradient(90deg,#b2a6be,#fffced 14%,#fffdf9 96%,#cec3cb);
+  box-shadow: inset 0 -.17cqw #c9bbc8;
+}
+.df-blog > i:nth-child(2) { background: linear-gradient(100deg,#bba9c2,#fff 37%,#fff8eb); }
+.df-blog > i:nth-child(3) {
+  background: repeating-linear-gradient(0deg,transparent 0 .46cqw,#aecedf .46cqw .54cqw),
+              linear-gradient(90deg,#b7a8bf,#fffcf5 22%);
+}
+.df-blog.df-up i:first-child { transform: skewY(-1.5deg); }
+.df-blog.df-up i:nth-child(2) { transform: skewY(-3.2deg) scaleX(.992); transition-delay: .045s; }
+.df-blog.df-up i:nth-child(3) { transform: skewY(-5.2deg) scaleX(.988); transition-delay: .085s; }
+.df-blog.df-up canvas {
+  transform: perspective(54cqw) skewY(-8.8deg) rotateY(-7deg) scaleX(.947);
+  filter: drop-shadow(.14cqw .34cqw .19cqw #51456760);
+}
+#study-artwork:has(.notebook-on-desk) .df-blog { visibility: hidden; }
+
+/* The rear hinge opens before the note slides out of the triangular pocket. */
+.df-contact { filter: drop-shadow(.24cqw .47cqw .25cqw #3546662b); }
+.df-contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0,88% 0,100% 96%,6% 98%);
+  background: #ebd7cb;
+}
+.df-contact canvas { z-index: 1; }
+.df-contact .df-flap {
+  transform-origin: 44% 1%;
+  clip-path: polygon(0 0, 88% 0, 49% 68%);
+  background: linear-gradient(180deg,#dbbdb3,#fff7e9 20%,#fce0d8);
+  transition-delay: .1s;
+}
+.df-contact .df-note {
+  top: 10%;
+  left: 9%;
+  width: 76%;
+  height: 96%;
+  background: #fffbee;
+  border-radius: .18cqw;
+  box-shadow: 0 0 0 .09cqw #e7d1bb, .2cqw 0 .26cqw #71545428;
+  transform-origin: bottom center;
+}
+.df-contact .df-pocket {
+  clip-path: polygon(0 0,49% 54%,88% 0,100% 96%,6% 98%);
+  background: linear-gradient(161deg,transparent 49%,#e0cfc1 50%,#fff9f1 51%),
+              linear-gradient(194deg,#fff8ee 58%,#e8d6c9 59%,#fffcf9 60%);
+}
+.df-contact.df-up canvas { opacity: 0; }
+.df-contact.df-up .df-flap { transform: rotateX(178deg) scaleY(1.27); transition-delay: 0s; }
+.df-contact.df-up .df-note {
+  transform: translateY(-76%) rotate(-4deg) scaleY(1.82);
+  transition-delay: .13s;
+}
+.df-contact.df-up .df-note svg { transform: scaleY(.94); }
+.df-contact.df-writing .df-ink { animation: df-trace .66s .49s ease-in-out both; }
+@keyframes df-trace {
+  from { stroke-dasharray: 170; stroke-dashoffset: 170; }
+  to { stroke-dasharray: 170; stroke-dashoffset: 0; }
+}
+
+/* The pen lifts from its shallow tray, then follows the handwritten loop. */
+.df-pen::before {
+  content: "";
+  position: absolute;
+  inset: -2% -1% 0 -1%;
+  border-radius: 10% 5% 2% 8%;
+  background: linear-gradient(#d68080,#ffb4ad 47%,#f09f9d);
+}
+.df-pen.df-up canvas {
+  transform: translate(-3%,-86%) rotate(-12deg);
+  filter: drop-shadow(.2cqw .54cqw .2cqw #42587862);
+}
+.df-pen.df-writing { z-index: 1; }
+.df-pen.df-writing canvas { animation: df-sign 1.65s ease-in-out; }
+@keyframes df-sign {
+  0%,100% { transform: translate(-3%,-86%) rotate(-12deg); }
+  28% { transform: translate(-170%,-474%) rotate(-27deg); }
+  43% { transform: translate(-137%,-524%) rotate(-28deg); }
+  50% { transform: translate(-145%,-568%) rotate(-33deg); }
+  57% { transform: translate(-155%,-528%) rotate(-28deg); }
+  71% { transform: translate(-104%,-510%) rotate(-20deg); }
+}
+
+/* A small upward pivot keeps the cut-out buildings seated on their bases. */
+.df-model canvas { transform-origin: 50% 100%; }
+.df-model.df-up canvas {
+  transform: perspective(55cqw) rotateX(-3deg) scale(1.065,1.022);
+  filter: drop-shadow(0 .33cqw 0 #fffdf8) drop-shadow(.35cqw .44cqw .25cqw #35466646);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion=off]) #study-artwork .clock-face {
+    transition: translate .34s cubic-bezier(.2,.75,.26,1);
+  }
+  #study-artwork:has(.df-research.df-up) .clock-face { translate: -.44cqw -.27cqw; }
+}
+html[data-motion=off] .desk-folds * { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .desk-folds * { transition: none !important; animation: none !important; }
+}

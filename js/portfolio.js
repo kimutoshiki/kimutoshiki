@@ -1,6 +1,7 @@
 import {mountWindow} from './study-window.js?v=20261225-f1';
 import {mountDiorama} from './diorama.js?v=pastel1';
-import {mountCat} from './study-cat.js?v=pastel1';
+import {mountCat} from './study-cat.js?v=fold1';
+import {mountFolds} from './fold-desk.js?v=fold1';
 import {readNotebookArticles} from './notebook-articles.js';
 
 const mobile=document.querySelector('.nav-mobile');
@@ -16,7 +17,7 @@ const sheets=new Map();
 function loadSheet(name){
   if(!sheets.has(name))sheets.set(name,new Promise((resolve,reject)=>{
     const sheet=document.createElement('link');
-    sheet.rel='stylesheet';sheet.href='css/'+name+'.css?v=pastel1';
+    sheet.rel='stylesheet';sheet.href='css/'+name+'.css?v=fold1';
     sheet.onload=resolve;
     sheet.onerror=()=>{sheets.delete(name);sheet.remove();reject(new Error(name));};
     document.head.append(sheet);
@@ -62,7 +63,8 @@ async function readBook(event){
   card.querySelector('button').onclick=dismiss;
   try{
     const [{presentNotebook}]=await Promise.all([
-      import('./notebook-view.js?v=stars1'),loadSheet('notebook'),
+      import('./notebook-view.js?v=fold1'),loadSheet('notebook'),
+      loadSheet('fold-reader').catch(()=>{}),
       loadSheet('astral-notebook').catch(()=>{}) // The reader can run without its decorative layer.
     ]);
     dismissBook=presentNotebook({card,artwork:document.getElementById('study-artwork'),dismiss,keyboard:!event.detail});
@@ -76,3 +78,10 @@ document.querySelector('.desk-tools').hidden=false;
 mountWindow();
 mountCat(document.getElementById('study-cat'));
 mountDiorama();
+mountFolds();
+for (const sticker of document.querySelectorAll('.scrap')) {
+  sticker.hidden = false;
+  sticker.addEventListener('click', () => {
+    sticker.setAttribute('aria-pressed', String(sticker.getAttribute('aria-pressed') !== 'true'));
+  });
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="208" viewBox="0 0 256 208">
+  <title>ハートの封をした水色の手紙</title>
+  <defs>
+    <path id="cut" d="M20 78 49 58 52 30Q52 19 65 19L109 21Q123 8 142 20L152 21Q155 10 166 10L217 16Q224 17 222 29L219 68Q237 78 232 92L231 174Q231 188 215 188H36Q21 188 21 174Z"/>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#acd8f3"/><stop offset="1" stop-color="#83b4d9"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#cut" stroke="#ccdeec" fill="#ccdeec" stroke-width="16" y="3"/>
+    <use xlink:href="#cut" stroke="#fff" fill="#fff" stroke-width="16"/>
+    <g stroke="#344e69" stroke-width="3.7">
+      <path fill="url(#fold)" d="m22 80 94-60q10-6 20 0l94 60v91q0 15-15 15H37q-15 0-15-15Z"/>
+      <g transform="rotate(5 126 81)">
+        <rect x="49" y="25" width="152" height="118" rx="8" fill="#fffdf6"/>
+        <path d="M68 50H109" stroke="#f097ae" stroke-width="6"/>
+        <path d="M68 70H169M68 86H166M68 102H132" stroke="#a4c5d9" stroke-width="4"/>
+        <rect x="151" y="9" width="63" height="65" rx="3" fill="#fff" stroke-dasharray="3 4" stroke-width="3"/>
+        <path fill="#dbd2fe" stroke="none" d="M158 16H207V67H158Z"/>
+        <path fill="#8bbbaa" stroke="none" d="m158 52 49-15v30h-49Z"/>
+        <circle fill="#ffe396" stroke="none" cx="194" cy="28" r="7"/>
+        <path fill="#fff" stroke-width="2.4" d="M168 57V36H182V57Z"/>
+        <path fill="#fba7b9" stroke-width="2.4" d="M164 36 175 24 186 36Z"/>
+        <circle cx="175" cy="43" r="2.5" fill="#52748c" stroke="none"/>
+        <path d="M158 60H207" stroke="#a4e8f9" stroke-width="5"/>
+      </g>
+      <path fill="#b5e3fb" d="M22 80 126 139 230 80V173Q230 186 217 186H35Q22 186 22 173Z"/>
+      <path fill="#92c9ed" stroke="none" d="m28 179 73-51 25 12 23-12 75 51Z"/>
+      <path fill="#d5f1fc" d="M26 183 111 128Q126 118 141 128L226 183Q222 186 216 186H36Q30 186 26 183Z"/>
+      <path d="M52 176 108 140M200 176 144 140" stroke="#86bad6" stroke-width="2.7" stroke-dasharray="5 6"/>
+      <circle cx="127" cy="141" r="27" fill="#6789a6" opacity=".23" stroke="none"/>
+      <circle cx="126" cy="136" r="26" fill="#ffe997"/>
+      <path fill="#fc9eb2" d="M126 150C120 145 104 135 112 126Q118 120 126 128Q134 120 140 126C148 135 132 145 126 150Z" stroke-width="2.6"/>
+      <path d="M115 131Q116 127 120 129" stroke="white" stroke-width="2.7" fill="none"/>
+    </g>
+  </g>
+</svg>

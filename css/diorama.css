@@ -96,7 +96,9 @@
 }
 @media(prefers-reduced-motion:no-preference){
   html:not([data-motion=off]) .theatre #study-artwork{
-    transform:rotateX(calc(-1.5deg * var(--look-y))) rotateY(calc(2.15deg * var(--look-x))) scale(1.039) translate3d(calc(-.48% * var(--look-x)),calc(-.3% * var(--look-y)),0)
+    /* Leave the front paws in frame at rest. Only overscan during a tilt. */
+    --incline:max(var(--look-x),var(--look-y),calc(-1 * var(--look-x)),calc(-1 * var(--look-y)));
+    transform:rotateX(calc(-1.5deg * var(--look-y))) rotateY(calc(2.15deg * var(--look-x))) scale(calc(1 + .039 * var(--incline))) translate3d(calc(-.48% * var(--look-x)),calc(-.3% * var(--look-y)),0)
   }
   html:not([data-motion=off]) .theatre:not(.opened) .fusuma{
     display:block;top:0;bottom:0;width:50.1%;z-index:5;

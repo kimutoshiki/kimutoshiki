@@ -77,10 +77,27 @@ async function screen(width,height,js=true) {
     }
     await tap('.cat-touch');
     assert(await page.locator('#study-cat').getAttribute('data-gift'));
+    assert.equal(await page.locator('#study-cat').getAttribute('data-play'),width===320?null:'bat');
+    if(width!==320){
+      await page.waitForSelector('#study-cat[data-ready] .cat-arm',{state:'visible'});
+      const playing=await page.locator('#study-cat').evaluate(e=>e.getAnimations({subtree:true}).map(a=>a.animationName));
+      for(const action of ['cat-chase','cat-swipe','cat-listen','cat-curve'])assert(playing.includes(action),action);
+      // A hidden SVG animation can finish before the first touch. Check actual motion too.
+      assert(await page.locator('.cat-arm').evaluate(el=>el.getAnimations()[0]?.playState==='running'));
+    }
     if(width===320)assert.equal(await page.locator('.paper-pop').count(),0);
     else await page.waitForSelector('.paper-pop i:nth-child(7)',{state:'attached',timeout:1100});
     await page.waitForSelector('.paper-pop',{state:'detached'});
+    if(width!==320)await page.waitForFunction(()=>Math.abs(new DOMMatrix(getComputedStyle(document.querySelector('.cat-arm')).transform).b)>.5,null,{timeout:1250});
     assert(await page.evaluate(()=>document.fonts.check('700 36px "Paper Titles"','木村紀喜')));
+    if(width===1440||width===390){
+      await tap('.scrap-left');
+      assert.equal(await page.getAttribute('.scrap-left','aria-pressed'),'true');
+      await tap('.scrap-left');
+      assert.equal(await page.getAttribute('.scrap-left','aria-pressed'),'false');
+      await tap('[data-object=pen]');
+      await page.waitForSelector('.df-contact.df-writing .df-ink',{state:'attached'});
+    }
     await tap('#season-open');
     for(const season of ['spring','summer','autumn','winter','auto']){
       await tap('button[value="'+season+'"]');
@@ -100,6 +117,7 @@ async function screen(width,height,js=true) {
     await tap('[data-object=lamp]');
     await tap(width===390?'[data-object=blog]':'#book-open');
     await page.waitForSelector('.notebook-entry-list a');
+    await page.waitForSelector('.notebook-inspect .folio-cuts');
     assert.match(await page.innerText('.notebook-counter'),/1–2/);
     await page.keyboard.press('ArrowRight');
     assert.match(await page.innerText('.notebook-counter'),/3–4/);

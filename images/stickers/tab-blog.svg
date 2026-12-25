@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="208" viewBox="0 0 256 208">
+  <title>書きかけの便箋と万年筆</title>
+  <defs>
+    <path id="cut" d="M19 46Q58 33 98 41Q135 23 187 28L198 37 216 23Q223 18 231 24Q246 35 238 46L199 99 202 155Q203 168 191 169L151 173 142 184 37 192Q22 192 21 179L16 55Q16 48 19 46Z"/>
+    <linearGradient id="ink" x2="1" y2="0">
+      <stop stop-color="#689bb3"/><stop offset=".36" stop-color="#b1e7ec"/><stop offset=".7" stop-color="#76b8ce"/><stop offset="1" stop-color="#6192b0"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#cut" stroke="#cfdce8" fill="#cfdce8" stroke-width="16" y="3"/>
+    <use xlink:href="#cut" stroke="#fff" fill="#fff" stroke-width="16"/>
+    <g stroke="#344e69" stroke-width="3.8">
+      <path fill="#ffcfdb" d="M23 61 175 48 187 174 35 190 23 183Z"/>
+      <path fill="#ffefee" d="m24 61 151-12 8 116-156 17Z"/>
+      <path fill="#d4c3fa" d="M16 50 93 55 109 41 183 42 195 160 108 178 27 178Z"/>
+      <path fill="#fffefa" d="M20 47Q65 35 100 52Q140 25 187 32L200 155Q162 146 108 173Q67 156 28 171Z"/>
+      <path fill="#e4dff8" stroke="none" d="M93 51 100 57 107 54 116 166 108 171 101 168Z"/>
+      <path d="M100 53 108 171" fill="none" stroke-width="2"/>
+    </g>
+    <path d="M41 72 72 71" stroke="#f5a1b8" stroke-width="7"/>
+    <path d="M42 92Q65 89 83 93M43 108Q64 104 86 108M45 124Q67 120 84 124M47 140 70 138M120 64Q141 54 167 56M121 80Q142 71 161 72M122 96 147 88" stroke="#96b3c6" stroke-width="3.4" fill="none"/>
+    <path d="M66 40 83 44 87 72 77 65 71 72Z" stroke="#9b5977" stroke-width="2" fill="#f5a1b8"/>
+    <path d="M125 154q-15 7-6-7t-3-2" stroke="#55799d" stroke-width="3.3" fill="none"/>
+    <path d="m131 152 23-49 45-58 1 57-33 40Z" fill="#344e69" opacity=".15"/>
+    <g transform="translate(227 33) rotate(39)" stroke="#344e69" stroke-width="3.7">
+      <path fill="url(#ink)" d="M-15 3Q-15-11 0-11T15 3L12 106 8 123H-8L-12 106Z"/>
+      <rect x="-16" y="56" width="32" height="10" rx="3" fill="#ffe292"/>
+      <path fill="#ffe292" d="M-15 12H15V19H4V45Q0 52-4 45V19H-15Z" stroke-width="2.8"/>
+      <path fill="#fff0bb" d="M-8 123H8L13 138 0 158-13 138Z"/>
+      <circle cy="137" r="3" fill="#344e69"/>
+      <path d="M0 137V156" stroke-width="2.3"/>
+      <rect x="-12" y="114" width="24" height="9" rx="3" fill="#b9c6f4"/>
+      <path d="M-6 74-5 99M-5-3H0" stroke="#fff" stroke-width="3" fill="none"/>
+    </g>
+  </g>
+</svg>

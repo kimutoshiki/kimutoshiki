@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="256" height="208" viewBox="0 0 256 208">
+  <title>しおりを挟んだ本と名札</title>
+  <defs>
+    <path id="cut" d="M34 66 84 50 85 44Q85 34 97 34H129V23Q129 15 138 15H161Q169 15 169 23V34H209Q222 34 222 47V119Q222 128 213 131L226 137Q235 142 232 159L229 167Q227 171 221 172L89 193Q78 195 68 189L26 164Q14 157 18 145Q19 140 24 137L30 131 25 129Q15 122 20 110L34 98Q19 92 24 76Q26 69 34 66Z"/>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#e4e6f1"/><stop offset=".36" stop-color="#fffdf5"/><stop offset="1" stop-color="#fff2d7"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#cut" fill="#ccdce6" stroke="#ccdce6" stroke-width="16" y="3"/>
+    <use xlink:href="#cut" fill="white" stroke="white" stroke-width="16"/>
+    <g stroke="#344e69" stroke-width="3.8">
+      <path fill="#f69cac" d="m26 138 132-24 69 25q11 20-3 31L83 193Q76 195 67 189L24 163Q11 152 26 138Z"/>
+      <path fill="#ffc4ce" d="m26 138 132-24 69 25-143 24q-9 2-13 14t5 15l-51-28q-15-12 1-26Z"/>
+      <path fill="url(#paper)" d="M84 169 224 146Q218 154 223 163L83 186Q73 179 84 169Z"/>
+      <path d="m96 174 84-14m11-2 20-3M41 151q-6 3-5 12m26 1q-7 5-6 11" stroke="#bb6b7d" stroke-width="2.4" fill="none"/>
+      <path fill="#a5dcca" d="m30 104 136-23 48 23q11 19-3 30L76 156Q67 157 60 153L24 131Q12 119 30 104Z"/>
+      <path fill="#bbefdc" d="m30 104 136-23 48 23-139 23Q61 129 65 154L24 131Q11 120 30 104Z"/>
+      <path fill="url(#paper)" d="m77 134 134-22q-6 8 0 15L74 149Q69 141 77 134Z"/>
+      <path fill="#ffda74" d="M123 133 142 130 153 156 140 153 134 164Z" stroke-width="3"/>
+      <path fill="#ebcbf5" d="m32 66 121-30 66 19-7 41-123 26Q79 125 72 121L30 97Q16 90 26 73Z"/>
+      <path fill="#d2bcf3" d="M32 66 80 91Q69 101 74 122L29 97Q16 83 32 66Z"/>
+      <path fill="#fff5cb" d="M82 99 210 75V91L81 116Q75 109 82 99Z"/>
+      <path stroke="#9a81c5" d="M43 80Q36 88 39 94M61 89Q53 98 56 105" fill="none" stroke-width="3"/>
+    </g>
+    <g transform="rotate(5 153 76)">
+      <rect x="86" y="35" width="131" height="91" rx="12" fill="#728fa8" opacity=".24" transform="translate(-3 4)"/>
+      <rect x="86" y="35" width="131" height="91" rx="12" fill="#fff" stroke="#344e69" stroke-width="4"/>
+      <path fill="#a5dcfa" d="M88 48Q88 37 99 37H204Q215 37 215 48V57H88Z"/>
+      <path fill="#ffe298" stroke="#344e69" stroke-width="3.5" d="M139 47V25Q139 18 146 18H157Q164 18 164 25V47Z"/>
+      <circle cx="151.5" cy="30" r="4.2" fill="#344e69"/>
+      <path d="M132 47H171" stroke="#344e69" stroke-width="4"/>
+      <rect x="98" y="68" width="41" height="45" rx="7" fill="#d9f2ff"/>
+      <circle cx="118.5" cy="83" r="9.6" fill="#729abc"/>
+      <path fill="#729abc" d="M102 110Q105 96 118.5 96T135 110Q134 113 130 113H107Z"/>
+      <path d="M152 74H200M152 89H191M152 104H174" stroke="#7796ae" stroke-width="5"/>
+      <path fill="#fe9fb4" d="M197 113C192 110 184 104 187 99Q191 94 197 99Q203 93 207 99C211 105 201 111 197 113"/>
+    </g>
+  </g>
+</svg>

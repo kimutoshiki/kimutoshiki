@@ -51,7 +51,7 @@ for(const post of ready.slice(0,3)){
   assert(current.includes('blog.html#'+id)&&current.includes(title),'Refresh the static entry for '+id);
 }
 for(const [,id] of html.matchAll(/href="photos.html#photo-([^"]+)"/g))assert(PHOTO_CATALOG.some(p=>p.id===id));
-for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat','star-library','star-study','grimoire','astral-notebook','astral-chapters']){
+for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat','star-library','star-study','grimoire','astral-notebook','astral-chapters','fold-reader','fold-desk','paper-tabs']){
   const path='css/'+file+'.css';
   await checkFile(path);
   for(const [,asset] of (await text(path)).matchAll(/url\(["']?\.\.\/([^"')?#]+)/g))await checkFile(asset);
