@@ -65,6 +65,16 @@ async function screen(width,height,js=true) {
     await page.waitForSelector('.flier:not(.flying)');
     await page.waitForSelector('.theatre.opened');
     await shot('home');
+    if(width===1440){
+      // Re-enter the moving scene from opposite sides while the tassel swings.
+      for(const [x,light] of [[660,'dusk'],[1080,'night']]){
+        await page.mouse.move(x,260);
+        await page.waitForTimeout(180);
+        const bulb=await page.locator('.lantern-body').boundingBox();
+        await page.mouse.click(bulb.x+bulb.width/2,bulb.y+bulb.height/2,{delay:65});
+        assert.equal(await page.getAttribute('html','data-light'),light);
+      }
+    }
     await tap('.cat-touch');
     assert(await page.locator('#study-cat').getAttribute('data-gift'));
     await tap('#season-open');

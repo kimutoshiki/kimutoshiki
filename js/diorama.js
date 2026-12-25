@@ -17,6 +17,7 @@ export function mountDiorama(){
     <div class="motes" aria-hidden="true"></div>
     <div class="beam" aria-hidden="true"></div>
     <button type="button" class="paper-lantern" aria-label="提灯で書斎の明かりを変える">
+      <span class="lantern-rig" aria-hidden="true">
       <span class="string"></span><span class="lantern-body">
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="43" stroke-width="3"/><circle cx="50" cy="50" r="38" stroke-width="1.2"/></g>
@@ -24,6 +25,7 @@ export function mountDiorama(){
         </svg>
       </span>
       <span class="knot"><i></i></span>
+      </span>
     </button>
     <button class="flier" type="button" aria-label="折り鶴を飛ばす">
       <span class="crane" aria-hidden="true"><i class="wing far-wing"></i><i class="tail"></i><i class="chest"></i><i class="bill"></i><i class="wing near-wing"></i></span>

@@ -4,9 +4,9 @@
   position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;
   perspective:1150px;--look-x:0;--look-y:0;background:#39231b
 }
-#study-artwork{transform-origin:center;transform-style:preserve-3d}
+#study-artwork{transform-origin:center;perspective:inherit}
 .theatre #study-artwork{isolation:auto;transition:transform .76s cubic-bezier(.21,.8,.31,1)}
-.theatre .study-image{position:relative}
+.theatre .study-image{position:relative;pointer-events:none}
 .still .desk-tools{background:linear-gradient(120deg,#291b10ed,#25160fd6);border-color:#e7c488b8;box-shadow:0 2px 7px #180c0699,inset 0 0 0 3px #21130944;backdrop-filter:blur(14px)}
 .still #preferences{z-index:12}
 .theatre .desk-object span{pointer-events:none;border-radius:3px;box-shadow:0 4px 20px #21120b85,inset 0 0 0 3px #31190988}
@@ -51,7 +51,11 @@
 .fusuma{display:none}
 .paper-lantern,.flier{appearance:none;color:inherit;cursor:pointer;outline-offset:0;padding:0;border:0;position:absolute;background:transparent;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform-style:preserve-3d;z-index:4}
 .paper-lantern:focus-visible,.flier:focus-visible{outline:2px solid #fff4ba;outline-offset:2px}
-.paper-lantern{right:3%;top:-1.6%;width:9.5%;height:30%;transform-origin:50% 0;min-width:40px}
+/* Only the paper and cord swing. Keep one stationary hit area under the whole arc. */
+.paper-lantern{right:3%;top:-1.6%;width:9.5%;height:30%;min-width:40px}
+.paper-lantern::before{content:"";position:absolute;inset:12% -27% 27%}
+.lantern-rig{position:absolute;inset:0;transform-origin:50% 0;pointer-events:none}
+.flier .crane{pointer-events:none}
 .string{position:absolute;top:0;left:49%;width:2.8%;height:27%;background:repeating-linear-gradient(49deg,#503020 0 2px,#9a5c2b 2px 3px,#e3b363 3px 4px)}
 .lantern-body{position:absolute;left:9%;width:82%;height:44%;top:23%;border-radius:46% 46% 45% 45% / 37% 37% 42% 42%;display:grid;place-items:center;color:#ffdd9e;
  background:
@@ -107,8 +111,8 @@
   .left-door{left:0;--slide:-1}
   .right-door{right:0;--slide:1}
   .right-door::after{left:3%;right:auto}
-  .theatre .paper-lantern{animation:small-swing 6s ease-in-out infinite;translate:calc(-15% * var(--look-x)) calc(-4% * var(--look-y));transition:translate .65s ease}
-  .theatre .paper-lantern.sway{animation:pendulum 2.58s ease-in-out}
+  .theatre .lantern-rig{animation:small-swing 6s ease-in-out infinite;translate:calc(-15% * var(--look-x)) calc(-4% * var(--look-y));transition:translate .65s ease}
+  .theatre .paper-lantern.sway .lantern-rig{animation:pendulum 2.58s ease-in-out}
   .theatre .paper-lantern .knot{animation:pendant 3.2s ease-in-out infinite}
   .theatre .paper-lantern.sway .knot{animation:tassel 2.3s .12s ease-in-out}
   .theatre .motes{transition:translate .85s;translate:calc(-2.4% * var(--look-x)) calc(-.9% * var(--look-y))}

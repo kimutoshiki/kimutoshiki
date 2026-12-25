@@ -1,5 +1,5 @@
 import {mountWindow} from './study-window.js?v=20261225-f1';
-import {mountDiorama} from './diorama.js?v=20261225-f1';
+import {mountDiorama} from './diorama.js?v=20261225-f3';
 import {mountCat} from './study-cat.js?v=20261225-p1';
 import {readNotebookArticles} from './notebook-articles.js';
 
