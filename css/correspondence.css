@@ -1,0 +1,295 @@
+/* The contact details are ordinary selectable text. The flap, lining and wax
+   sit behind the text and never intercept a tap on the mail link. */
+body.study-detail[data-page="contact"] main > :is(.contact-section, .types-section) {
+  --stationery: url("../images/materials/plaster.webp");
+  --brass: #ae7e43;
+  padding-block: clamp(2.25rem, 5vw, 4.75rem);
+}
+body.study-detail[data-page="contact"] main > section > :is(.contact-grid, .types-grid, .section-header) {
+  width: min(100%, 72rem);
+  margin-inline: auto;
+}
+body.study-detail .contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+.study-detail .contact-lead { min-width: 0; }
+.study-detail .contact-section .section-eyebrow,
+.study-detail .types-section .section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  font: italic 1.12rem/1.5 var(--latin-serif, Georgia, serif);
+  letter-spacing: .035em;
+  color: var(--wine);
+  margin: 0 0 .6rem;
+}
+.study-detail :is(.contact-section, .types-section) .section-eyebrow::after {
+  content: "";
+  width: 3rem;
+  height: 1px;
+  background: var(--brass);
+}
+.study-detail :is(.contact-section, .types-section) .section-title {
+  font: 600 clamp(1.5rem, 2.48vw, 2.2rem)/1.5 var(--mincho);
+  letter-spacing: .035em;
+  text-wrap: balance;
+}
+.study-detail .contact-desc {
+  margin-block: 1.1rem 0;
+  font-size: clamp(1.03rem, .96rem + .22vw, 1.15rem);
+  line-height: 1.98;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+.study-detail .contact-desc + .contact-desc { margin-top: .6rem; }
+
+/* The lower folds stay in place as the back flap hinges and the sheet rises. */
+body.study-detail .contact-card {
+  --flap: clamp(5.2rem, 9vw, 7.5rem);
+  --pocket: clamp(6.5rem, 10.6vw, 9rem);
+  --seal: clamp(3.35rem, 4.8vw, 4.2rem);
+  --edge: clamp(2.25rem, 4vw, 3.2rem);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  width: 100%;
+  max-width: 35rem;
+  justify-self: center;
+  padding: calc(var(--edge) + 1.8rem) 7% calc(var(--pocket) * .84);
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(#b99159, #e4c89f 38%, #d3b283)
+    bottom / 100% calc(100% - var(--flap) + 1px) no-repeat;
+  border: 0;
+  border-radius: 0 0 4px 4px;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 2px #582d0e23) drop-shadow(0 14px 17px #5b411820);
+}
+.study-detail .contact-card::before, .study-detail .contact-card::after,
+.study-detail .contact-card-head::before, .study-detail .contact-card-head::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+}
+.study-detail .contact-card::before {
+  z-index: -3;
+  top: 0;
+  height: var(--flap);
+  transform-origin: 50% 100%;
+  clip-path: polygon(0 100%, 48.5% 1%, 49.5% 0, 50.5% 0, 51.5% 1%, 100% 100%);
+  background:
+    radial-gradient(circle at 50% 50%, transparent 57%, #fff1c545 59% 63%, transparent 65%) 0 0 / 16px 16px,
+    radial-gradient(circle at 50% 50%, transparent 57%, #fff1c545 59% 63%, transparent 65%) 8px 8px / 16px 16px,
+    linear-gradient(180deg, #d9b880e0, #bb8a51e8 91%, #ac7949f5), var(--stationery) center / 420px;
+}
+.study-detail .contact-card-head { position: static; }
+.study-detail .contact-card-head::before {
+  z-index: -2;
+  inset: var(--edge) 4.3% 1.1rem;
+  border: 1px solid #d1b78d;
+  outline: 1px solid #cda9717d;
+  outline-offset: -8px;
+  background:
+    linear-gradient(145deg, #fffef9ed 4%, #fffaf0da 57%, #f6eddbdf),
+    var(--stationery) center / 380px;
+  box-shadow: 0 -3px 12px #38200721, inset 0 2px 1px #fffdf2;
+}
+.study-detail .contact-card::after {
+  z-index: -1;
+  bottom: 0;
+  height: var(--pocket);
+  border-radius: 0 0 4px 4px;
+  clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(98deg, #fff5dbe3, #dcb883ed 49%, #cb9f6bde 52%, #f9e9ccec),
+    var(--stationery) center / 360px;
+  box-shadow: inset 0 -5px 8px #542d091f, inset 1px 0 #fff1cb;
+}
+.study-detail .contact-card-head::after {
+  bottom: 0;
+  height: calc(var(--pocket) * .56);
+  border-radius: 0 0 4px 4px;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  background: linear-gradient(170deg, #fff8e4e6, #ecdbbde6), var(--stationery) center / 380px;
+  box-shadow: inset 0 -2px 2px #b8946170;
+}
+.study-detail .contact-card .email-label {
+  display: inline-flex;
+  gap: .85rem;
+  align-items: center;
+  color: var(--wine);
+  font: italic 1.1rem/1.5 var(--latin-serif, Georgia, serif);
+  letter-spacing: .055em;
+}
+.study-detail .email-label::before, .study-detail .email-label::after {
+  content: "";
+  height: 1px;
+  width: 2rem;
+  background: #c7a575;
+}
+.study-detail .email-address {
+  font: 500 clamp(1.2rem, 2.34vw, 2.1rem)/1.4 var(--latin-serif, Georgia, serif);
+  letter-spacing: .006em;
+  margin: .3rem 0 1.1rem;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.study-detail .contact-card .contact-btn {
+  position: relative;
+  margin: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50px;
+  gap: .85rem;
+  max-width: 100%;
+  padding: .75rem clamp(1rem, 2vw, 1.7rem);
+  color: #fffdf5;
+  background: var(--wine);
+  border: 1px solid #632539;
+  border-radius: 4px;
+  box-shadow: inset 0 1px #ffffff2b, 0 2px 3px #5a1d2b29;
+  font: 600 1rem/1.45 var(--font);
+  letter-spacing: .04em;
+}
+.study-detail .contact-card .contact-btn::after {
+  content: "";
+  width: 1.12em;
+  height: 1.12em;
+  flex: none;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffaf1' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='2' y='5' width='20' height='14' rx='1.7'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E");
+}
+.study-detail .contact-card .contact-btn:is(:hover, :focus-visible) { background: #582035; }
+.study-detail .contact-card .contact-btn:focus-visible { outline: 3px solid #5f182e; outline-offset: 4px; }
+.study-detail .contact-card .contact-btn:active { background: #441527; box-shadow: inset 0 2px 4px #24071160; }
+
+/* A pressed, slightly irregular wax seal, echoing the site's monogram. */
+.study-detail .contact-card .contact-dot {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  width: var(--seal);
+  height: var(--seal);
+  left: calc(50% - var(--seal) * .5);
+  bottom: calc(var(--pocket) * .44 - var(--seal) * .5);
+  border-radius: 51% 46% 55% 43% / 52% 50% 45% 48%;
+  background:
+    radial-gradient(ellipse at 27% 14%, #ffdabb70, transparent 19%),
+    conic-gradient(from 12deg, #7a182c, #a13439, #5a0e21, #84202f, #b14340, #751226);
+  box-shadow: inset 1px 2px 3px #ffc699ab, inset -2px -3px 3px #480d1acc, 1px 3px 4px #50241966;
+  transform: rotate(-8deg);
+}
+.study-detail .contact-dot::before {
+  position: absolute;
+  content: "";
+  inset: 13%;
+  border: 1.5px solid #6d1827;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 55% 75%, #a32e37, #771327);
+  box-shadow: 0 1px 1px #eda1869c, inset 0 2px 3px #450a1b;
+}
+.study-detail .contact-dot::after {
+  position: relative;
+  content: "tk.";
+  color: #721124;
+  font: italic 700 calc(var(--seal) * .45)/1 Georgia, serif;
+  letter-spacing: -.07em;
+  padding-right: .12em;
+  text-shadow: 0 1px .5px #f28167, 0 -1px .6px #4c0917;
+}
+
+/* Three pieces of matching writing paper. */
+body.study-detail[data-page="contact"] main > section.types-section {
+  background: #efe8da;
+  border-top: 1px solid #d8c9b4;
+}
+.study-detail .types-section .section-header { margin-bottom: 1.8rem; }
+.study-detail .types-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 1.7vw, 1.6rem);
+}
+.study-detail .types-grid .type-card {
+  --thread: var(--wine);
+  position: relative;
+  padding: 2.3rem clamp(1.15rem, 1.85vw, 1.7rem) 1.55rem;
+  border: 0;
+  border-bottom: 1px solid #c6b498;
+  background: linear-gradient(144deg, #fffdf7ed, #fff9eddd), var(--stationery) center / 420px;
+  box-shadow: 0 3px 5px #4933130d;
+}
+.study-detail .type-card:nth-child(2) { --thread: #35594f; }
+.study-detail .type-card:nth-child(3) { --thread: #936738; }
+.study-detail .types-grid .type-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto clamp(1.15rem, 1.85vw, 1.7rem);
+  width: .88rem;
+  height: 1.42rem;
+  background: var(--thread);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+.study-detail .type-title {
+  font: 600 clamp(1.18rem, 1.5vw, 1.36rem)/1.6 var(--mincho);
+  margin-bottom: .65rem;
+  text-wrap: balance;
+}
+.study-detail .type-desc { font-size: 1.04rem; line-height: 1.85; color: #534436; word-break: auto-phrase; text-wrap: balance; }
+@media (max-width: 62rem) {
+  .study-detail .types-grid { grid-template-columns: 1fr; }
+  .study-detail .types-grid .type-card { padding: 1.3rem 1.2rem 1.3rem 3.15rem; }
+  .study-detail .types-grid .type-card::before { height: 2.2rem; }
+  .study-detail .type-title { margin-bottom: .32rem; }
+}
+@media (max-width: 52rem) {
+  body.study-detail .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+  body.study-detail[data-page="contact"] main > section > :is(.contact-grid, .types-grid, .section-header) { max-width: 36rem; }
+  .study-detail .email-address { font-size: clamp(1.15rem, 5.35vw, 1.8rem); }
+  .study-detail .contact-card .contact-btn { min-height: 48px; padding: .65rem 1.1rem; }
+  .study-detail .contact-desc { margin-top: .75rem; }
+}
+@media (max-width: 23rem) {
+  .study-detail .types-grid .type-card { padding-inline: 2.65rem .9rem; }
+  .study-detail .types-grid .type-card::before { left: .93rem; }
+  .study-detail .type-title { font-size: 1.1rem; }
+}
+@media (forced-colors: active) {
+  .study-detail .contact-card .contact-dot, .study-detail .contact-card::before,
+  .study-detail .contact-card::after, .study-detail .contact-card-head::after { display: none; }
+  .study-detail .contact-card .contact-btn { border: 2px solid LinkText; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .study-detail .contact-card.in-view::before {
+    animation: correspondence-open .88s cubic-bezier(.23,.69,.3,1) both;
+  }
+  html:not([data-motion="off"]) .study-detail .contact-card.in-view .contact-card-head::before {
+    animation: correspondence-rise .68s .16s cubic-bezier(.22,.72,.36,1) both;
+  }
+  html:not([data-motion="off"]) .study-detail .contact-card .contact-dot {
+    transition: transform .42s ease;
+  }
+  html:not([data-motion="off"]) .study-detail .contact-card:focus-within .contact-dot,
+  html:not([data-motion="off"]) .study-detail .contact-card:has(.contact-btn:active) .contact-dot {
+    transform: translateY(-3px) rotate(1deg);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .study-detail .contact-card:hover .contact-dot {
+    transform: translateY(-3px) rotate(1deg);
+  }
+}
+@keyframes correspondence-open {
+  from { transform: perspective(840px) rotateX(164deg); }
+  75% { transform: perspective(840px) rotateX(-9deg); }
+  to { transform: perspective(840px) rotateX(0deg); }
+}
+@keyframes correspondence-rise {
+  from { transform: translateY(1rem) rotate(-.36deg); }
+  to { transform: none; }
+}

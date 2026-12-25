@@ -1,13 +1,65 @@
-/* Navigation and content stay functional without the 3D renderer. */
+// Native page links and the article archive work independently of decoration.
 (() => {
-'use strict';
-const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
-const nav=$('#navigation'),menu=$('#menuToggle'),mobile=matchMedia('(max-width:1180px)');
-function close(){nav.classList.remove('active');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','メニューを開く');}
-menu?.addEventListener('click',()=>{const open=!nav.classList.contains('active');nav.classList.toggle('active',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('active')){close();menu?.focus();}});
-nav?.addEventListener('click',e=>{if(e.target.closest('a'))close();});
-mobile.addEventListener('change',close);
-const list=$('#homeNewsList');
-if(list)fetch('blog.html').then(r=>{if(!r.ok)throw Error(r.status);return r.text();}).then(html=>{const doc=new DOMParser().parseFromString(html,'text/html');const posts=$$('.blog-item',doc).slice(0,Number(list.dataset.limit)||5);if(!posts.length)return;const fragment=document.createDocumentFragment();posts.forEach(post=>{const li=document.createElement('li');li.className='news-item';const a=document.createElement('a');a.className='news-link';a.href='blog.html#'+post.id;[['news-date',$('.blog-date',post)?.textContent],['news-cat cat-'+post.dataset.category,$('.cat-badge',post)?.textContent],['news-title',$('.blog-title',post)?.textContent],['news-arrow','→']].forEach(([cls,txt])=>{const span=document.createElement('span');span.className=cls;span.textContent=txt||'';a.append(span);});li.append(a);fragment.append(li);});list.replaceChildren(fragment);}).catch(()=>{});
+  'use strict';
+  const html = document.documentElement;
+  const nav = document.querySelector('#navigation'), menu = document.querySelector('#menuToggle');
+  const mobile = matchMedia('(max-width:1180px)');
+  function toggle(open) {
+    nav.classList.toggle('active',open);
+    menu.setAttribute('aria-expanded',String(open));
+    menu.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');
+  }
+  function close(){ toggle(false); }
+  menu.addEventListener('click',()=>{
+    const open=!nav.classList.contains('active');
+    toggle(open);
+    if(open)nav.querySelector('a').focus({preventScroll:true});
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&nav.classList.contains('active')){close();menu.focus();}
+  });
+  const leave=event=>{
+    if(!nav.contains(event.target)&&!menu.contains(event.target))close();
+  };
+  document.addEventListener('focusin',leave);
+  document.addEventListener('pointerdown',leave);
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))close();});
+  mobile.addEventListener('change',close);
+  window.addEventListener('pageshow',close);
+
+  const control=document.querySelector('.motion-switch');
+  const limited=matchMedia('(prefers-reduced-motion:reduce)');
+  const key='kimutoshiki.reduceMotion';
+  let chosen=false;
+  function update(){
+    const off=limited.matches||chosen;
+    html.dataset.motion=off?'off':'on';
+    control.setAttribute('aria-pressed',String(off));
+    control.title=limited.matches?'端末の設定で動きを抑えています':off?'動きを再開する':'動きを抑える';
+    control.disabled=limited.matches;
+    control.hidden=false;
+  }
+  function restore(){
+    try{chosen=localStorage.getItem(key)==='1';}catch{}
+    update();
+  }
+  control.addEventListener('click',()=>{
+    chosen=!chosen;
+    try{localStorage.setItem(key,chosen?'1':'0');}catch{}
+    update();
+  });
+  limited.addEventListener('change',update);
+  window.addEventListener('storage',restore);
+  window.addEventListener('pageshow',restore);
+  restore();
+  const targets=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries)if(isIntersecting){
+        target.classList.add('in-view');
+        observer.unobserve(target);
+      }
+    },{rootMargin:'0px 0px 20px'});
+    for(const target of targets)observer.observe(target);
+  }else for(const target of targets)target.classList.add('in-view');
 })();

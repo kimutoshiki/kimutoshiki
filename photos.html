@@ -27,12 +27,15 @@
 <link rel="stylesheet" href="css/reading.css?v=20261118"/>
 <link rel="stylesheet" href="css/photo-gallery.css?v=20261225-gallery1"/>
 <noscript><style>#photo-collection { display: none; }</style></noscript>
+<script>try{if(localStorage.getItem("kimutoshiki.reduceMotion")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.motion="off"}catch{}</script>
+<link rel="stylesheet" href="css/binding.css?v=20261225-f1">
+<link rel="stylesheet" href="css/collections.css?v=20261225-f1">
 </head>
 <body class="study-detail" data-page="photos">
 <a class="skip-link" href="#main">メインコンテンツへ</a>
 <header class="site-header">
 <div class="header-inner">
-<a aria-label="ホーム：木村紀喜のホームページ" class="logo" href="./">
+<a class="logo" href="./">
 <span aria-hidden="true" class="brand-monogram">tk.</span>
 <span class="logo-copy">木村 紀喜<small>TOSHIKI KIMURA</small>
 </span>
@@ -66,15 +69,18 @@
 </ul>
 </nav>
 <div class="header-tools">
-<a aria-label="英語に翻訳（Google翻訳）" class="translation-link" href="https://translate.google.com/translate?sl=ja&amp;tl=en&amp;u=https%3A%2F%2Fkimutoshiki.com%2Fphotos.html" lang="en">EN ↗</a>
+<button type="button" class="motion-switch" hidden aria-pressed="false" aria-label="動きを抑える"><span aria-hidden="true"></span></button>
+
+<a aria-label="EN 英語に翻訳（Google翻訳）" class="translation-link" href="https://translate.google.com/translate?sl=ja&amp;tl=en&amp;u=https%3A%2F%2Fkimutoshiki.com%2Fphotos.html" lang="en">EN ↗</a>
 <button aria-controls="navigation" aria-expanded="false" aria-label="メニューを開く" class="menu-toggle" id="menuToggle" type="button">メニュー <span>＋</span>
 </button>
 </div>
 </div>
 </header>
-<main id="main">
-<section class="study-page-heading">
+<main id="main" tabindex="-1">
+<section class="study-page-heading" aria-labelledby="page-title">
 <div class="page-heading-inner">
+<span class="gold-cloud" aria-hidden="true"></span>
 <div>
 <nav class="breadcrumbs" aria-label="現在の位置">
 <a href="./">ホーム</a>
@@ -82,7 +88,7 @@
 <span aria-current="page">写真</span>
 </nav>
 
-<h1>写真</h1>
+<h1 id="page-title">写真</h1>
 <p class="page-description">旅先と、日々の風景。</p>
 </div>
 <div class="photo-finder" role="search" hidden>
@@ -180,8 +186,8 @@
 <p>当サイトは個人が運営しており、所属機関の公式見解ではありません。</p>
 </div>
 </footer>
-<script defer="" src="js/campus-ui.js?v=20260905">
+<script defer="" src="js/campus-ui.js?v=20261225-f1">
 </script>
-<script type="module">import {populateGallery} from './js/photo-gallery.js?v=20261225-gallery1';populateGallery(document.getElementById('photo-collection'));</script>
+<script type="module">import {populateGallery} from './js/photo-gallery.js?v=20261225-f1';populateGallery(document.getElementById('photo-collection'));</script>
 </body>
 </html>
