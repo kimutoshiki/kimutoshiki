@@ -24,8 +24,9 @@
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "木村紀喜のホームページ", "item": "https://kimutoshiki.com/"}, {"@type": "ListItem", "position": 2, "name": "写真", "item": "https://kimutoshiki.com/photos.html"}]}</script>
 <link rel="stylesheet" href="css/material-finish.css?v=20261106-craft1"/>
-<link rel="stylesheet" href="css/photo-gallery.css?v=20261106-craft1"/>
 <link rel="stylesheet" href="css/reading.css?v=20261118"/>
+<link rel="stylesheet" href="css/photo-gallery.css?v=20261225-gallery1"/>
+<noscript><style>#photo-collection { display: none; }</style></noscript>
 </head>
 <body class="study-detail" data-page="photos">
 <a class="skip-link" href="#main">メインコンテンツへ</a>
@@ -84,9 +85,52 @@
 <h1>写真</h1>
 <p class="page-description">旅先と、日々の風景。</p>
 </div>
+<div class="photo-finder" role="search" hidden>
+  <label class="photo-search">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+    <input type="search" aria-label="地名や被写体で写真を探す" placeholder="地名や被写体で探す" aria-controls="photo-collection"/>
+  </label>
+  <span class="photo-count" role="status"></span>
+</div>
 </div>
 </section>
-<section class="full-gallery" aria-label="写真集"><div class="photo-grid" id="photo-collection"><p class="gallery-status" role="status">写真を読み込んでいます。</p></div></section>
+<section class="full-gallery" aria-label="写真集">
+  <div class="photo-grid" id="photo-collection"><p class="gallery-status" role="status">写真を読み込んでいます。</p></div>
+  <noscript>
+  <div class="photo-index">
+    <a href="/images/journeys/hirano-memories.webp">01　平野町</a>
+    <a href="/images/journeys/watford-magic.webp">02　ワトフォード</a>
+    <a href="/images/journeys/london-time.webp">03　ロンドン</a>
+    <a href="/images/journeys/yonezawa-stillness.webp">04　山形・米沢</a>
+    <a href="/images/journeys/seoul-lights.webp">05　ソウル</a>
+    <a href="/images/journeys/milton-keynes-racing.webp">06　ミルトンキーンズ</a>
+    <a href="/images/journeys/liverpool-four.webp">07　リヴァプール</a>
+    <a href="/images/journeys/manchester-seventeen.webp">08　マンチェスター</a>
+    <a href="/images/journeys/bracknell-first-page.webp">09　ブラックネル</a>
+    <a href="/images/journeys/suzuka-spring.webp">10　三重・鈴鹿</a>
+    <a href="/images/journeys/jingu-cheers.webp">11　神宮</a>
+    <a href="/images/journeys/kyukeisha-karatsu.webp">12　久敬社</a>
+    <a href="/images/journeys/gloucester-cloisters.webp">13　グロスター</a>
+    <a href="/images/journeys/richmond-stories.webp">14　リッチモンド</a>
+    <a href="/images/journeys/manchester-matchday.webp">15　マンチェスター</a>
+    <a href="/images/journeys/edinburgh-beginnings.webp">16　エディンバラ</a>
+    <a href="/images/journeys/oxford-courtyard.webp">17　オックスフォード</a>
+    <a href="/images/journeys/paris-blue-hour.webp">18　パリ</a>
+    <a href="/images/journeys/versailles-reflections.webp">19　ヴェルサイユ</a>
+    <a href="/images/journeys/monaco-curves.webp">20　モナコ</a>
+    <a href="/images/journeys/nice-afternoon.webp">21　ニース</a>
+    <a href="/images/journeys/paris-chopin.webp">22　パリ</a>
+    <a href="/images/journeys/greenwich-zero.webp">23　グリニッジ</a>
+    <a href="/images/journeys/wembley-night.webp">24　ウェンブリー</a>
+    <a href="/images/journeys/singapore-waterfront.webp">25　シンガポール</a>
+    <a href="/images/journeys/taj-mahal-marble.webp">26　インド</a>
+    <a href="/images/journeys/saga-aspiration.webp">27　佐賀市</a>
+    <a href="/images/journeys/okawa-remembrance.webp">28　宮城・石巻</a>
+    <a href="/images/journeys/taipei-time.webp">29　台湾</a>
+    <a href="/images/journeys/waseda-night.webp">30　早稲田</a>
+  </div>
+  </noscript>
+</section>
 <div class="return-study">
 <a href="./">← ホームに戻る</a>
 </div>
@@ -138,6 +182,6 @@
 </footer>
 <script defer="" src="js/campus-ui.js?v=20260905">
 </script>
-<script type="module">import {populateGallery} from './js/photo-gallery.js?v=20261106-craft1';populateGallery(document.getElementById('photo-collection'));</script>
+<script type="module">import {populateGallery} from './js/photo-gallery.js?v=20261225-gallery1';populateGallery(document.getElementById('photo-collection'));</script>
 </body>
 </html>

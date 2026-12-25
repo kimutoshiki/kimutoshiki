@@ -210,9 +210,12 @@ globalThis.window=new EventTarget();globalThis.matchMedia=()=>({matches:false});
 document.createElement=()=>createCanvas(1,1);
 globalThis.createImageBitmap=async blob=>loadImage(Buffer.from(await blob.arrayBuffer()));
 const originalFetch=globalThis.fetch, assetReads=[], errors=[];
+const failOnce=new Set();
 globalThis.fetch=async(url,options)=>{
   if(url instanceof URL && url.protocol==='file:'){
-    assetReads.push(url.pathname.split('/').pop());
+    const filename=url.pathname.split('/').pop();
+    assetReads.push(filename);
+    if(failOnce.delete(filename))return new Response('',{status:503});
     return new Response(await readFile(url));
   }
   if(url==='blog.html')return new Response('',{status:503}); // Physics are independent of optional article delivery.
@@ -274,9 +277,27 @@ assert.equal(paints,1);assert.deepEqual(regionLoads,[]);
 assert.ok(room&&room.getObjectByName('WritingDesk')&&room.getObjectByName('NameplateInscription'));
 const eye=()=>new T.Vector3(state().position.x,state().position.y,state().position.z);
 assert.deepEqual(eye().toArray(),HOME.seated.position);
+failOnce.add('cat.glb');failOnce.add('desk-okuma-statue.glb');
 engine.setStudyActive(false);step(3);
 assert.deepEqual(assetReads,['study-room.glb']);engine.setStudyActive(true);
+const assetWarnings=[], warn=console.warn;
+try{
+  console.warn=(message,error,...extra)=>{
+    if(error?.message?.endsWith('model: HTTP 503'))assetWarnings.push(error.message);
+    else warn(message,error,...extra);
+  };
+  await until(()=>state().catError&&state().miniaturesError,'Transient failures reported independently');
+}finally{console.warn=warn;}
+assert.deepEqual(assetWarnings.sort(),['cat model: HTTP 503','desk-okuma-statue model: HTTP 503']);
+assert.equal(state().catReady,false);assert.equal(state().miniaturesReady,false);
+assert.equal(engine.retryStudyAssets(),true);assert.equal(engine.retryStudyAssets(),false,'Repeated retry clicks are coalesced');
 await until(()=>state().miniaturesReady&&state().catReady,'Decoded desktop and articulated cat');
+assert(!state().catError&&!state().miniaturesError);
+for(const name of new Set(assetReads)){
+  assert.equal(assetReads.filter(file=>file===name).length,['cat.glb','desk-okuma-statue.glb'].includes(name)?2:1,
+    'Only failed assets are re-requested: '+name);
+}
+checks.push('Two simulated GLB failures recover without re-requesting or duplicating the working models');
 step(2);
 assert.deepEqual([...new Set(assetReads)].sort(), [
   'cat.glb', 'desk-karatsu-bank.glb', 'desk-karatsu-castle.glb',
@@ -353,6 +374,23 @@ assert.ok(await engine.sitDown());step(125);assert.equal(state().seated,true);as
 assert.ok(paints>0 && progress.includes('garden')&&progress.includes('architecture'));
 rejectRegion=true;assert.equal(await engine.explorePlace('karatsu-castle'),false);assert.match(state().outdoorsError,/failed/);assert.equal(state().seated,true);
 assert.equal(await engine.prewarmExterior(),true);step(2);assert.equal(state().placeKey,'karatsu-castle');
+rejectRegion=true;assert.equal(await engine.explorePlace('okuma-auditorium'),false);
+assert.equal(state().region,'karatsu');assert.equal(state().requestedPlace,'okuma-auditorium');
+assert.equal(state().outdoorsLoading,false);assert.equal(state().landmarksReady,true);assert(state().outdoorsError);
+assert(engine.returnHome());step(150);
+assert.equal(state().seated,false);assert.equal(state().region,null);assert.equal(state().mode,'inside');
+assert.equal(state().outdoorsLoading,false);assert.equal(state().outdoorsError,null);
+// Face the desk after returning and walk against real Blender wall positions.
+for(const [move,axis,limit,sign] of [[{right:1},'x',2.19,1],[{right:-1},'x',-1.39,-1],[{forward:-1},'z',3.4,1],[{forward:1},'z',-.58,-1]]){
+  engine.setMovement(move);step(100);engine.stopMovement();step(2);
+  assert(sign*(state().position[axis]-limit)<=-.199,'The body stays inside the room at '+axis+'='+limit);
+  assert.equal(state().mode,'inside');assert.equal(state().district,'書斎');
+}
+assert(engine.returnHome());step(150);assert.equal(state().travel,false);
+assert(engine.leave());await until(()=>state().geometryReady&&state().region==='waseda','Depart again without sitting down');
+assert.equal(state().placeKey,'okuma-auditorium');
+assert(await engine.explorePlace('karatsu-castle'));step(2);
+checks.push('Failed region transfers keep the previous area intact, walls bound free movement and standing visitors can depart again');
 holdRegion=true;const stale=engine.explorePlace('okuma-auditorium');await until(()=>slowStarted,'Pending regional request');
 engine.setStudyActive(false);releaseSlow();assert.equal(await stale,false);assert.equal(state().region,'karatsu');
 engine.setStudyActive(true);step(2);

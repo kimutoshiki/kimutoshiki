@@ -125,6 +125,18 @@ export function presentNotebook({card,artwork,dismiss,setCover,keyboard=false}) 
   },{signal});
   previous.addEventListener('click',()=>page(-1),{signal});
   next.addEventListener('click',()=>page(1),{signal});
+  let swipe;
+  stage.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='mouse'||!e.isPrimary)return;
+    swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+  },{signal});
+  stage.addEventListener('pointercancel',()=>{swipe=null;},{signal});
+  stage.addEventListener('pointerup',e=>{
+    if(!swipe||swipe.id!==e.pointerId)return;
+    const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
+    swipe=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>1.4*Math.abs(dy))page(dx<0?1:-1);
+  },{signal});
   dialog.addEventListener('keydown',event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
     if(event.key==='Escape'){event.preventDefault();event.stopPropagation();dismiss();}

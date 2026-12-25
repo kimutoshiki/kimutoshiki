@@ -167,8 +167,10 @@ export async function createBlenderRoom(T,{signal,waitForStudy=async()=>true,onA
     const points=project(camera),signature=JSON.stringify(points);
     if(signature===lastProjection)return null;lastProjection=signature;return points;
   },reset(){lastProjection='';}};
+  const installed = new Set();
   function loadMiniatures(){
-    if(!miniPending)miniPending=Promise.all(miniatureSpecs.map(async spec=>{
+    if(!miniPending)miniPending=Promise.allSettled(miniatureSpecs.map(async spec=>{
+      if(installed.has(spec.asset))return true;
       if(disposed||!await waitForStudy())return false;
       const asset=await load('desk-'+spec.asset,{signal});if(disposed||!await waitForStudy()){asset.dispose();return false;}
       leases.push(asset);
@@ -185,17 +187,30 @@ export async function createBlenderRoom(T,{signal,waitForStudy=async()=>true,onA
       if(clockTime)updateClock(clockTime);
       setTarget(model,spec.link);
       if(spec.asset!=='karatsu-bank')placePin(spec.link,model,[0,size.y*.68,0]);
+      installed.add(spec.asset);
       onAssetChange();return true;
-    })).then(results=>results.every(Boolean));
+    })).then(results=>{
+      // Wait for all sockets before offering a retry. Reuse the models that
+      // were placed successfully even when a different download failed.
+      const failure=results.find(result=>result.status==='rejected');
+      if(failure){miniPending=undefined;throw failure.reason;}
+      return results.every(result=>result.value);
+    });
     return miniPending;
   }
   function attachCat(actor){
     if(disposed||!actor?.group){actor?.dispose?.();return;}
     cat=actor;owner('SocketCat').add(actor.group);setTarget(actor.group,'cat');onAssetChange();return actor;
   }
-  // Keep the writing table solid when the visitor returns from a walk.
-  const collisions=[{id:'desk',box:new T.Box3(new T.Vector3(-1.25,0,-.49),new T.Vector3(1.25,.8,.49))}];
-  return {blender:true,group,deskActions,pick,destinations,collisions,updateClock,targets:[],loadMiniatures,attachCat,
+  // Interior faces of RoomShell (build_study.py), including clearance for
+  // the window ledge and rear shelves. The navigator adds the body radius.
+  const walkingBounds={minX:-1.39,maxX:2.19,minZ:-.58,maxZ:3.40};
+  const collisions=[
+    {id:'desk',box:new T.Box3(new T.Vector3(-1.25,0,-.49),new T.Vector3(1.25,.8,.49))},
+    {id:'chair',box:furnishings.find(({node})=>node.name==='CaneChair').bounds},
+    {id:'cabinet',box:new T.Box3(new T.Vector3(-1.43,0,.025),new T.Vector3(-1.09,.75,.755))},
+  ];
+  return {blender:true,group,deskActions,pick,destinations,walkingBounds,collisions,updateClock,targets:[],loadMiniatures,attachCat,
     get landmarksReady(){return miniPending;},
     setDaylight(value){daylight=value;setLamp(progress.lamp);},
     dispose(){disposed=true;cat?.dispose?.();journalTexture?.dispose();for(const lease of leases)lease.dispose();selection.clear();pins.clear();roots.clear();},

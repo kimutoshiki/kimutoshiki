@@ -178,6 +178,23 @@ def check_hidden_controls(study, rig):
     return len(controls)
 
 
+def action_curves(binding):
+    """Read the curves assigned to this NLA strip or animation data block."""
+    action = binding.action
+    if hasattr(action, 'fcurves'):  # Blender 4.3
+        yield from action.fcurves
+        return
+    # Blender 5 stores curves by slot. Do not count another object's motion.
+    slot = binding.action_slot
+    require(slot is not None, f'{action.name} has no assigned slot')
+    for layer in action.layers:
+        for strip in layer.strips:
+            if strip.type == 'KEYFRAME':
+                channels = strip.channelbag(slot, ensure=False)
+                if channels:
+                    yield from channels.fcurves
+
+
 def check_cat(study, visible):
     rigs = [ob for ob in study.objects if ob.type == 'ARMATURE' and ob.animation_data]
     rigs = [rig for rig in rigs if {'Walk','Idle'} <= {track.name for track in rig.animation_data.nla_tracks}]
@@ -188,9 +205,9 @@ def check_cat(study, visible):
     for track in rig.animation_data.nla_tracks:
         if track.name not in ('Walk', 'Idle'):
             continue
-        actions = [strip.action for strip in track.strips if strip.action]
-        require(actions, f'The {track.name} clip has no action')
-        bone_curves = [curve for action in actions for curve in action.fcurves if curve.data_path.startswith('pose.bones[')]
+        strips = [strip for strip in track.strips if strip.action]
+        require(strips, f'The {track.name} clip has no action')
+        bone_curves = [curve for strip in strips for curve in action_curves(strip) if curve.data_path.startswith('pose.bones[')]
         moving = any(max(p.co.y for p in curve.keyframe_points) - min(p.co.y for p in curve.keyframe_points) > 1e-4
                      for curve in bone_curves if len(curve.keyframe_points) > 1)
         require(moving, f'The {track.name} action has no keyed bone movement')
@@ -208,7 +225,7 @@ def check_mechanisms(study):
         animation = obj.animation_data
         require(animation and animation.action, f'{obj.name} is missing its demonstration action')
         require(animation.action.name.startswith('Study | '), f'{obj.name} lacks a named study action')
-        for curve in animation.action.fcurves:
+        for curve in action_curves(animation):
             frames.update(round(point.co.x) for point in curve.keyframe_points if 1 <= point.co.x <= 120)
     study.frame_set(1)
     graph = bpy.context.evaluated_depsgraph_get()

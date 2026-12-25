@@ -49,12 +49,14 @@ function harness({ context = 'supported', reduced = false, importFails = false, 
     setAttribute(key, value) { this.attributes.set(key, String(value)); }
     getAttribute(key) { return this.attributes.get(key) ?? null; }
     removeAttribute(key) { this.attributes.delete(key); }
+    replaceChildren(...children) { this.children = children; }
     get open() { return !!this._open; }
     set open(value) { if (this.open !== !!value) { this._open = !!value; toggleQueue.add(this); } }
     focus() { if (document.activeElement !== this) { if (document.activeElement) emit(document.activeElement, 'blur'); document.activeElement = this; } }
     setPointerCapture(id) { this.captures.add(id); }
     querySelector(selector) { assert(['summary', 'small'].includes(selector)); return this[selector] ||= new Element(); }
   }
+  document.createElement = () => new Element();
   for (const match of html.matchAll(/<[a-z][^>]*>/gi)) {
     const tag = match[0], id = tag.match(/\bid="([^"]+)"/)?.[1], focus = tag.match(/\bdata-world-focus="([^"]+)"/)?.[1], walk = tag.match(/\bdata-walk="([^"]+)"/)?.[1];
     const deskAction = tag.match(/\bdata-desk-action="([^"]+)"/)?.[1];
@@ -105,7 +107,8 @@ function harness({ context = 'supported', reduced = false, importFails = false, 
       return true;
     },
     explorePlace(key) { record('explorePlace', key); notify({ seated: false, standing: true, posture: 'walking', mode: 'outside', focus: 'landmark-' + key, district: '唐津城・本丸', outdoorsReady: true, landmarksReady: true }); },
-    standUp() { record('standUp'); Object.assign(engineState, { seated: false, standing: true, posture: 'walking', mode: 'inside' }); return true; },
+    standUp() { record('standUp'); Object.assign(engineState, { seated: false, standing: true, posture: 'walking', mode: 'inside', outdoorsLoading: true }); return true; },
+    retryStudyAssets() { if (engineState.catError || engineState.miniaturesError) { record('retryStudyAssets'); notify({ catError: false, miniaturesError: false }); } },
     prewarmExterior() { record('prewarmExterior'); return Promise.resolve(); },
     setRenderingActive(value) { record('setRenderingActive', value); },
     setStudyActive(value) { record('setStudyActive', value); },
@@ -225,7 +228,7 @@ async function mounted(options) {
   assert(h.byId('world-travel').disabled, 'Standing can finish before outdoor assets; travel remains gated');
   h.notify({ landmarksReady: true, outdoorsReady: false });
   assert(h.focusButtons.filter(button => button.dataset.worldFocus !== 'cat').every(button => button.disabled), 'Landmarks cannot be selected before the outdoor world is ready');
-  h.notify({ landmarksReady: false, outdoorsReady: true });
+  h.notify({ landmarksReady: false, outdoorsReady: true, outdoorsLoading: false });
   assert(!h.byId('world-travel').disabled); assert(h.walkButtons.every(button => !button.disabled));
   assert(h.focusButtons.every(button => button.disabled), 'Optional asset actions remain gated after the first paint');
   return h;
@@ -302,6 +305,49 @@ await retained.select3d();
 assert.equal(retained.contextRequests, 1); assert.equal(retained.imports, 1);
 assert(!retained.byId('world-stand').disabled);
 const h = await mounted(), click = id => emit(h.byId(id), 'click');
+const reentry = await mounted();
+reentry.notify({ mode: 'inside', posture: 'walking', outdoorsReady: false, outdoorsLoading: false, landmarksReady: false });
+assert.equal(reentry.byId('world-travel-label').textContent, '外へ歩く');
+assert(!reentry.byId('world-travel').disabled, 'An unloaded district does not strand a visitor after returning home');
+assert(reentry.focusButtons.filter(b => b.dataset.worldFocus !== 'cat').every(b => !b.disabled));
+emit(reentry.byId('world-travel'), 'click'); assert.equal(reentry.count('leave'), 1);
+const failedTransfer = await mounted();
+failedTransfer.notify({ mode: 'outside', district: '大隈講堂前', outdoorsReady: true, landmarksReady: true, requestedPlace: 'karatsu-castle', outdoorsLoading: true });
+assert.match(failedTransfer.byId('world-location-name').textContent, /唐津城.*読み込み中/);
+failedTransfer.notify({ outdoorsError: 'HTTP 503', outdoorsLoading: false });
+assert.equal(failedTransfer.byId('world-location-name').textContent, '大隈講堂前');
+assert(failedTransfer.byId('world-places').open && !failedTransfer.byId('world-retry-row').hidden);
+assert.match(failedTransfer.byId('world-status').textContent, /唐津城.*読み込めません/);
+emit(failedTransfer.byId('world-retry'), 'click');
+assert.equal(failedTransfer.count('prewarmExterior'), 1);
+assert(!failedTransfer.byId('world-places').open);
+failedTransfer.notify({ outdoorsError: null, district: '唐津城・本丸' });
+assert(failedTransfer.byId('world-retry-row').hidden);
+const failedRoom = await booted();
+failedRoom.notify({ catError: true, miniaturesError: true });
+const entry = failedRoom.byId('world-entry-note');
+assert(!entry.hidden); assert.match(entry.children[0].textContent, /猫と机の模型/);
+emit(entry.children[1], 'click'); assert.equal(failedRoom.count('retryStudyAssets'), 1); assert(entry.hidden);
+failedRoom.notify({ catError: true });
+failedRoom.select2d(); await failedRoom.select3d();
+assert.equal(failedRoom.count('retryStudyAssets'), 2, 'Returning to 3D also retries missing assets');
+assert.equal(failedRoom.count('dispose'), 0);
+const failedStart = harness();
+await failedStart.requestStand();
+const explore = failedStart.engine.explorePlace;
+failedStart.engine.explorePlace = key => {
+  failedStart.notify({ requestedPlace: key, outdoorsError: 'HTTP 503', outdoorsLoading: false });
+  return false;
+};
+failedStart.tourOptions.onExplore('karatsu-bank'); await tick();
+await failedStart.attach(); failedStart.options.onReady(); await tick();
+assertLanding(failedStart); assert.equal(failedStart.count('dispose'), 0);
+assert.equal(failedStart.softwareImports, 0, 'A destination failure keeps the working GPU renderer');
+const notice = failedStart.byId('world-entry-note');
+assert(!notice.hidden); assert.match(notice.children[0].textContent, /旧唐津銀行/);
+failedStart.engine.explorePlace = explore;
+emit(notice.children[1], 'click'); await tick();
+assert.equal(failedStart.calls.find(call => call.name === 'explorePlace').value, 'karatsu-bank');
 const retry = await mounted();
 retry.notify({ outdoorsReady: false, outdoorsError: true, outdoorsLoading: false, mode: 'inside', travel: false });
 assert(!retry.byId('world-travel').disabled); assert.equal(retry.byId('world-travel-label').textContent, '屋外を再読み込み');
@@ -532,8 +578,9 @@ console.log(JSON.stringify({ result: 'PASS', checks: [
   'A blocked GPU, lost context or failed native import switches to interactive CPU 3D; if both backends fail the menu offers a fresh retry',
   'Each outdoor artwork opens the matching 3D location after the renderer is ready',
   'Sitting restores menus and resizes the live canvas without disposing or remounting',
-  'Outdoor travel and landmark navigation remain gated until exterior readiness',
+  'Outdoor travel waits for active loading and can restart after a region has been released',
   'Exterior failure exposes a retry action, gates loading and restores walking after recovery',
+  'Second departures, failed district transfers, direct tour arrivals and only missing room assets can be retried',
   'Partial landmark failure offers a separate retry while preserving leave and return-home actions',
   'Desk shortcuts mirror the real prop states and are disabled while walking; offscreen rendering pauses',
   'Walk, stop, return, four landmark destinations, cat readiness and contextual captions',

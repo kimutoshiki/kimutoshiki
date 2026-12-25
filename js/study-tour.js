@@ -1,3 +1,4 @@
+import {openPostcard, stampStrip, stampCount} from './keepsake.js?v=20261225-1';
 // Full-size outdoor artwork is requested only for the view currently open.
 const scenes = [
   { file: 'okuma-auditorium', name: '大隈講堂', area: '東京・早稲田大学', source:'https://www.waseda.jp/culture/news/2020/04/20/10208/', alt: '早稲田大学の正門側から見た大隈講堂。石畳の向こうに、左手の時計塔と正面の三つのアーチが並ぶ。' },
@@ -11,7 +12,7 @@ export function createGardenTour(stand, { onExplore } = {}) {
   const controller = new AbortController(), { signal } = controller;
   const sheet = document.createElement('link');
   sheet.rel = 'stylesheet';
-  sheet.href = new URL('../css/study-tour.css?v=20261118-atelier1', import.meta.url).href;
+  sheet.href = new URL('../css/study-tour.css?v=20261225-1', import.meta.url).href;
   document.head.append(sheet);
   const dialog = document.createElement('dialog');
   dialog.className = 'study-tour';
@@ -19,11 +20,29 @@ export function createGardenTour(stand, { onExplore } = {}) {
   dialog.innerHTML = `<header class="tour-top"><h2 id="tour-title">窓の外へ</h2><button type="button" class="tour-close" autofocus>席に戻る <span aria-hidden="true">↩</span></button></header>
     <div class="tour-view"><img alt="" hidden><p class="tour-load" role="status"></p><button type="button" class="tour-retry" hidden>もう一度読み込む</button></div>
     <div class="tour-bottom"><div class="tour-place" aria-live="polite" aria-atomic="true"><div class="tour-meta"><span class="tour-area"></span><a class="tour-source" target="_blank" rel="noopener noreferrer">現地の資料 ↗</a></div><h3></h3></div>
-    <button type="button" class="tour-explore">この場所を3Dで歩く <span aria-hidden="true">↗</span></button>
+    <div class="tour-passport"><div class="tour-stamps"></div><p></p></div>
+    <div class="tour-actions"><button type="button" class="tour-card" disabled>絵葉書を作る</button>
+    <button type="button" class="tour-explore">この場所を3Dで歩く <span aria-hidden="true">↗</span></button></div>
     <div class="tour-steps"><button type="button" class="tour-prev" aria-label="前の景色"><span aria-hidden="true">←</span></button><span class="tour-count"></span><button type="button" class="tour-next" aria-label="次の景色"><span aria-hidden="true">→</span></button></div></div>`;
   const find = selector => dialog.querySelector(selector);
   const view = find('.tour-view'), load = find('.tour-load'), retry = find('.tour-retry');
   const explore = find('.tour-explore');
+  const postcard = find('.tour-card');
+  function refreshMarks() {
+    find('.tour-stamps').replaceChildren(stampStrip(scenes[index].file, i => {
+      show(i);
+      find('.stamp-strip').children[i].focus({preventScroll:true});
+    }));
+    find('.tour-passport p').textContent=stampCount()===4?'4か所の記念印が揃いました':'絵葉書か3D散策で記念印を集める　'+stampCount()+' / 4';
+  }
+  postcard.addEventListener('click',()=>{
+    const image=view.querySelector('img');
+    if(!image.naturalWidth || image.hidden)return;
+    try {
+      openPostcard(image,scenes[index].file);
+      refreshMarks();
+    } catch { load.textContent='絵葉書を作れませんでした。'; }
+  },{signal});
   if (!onExplore) explore.hidden = true;
   let index = 0, entering = false, swipe;
   let clearArrival;
@@ -72,6 +91,8 @@ export function createGardenTour(stand, { onExplore } = {}) {
     find('.tour-area').textContent = scene.area;
     find('.tour-source').href = scene.source;
     find('.tour-count').textContent = (index + 1) + ' / ' + scenes.length;
+    refreshMarks();
+    postcard.disabled=true;
     load.textContent = '景色を読み込んでいます…';
     retry.hidden = true;
     picture.alt = scene.alt;
@@ -81,6 +102,7 @@ export function createGardenTour(stand, { onExplore } = {}) {
     const succeed = () => {
       if (!dialog.open || !view.contains(picture)) return;
       picture.hidden = false;
+      postcard.disabled=false;
       load.textContent = '';
     };
     const fail = () => {

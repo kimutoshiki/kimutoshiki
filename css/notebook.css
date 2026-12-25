@@ -153,3 +153,9 @@
   .notebook-entry-list p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .notebook-inspect .notebook-stage{height:clamp(120px,23dvh,170px);min-height:0}
 }
+.notebook-stage { touch-action:pan-y pinch-zoom; }
+@media(max-width:540px) {
+  .notebook-inspect .notebook-tools { grid-column:1/-1; display:grid; grid-template-columns:1.25fr 1fr 1fr; }
+  .notebook-inspect .notebook-tools button { padding-inline:3px; }
+  .notebook-inspect .study-link-go { grid-area:5/1/6/-1; margin-top:6px; }
+}

@@ -115,7 +115,7 @@ export function mountStudyLinks(world) {
       const request=++revision;
       loadingNotebook=true;
       // Keep the ordinary card and its native link usable while importing.
-      import('./notebook-view.js?v=20261118-atelier1').then(({presentNotebook})=>{
+      import('./notebook-view.js?v=20261225-1').then(({presentNotebook})=>{
         if(request!==revision || selected!=='blog' || signal.aborted)return;
         loadingNotebook=false;
         const setCover=mode==='live' ? open=>canvas.dispatchEvent(new CustomEvent('study-notebook-set',{detail:{open}})) : null;

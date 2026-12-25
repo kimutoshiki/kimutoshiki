@@ -24,8 +24,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/site-fonts.css?v=20261118-fieldwalk"/>
 <link rel="stylesheet" href="css/world.css?v=20261118-study2">
-<link rel="stylesheet" href="css/study-display.css?v=20261118-study2">
-<link rel="stylesheet" href="css/notebook.css?v=20261118-study2">
+<link rel="stylesheet" href="css/study-display.css?v=20261225-1">
+<link rel="stylesheet" href="css/notebook.css?v=20261225-1">
+<link rel="stylesheet" href="css/keepsake.css?v=20261225-1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kimutoshiki.com/#website","url":"https://kimutoshiki.com/","name":"木村紀喜のホームページ","alternateName":["木村紀喜","Toshiki Kimura"],"inLanguage":"ja","publisher":{"@id":"https://kimutoshiki.com/#person"}},{"@type":"Person","@id":"https://kimutoshiki.com/#person","name":"木村紀喜","alternateName":["木村 紀喜","Toshiki Kimura"],"url":"https://kimutoshiki.com/","description":"早稲田大学教職大学院で小学校教育、授業づくり、生成AIの教育利用を研究。佐賀県唐津市出身。","sameAs":["https://github.com/kimutoshiki"]}]}</script>
 </head>
 <body>
@@ -53,9 +54,13 @@
 <section class="home-studio" aria-label="書斎と散策">
   <div class="studio-heading">
     <h1 id="world-title">書斎</h1>
-    <p class="art-hint">机の番号でページを選ぶ</p>
+    <p class="art-hint">机の番号を選ぶ</p>
     <p class="look-hint"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/></svg><span>ドラッグで見回す</span></p>
   </div>
+  <button type="button" class="study-light" id="study-light" hidden>
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span>光を変える</span>
+  </button>
   <div class="desk-view">
     <div class="study-illustration" id="study-artwork">
       <img class="study-image" id="study-image" src="images/study/study-960.webp?v=portrait2"
@@ -115,6 +120,10 @@
   </div>
 </section>
 <div class="world-location"><span class="location-dot" aria-hidden="true"></span><span id="world-location-name">書斎</span></div>
+<button type="button" id="walk-camera" hidden>
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+  絵葉書<span class="camera-count"></span>
+</button>
 <aside class="world-caption" id="world-caption" aria-label="行き先" hidden>
   <p id="world-caption-name"></p>
   <a id="world-caption-link" href="profile.html">関連するページへ <span aria-hidden="true">↗</span></a>
@@ -140,7 +149,7 @@
 <div class="place-row"><button type="button" data-world-focus="landmark-okuma-statue" disabled><span>大隈重信像</span><small>早稲田大学</small></button><a href="profile.html" aria-label="プロフィールのページへ">↗</a></div>
 <div class="place-row place-cat"><button type="button" data-world-focus="cat" disabled><span>書斎の猫</span><small>猫のそばに戻る</small></button><span class="cat-paw" aria-hidden="true">⌾</span></div>
 <p class="places-hint" id="world-retry-row" hidden>建物を読み込めませんでした。<button type="button" id="world-retry">建物を再読み込み</button></p>
-<p class="places-hint">行き先を選ぶと、道に沿って歩きます。<br>途中で止めて、自由に見回せます。</p>
+<p class="places-hint">近くへは歩いて移動し、遠くへは景色が切り替わります。歩いている途中でも止まれます。</p>
 </div>
 </details>
 <details class="world-settings" id="world-settings">
@@ -161,7 +170,8 @@
 <p class="visually-hidden" id="world-status" role="status" aria-live="polite"></p>
 <noscript><style>.home-clock,.home-entry,.study-switch,.look-hint{display:none!important}</style></noscript>
 </main>
-<script src="js/world-ui.js?v=20261118-study2" defer></script>
-<script type="module" src="js/study-links.js?v=20261118-study2"></script>
+<script src="js/world-ui.js?v=20261225-1" defer></script>
+<script type="module" src="js/study-links.js?v=20261225-1"></script>
+<script type="module" src="js/study-extras.js?v=20261225-1"></script>
 </body>
 </html>

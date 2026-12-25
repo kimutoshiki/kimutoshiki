@@ -4,12 +4,11 @@ import { createBlenderRoom } from './blender-room.js';
 import { createWalkNavigation } from './home-navigation.js';
 import { getWorldTime } from './world-time.js';
 import { createWorldSky } from './world-sky.js';
-import { HOME, WORLD_BOUNDS, WAYPOINTS, LANDMARK_SITES, LANDMARK_RESERVATIONS, OUTDOOR_VIEWS, REGION_BOUNDS, regionalHeight, districtAt, worldFov } from './world-layout.js';
+import { HOME, LANDMARK_SITES, LANDMARK_RESERVATIONS, OUTDOOR_VIEWS, REGION_BOUNDS, regionalHeight, districtAt, worldFov } from './world-layout.js';
 
 const clamp = T.MathUtils.clamp;
 const pixelRatio = (w, h) => Math.min(globalThis.devicePixelRatio || 1, 2, Math.max(.7, Math.sqrt(2500000 / Math.max(1, w * h))));
 const collision = ({ id, box }) => ({ id, minX: box.min.x, maxX: box.max.x, minZ: box.min.z, maxZ: box.max.z });
-const inHome = p => p.x > HOME.bounds.minX && p.x < HOME.bounds.maxX && p.z > HOME.bounds.minZ && p.z < HOME.bounds.maxZ;
 const sight = { room: [24, 11, 22], waseda: [330, 205, 315], karatsu: [570, 340, 550] };
 
 const angle = value => Math.atan2(Math.sin(value), Math.cos(value));
@@ -36,6 +35,7 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
   let lastHover = null;
   let landmarks, home, cat, navigation, skyOwner, shadowDirty = true, revision = 1, lightingMode = autoTime ? 'auto' : 'day', focusId = 'room', lastState = '', lastView = '';
   let miniaturesReady=false,outdoorsReady=false,outdoorsLoading=false,outdoorsError=null;
+  let catError=false, miniaturesError=false;
   let clockWake = 0, firstFrameReady = false, performanceScale = 1, slowFrames = 0, fastFrames = 0, lastPerformanceChange = 0;
   let pendingGardenArrival = false, movementHeld = false, seatedZoom = 0, placeRequest = 0;
   let region = null, regionalScene = null, placeKey = null, geometryReady = false;
@@ -73,7 +73,7 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
     home=await createBlenderRoom(T,{signal:abort.signal,waitForStudy,onAssetChange:invalidate});
     scene.add(home.group);
     sharpenTextures(home.group);
-    navigation = createWalkNavigation({ camera, bounds: WORLD_BOUNDS, obstacles: [...(home.collisions || []).map(collision), ...LANDMARK_RESERVATIONS, loadingGate()], spawn: startSeated ? seatedSpawn : HOME.spawn, eyeHeight: startSeated ? seatPosition[1] : HOME.eyeHeight, radius: .20, speed: 2.4, waypoints: WAYPOINTS });
+    navigation = createNavigation(null, null, startSeated ? seatedSpawn : HOME.spawn, startSeated ? seatPosition[1] : HOME.eyeHeight);
   } catch (error) { home?.dispose?.(); renderer.dispose(); onError(error); return { getState: () => ({ webgl: false, catReady: false, landmarksReady: false }), dispose() {} }; }
   scene.fog = new T.Fog('#dce0d1', sight.room[1], sight.room[2]);
   skyOwner=createWorldSky(T);
@@ -120,22 +120,23 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
       sun.position.fromArray(snapshot.sun.position);
       sun.position.x+=shadowAnchor.x;sun.position.y+=shadowAnchor.y;sun.position.z+=shadowAnchor.z-35;
       sun.target.position.set(shadowAnchor.x,shadowAnchor.y,shadowAnchor.z);
-      hemisphere.intensity=snapshot.hemisphere.intensity;
+      // The study already has a warm bounce light. Keep shadowed wood dark
+      // enough to distinguish the brass fittings from the sunlit desktop.
+      hemisphere.intensity=snapshot.hemisphere.intensity*(region?1:.67);
       hemisphere.color.set(snapshot.hemisphere.skyColor);hemisphere.groundColor.set(snapshot.hemisphere.groundColor);
       ambient.intensity=snapshot.ambientIntensity;ambient.color.set(snapshot.ambientColor);
-      roomFill.intensity=snapshot.roomFillIntensity*.83;windowLight.intensity=snapshot.windowLightIntensity*1.30;
+      roomFill.intensity=snapshot.roomFillIntensity*.57;windowLight.intensity=snapshot.windowLightIntensity*1.55;
       sash.light.intensity=5.8*snapshot.daylight + 1.35*snapshot.dusk;
       home.setDaylight?.(snapshot.daylight);
       if(home.lampLight)home.lampLight.intensity=snapshot.deskLampIntensity;
-      scene.environmentIntensity=snapshot.environmentIntensity;scene.backgroundIntensity=snapshot.backgroundIntensity;
-      renderer.toneMappingExposure=snapshot.exposure;scene.fog.color.set(snapshot.fogColor);
+      scene.environmentIntensity=snapshot.environmentIntensity*(region?1:.68);scene.backgroundIntensity=snapshot.backgroundIntensity;
+      renderer.toneMappingExposure=snapshot.exposure*(region?1:.86);scene.fog.color.set(snapshot.fogColor);
       const sky=skyOwner.update(snapshot);scene.background=sky.background;scene.environment=sky.environment;
       invalidate();
     }
   }
-  function loadingGate() {return {id:'garden-loading-threshold',minX:HOME.door.x-.7,maxX:HOME.door.x+.7,minZ:HOME.door.z-.04,maxZ:HOME.door.z+.12};}
-  function walkingObstacles(area=region, context=regionalScene) {
-    if (!area) return [...(home.collisions || []).map(collision), loadingGate()];
+  function walkingObstacles(area, context) {
+    if (!area) return home.collisions.map(collision);
     const ids = new Set(context.architecture.sites.map(site => 'landmark-' + site.key));
     return [...context.collisions.map(collision), ...LANDMARK_RESERVATIONS.filter(reservation => ids.has(reservation.id))];
   }
@@ -163,10 +164,13 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
       if((px-x)**2+(pz-z)**2>62**2)choosePlace(null);
     }
   }
+  function createNavigation(area, context, spawn, eyeHeight = HOME.eyeHeight) {
+    return createWalkNavigation({camera, bounds: area ? REGION_BOUNDS[area] : home.walkingBounds,
+      obstacles: walkingObstacles(area, context), spawn, eyeHeight,
+      groundHeight: (x,z) => regionalHeight(area,x,z), radius: .20, speed: 2.4});
+  }
   function enterSpace(area, context, spawn) {
-    const next = createWalkNavigation({camera, bounds: area ? REGION_BOUNDS[area] : WORLD_BOUNDS,
-      waypoints: area ? [] : WAYPOINTS, obstacles: walkingObstacles(area, context),
-      spawn, eyeHeight: HOME.eyeHeight, groundHeight: (x,z) => regionalHeight(area,x,z), radius: .20, speed: 2.4});
+    const next = createNavigation(area, context, spawn);
     navigation.dispose(); navigation = next;
     regionalScene?.group.removeFromParent();
     regionalScene?.dispose();
@@ -187,6 +191,7 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
   }
   function homeEntrance() {
     cancelRegionLoad();
+    outdoorsError = null;
     if (region) enterSpace(null, null, HOME.spawn);
   }
   function applyCatShadowPolicy() {
@@ -199,11 +204,19 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
   }
   function state() {
     const view = navigation.getState();
-    return { webgl: !renderer.isMeshRaster, renderer: renderer.isMeshRaster ? 'software' : 'webgl', geometrySource:'blender', region,placeKey,geometryReady,district: inHome(view.position) ? '書斎' : districtAt(view.position), deskProps: home.deskActions?.getState() || {}, deskAction, deskStatus, deskActionSequence, catReady: !!cat?.model, landmarksReady: !!landmarks, miniaturesReady, outdoorsReady, outdoorsLoading, outdoorsError, renderingActive, readyPhase: !miniaturesReady || !cat?.model ? 'home' : !outdoorsReady ? 'study' : !landmarks ? 'garden' : 'complete', focus: focusId, paused, lightingMode, mode: inHome(view.position) ? 'inside' : 'outside', travel: !!view.routeActive || !!postureTransition, seated: posture === 'seated', standing: posture === 'walking' || posture === 'returning-to-seat', posture, time: timeState, position: { ...view.position } };
+    return { webgl: !renderer.isMeshRaster, renderer: renderer.isMeshRaster ? 'software' : 'webgl', geometrySource:'blender',
+      region, placeKey, geometryReady, district: region ? districtAt(view.position) : '書斎',
+      deskProps: home.deskActions?.getState() || {}, deskAction, deskStatus, deskActionSequence,
+      catReady: !!cat?.model, landmarksReady: !!landmarks, miniaturesReady, catError, miniaturesError,
+      outdoorsReady, outdoorsLoading, outdoorsError, requestedPlace, renderingActive,
+      readyPhase: !miniaturesReady || !cat?.model ? 'home' : !outdoorsReady ? 'study' : !landmarks ? 'garden' : 'complete',
+      focus: focusId, paused, lightingMode, mode: region ? 'outside' : 'inside',
+      travel: !!view.routeActive || !!postureTransition, seated: posture === 'seated',
+      standing: posture === 'walking' || posture === 'returning-to-seat', posture, time: timeState, position: { ...view.position } };
   }
   function emit(force = false) {
     if(disposed)return;
-    const value = state(), key = [region,placeKey,geometryReady,deskActionSequence, value.catReady, value.landmarksReady, value.miniaturesReady, value.outdoorsReady, value.outdoorsLoading, value.outdoorsError, value.renderingActive, value.focus, value.paused, value.lightingMode, value.mode, value.district, value.travel, value.posture, value.time?.label, value.time?.phase].join(',');
+    const value = state(), key = [region,placeKey,geometryReady,deskActionSequence, value.catReady, value.landmarksReady, value.miniaturesReady, catError, miniaturesError, requestedPlace, value.outdoorsReady, value.outdoorsLoading, value.outdoorsError, value.renderingActive, value.focus, value.paused, value.lightingMode, value.mode, value.district, value.travel, value.posture, value.time?.label, value.time?.phase].join(',');
     if (force || key !== lastState) { lastState = key; canvas.dispatchEvent(new CustomEvent('worldstate', { detail: value })); }
   }
   function updateProjection() {
@@ -264,8 +277,7 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
       camera.position.z+=(1-Math.cos(turn))*.31;
       camera.updateMatrixWorld();
     }
-    const inside=inHome(view.position);
-    const catVisible=inside || Math.hypot(view.position.x,view.position.z)<9;
+    const catVisible=!region;
     if(cat){cat.group.visible=catVisible;if(cat.contactShadow)cat.contactShadow.visible=catVisible&&!!cat.model;}
     const catMoved = cat?.update(delta, !paused && catVisible);
     const deskMoved = !region && home.deskActions?.update(delta, !paused);
@@ -340,7 +352,7 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
   }
   function walk(points, focus, look) {
     if (disposed || posture === 'seated' || postureTransition) return false;
-    cancelRegionLoad();pendingGardenArrival=false;pendingSeat=false;posture='walking';
+    cancelRegionLoad();outdoorsError=null;pendingGardenArrival=false;pendingSeat=false;posture='walking';
     const accepted = navigation.walkRoute(points, look);
     if (accepted) { focusId = focus; pressed.clear(); movementHeld=false; revision++; wake(); emit(true); }
     return accepted;
@@ -420,7 +432,8 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
         onProgress({phase:'garden'}); onProgress({phase:'architecture'});
       } else {
         const asset = await landmarks.ensure(key);
-        if (controller.signal.aborted || !navigation.relocate(spawn)) return false;
+        if (controller.signal.aborted) return false;
+        if (!navigation.relocate(spawn)) throw new Error('Destination is not accessible');
         sharpenTextures(asset.group);
       }
     } catch (error) {
@@ -461,7 +474,7 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
     navigation.setInput(input);
     if (movementHeld) {
       pendingGardenArrival = pendingSeat = false; posture = 'walking';
-      focusId = inHome(navigation.getState().position) ? 'room' : 'outside';
+      focusId = region ? 'outside' : 'room';
     }
     revision++; wake(); emit();
   }
@@ -623,29 +636,57 @@ export async function mountWorld({ canvas, onReady = () => {}, onError = () => {
   function dispose() {
     if (disposed) return; disposed = true;cancelRegionLoad();regionalScene?.dispose?.();releaseWaiters();finishPaint?.(); sizeObserver?.disconnect(); abort.abort(); suspendFrames(); cancelAnimationFrame(paintRaf); clearTimeout(paintTimer); listeners.forEach(remove => remove()); navigation.dispose();home.dispose?.(); sash.dispose();skyOwner.dispose(); renderer.dispose();
   }
+  // Read exactly one finished frame, before the browser clears the WebGL
+  // backbuffer. No persistent drawing buffer, no screenshot loop.
+  listen(canvas, 'study-capture', event => {
+    if (disposed || !studyActive || !renderingActive || !visible || !region || !geometryReady || outdoorsLoading) return;
+    if (typeof event.detail?.read !== 'function') return;
+    draw(performance.now(), true);
+    const surface = renderer.isMeshRaster ? canvas.parentElement.querySelector('canvas[data-renderer="software"]') : canvas;
+    if (surface) event.detail.read(surface, state());
+  });
   listen(canvas, 'webglcontextlost', event => { event.preventDefault(); dispose(); onError(new Error('World graphics context lost')); });
   applyTime(true); resize(); draw(0, true);firstFrameReady=true; onReady(); onProgress({ phase: 'home' }); emit(true); raf = requestAnimationFrame(animate);
   const afterPaint = () => new Promise(resolve => { finishPaint=resolve; paintRaf = requestAnimationFrame(() => { paintRaf = 0; paintTimer = setTimeout(() => { paintTimer = 0; resolve(); }, 0); }); });
-  afterPaint().then(async () => {
-    finishPaint=null;if(disposed||(!studyActive&&!await waitForStudy()))return;
-    // Cat decoding and desk architecture have independent lifetimes. Neither
-    // waits for a garden factory, surface image, or the other asset to finish.
-    Promise.resolve().then(async ()=>{
-      if(disposed||(!studyActive&&!await waitForStudy()))return;
+  async function loadCat() {
+    try {
       const [{createBlenderCat},{loadBlenderAsset}]=await Promise.all([import('./blender-cat.js'),import('./blender-assets.js')]);
+      if(disposed)return;
       const actor=await createBlenderCat(T,{load:loadBlenderAsset,signal:abort.signal,invalidate});
       if(disposed||(!studyActive&&!await waitForStudy())){actor.dispose();return;}
       cat=home.attachCat(actor);sharpenTextures(cat.group);applyCatShadowPolicy();invalidate();emit();onProgress({phase:'cat'});
-    }).catch(error=>{if(!disposed&&error.name!=='AbortError')console.warn('Room cat unavailable:',error);});
-    home.loadMiniatures().then(async ready=>{
+    } catch(error) {
+      if(disposed||error.name==='AbortError')return;
+      catError=true;emit();console.warn('Room cat unavailable:',error);
+    }
+  }
+  async function loadMiniatures() {
+    try {
+      const ready=await home.loadMiniatures();
       if(disposed||(!studyActive&&!await waitForStudy()))return;
       miniaturesReady=ready;sharpenTextures(home.group);invalidate();emit();onProgress({phase:'miniatures'});
-    }).catch(error=>{if(!disposed)console.warn('Desk landmarks unavailable:',error);});
-    // Landscape and architecture are requested only when the visitor enters
-    // the garden. Desk readers never pay to decode geometry they cannot see.
+    } catch(error) {
+      if(disposed||error.name==='AbortError')return;
+      miniaturesError=true;emit();console.warn('Desk landmarks unavailable:',error);
+    }
+  }
+  function retryStudyAssets() {
+    if(disposed||!studyActive||(!catError&&!miniaturesError))return false;
+    const retryCat=catError, retryDesk=miniaturesError;
+    catError=miniaturesError=false;
+    emit();
+    if(retryCat)void loadCat();
+    if(retryDesk)void loadMiniatures();
+    return true;
+  }
+  afterPaint().then(async () => {
+    finishPaint=null;if(disposed||(!studyActive&&!await waitForStudy()))return;
+    // The cat and the desk arrive independently, without requesting the exterior.
+    void loadCat();
+    void loadMiniatures();
   }).catch(error=>{if(!disposed)onError(error);});
   return {
-    getState: state, getPerformance: () => ({...performanceStats,outdoorsReady,miniaturesReady}), setRenderingActive, setStudyActive, interactDesk, prewarmExterior, standUp, sitDown, focus, leave, returnHome, explorePlace, goToLandmark, reset: returnHome, zoom, setMovement, look, stopMovement,
+    getState: state, getPerformance: () => ({...performanceStats,outdoorsReady,miniaturesReady}), setRenderingActive, setStudyActive, retryStudyAssets, interactDesk, prewarmExterior, standUp, sitDown, focus, leave, returnHome, explorePlace, goToLandmark, reset: returnHome, zoom, setMovement, look, stopMovement,
     setPaused(value) { paused = !!value; revision++; wake(); emit(); },
     setLightingMode(value) {
       if (!['day','night','auto'].includes(value)) return;

@@ -44,6 +44,33 @@
   let announcement = '';
   const held = new Map();
   let assistiveTimer, keyClickTimer, keyClickButton;
+  const entryRetry = document.createElement('button');
+  const entryMessage = document.createElement('span');
+  entryRetry.type = 'button';
+  entryRetry.id = 'world-entry-retry';
+  entryRetry.textContent = 'もう一度読み込む';
+  entryNote.classList.add('prop-actions');
+  entryNote.setAttribute('role', 'status');
+  entryNote.replaceChildren(entryMessage, entryRetry);
+  function updateEntryRetry() {
+    const failed = state.outdoorsError ? subjects['landmark-' + state.requestedPlace]?.label
+      : state.catError && state.miniaturesError ? '猫と机の模型'
+      : state.catError ? '猫' : state.miniaturesError ? '机の模型' : '';
+    entryNote.hidden = !firstFrame || !state.seated || state.outdoorsLoading || !failed;
+    modeStatus.hidden = !entryNote.hidden;
+    if (!entryNote.hidden) {
+      const message = failed + 'を読み込めませんでした。';
+      if (entryMessage.textContent !== message) entryMessage.textContent = message;
+    }
+  }
+  entryRetry.addEventListener('click', () => {
+    if (!engine || entryNote.hidden || mode !== '3d') return;
+    canvas.focus({ preventScroll: true });
+    if (state.outdoorsError) {
+      requestedPlace = state.requestedPlace;
+      visitRequestedPlace();
+    } else engine.retryStudyAssets?.();
+  });
   function announce(text) {
     if (text === announcement) return;
     announcement = text; status.textContent = text;
@@ -51,6 +78,7 @@
   function syncState(next = {}) {
     if (disposed || mode !== '3d') return;
     state = { ...state, ...next };
+    updateEntryRetry();
     const ready = !!engine && firstFrame && !state.seated && state.posture !== 'standing-up' && state.posture !== 'sitting-down';
     stand.disabled = !engine || !firstFrame || !state.seated;
     for (const button of deskButtons) {
@@ -63,14 +91,27 @@
     }
     seat.disabled = !ready;
     if (wantsSeat && state.seated && engine) { clearTimeout(seatTimer); seatTimer = setTimeout(returnToHome, 0); }
-    travel.disabled = !ready || (!state.outdoorsReady && !state.outdoorsError && state.mode !== 'outside' && !state.travel);
-    focusButtons.forEach(button => { button.disabled = !ready || !(button.dataset.worldFocus === 'cat' ? state.catReady : state.landmarksReady && state.outdoorsReady); });
+    // A completed return releases the previous region. An empty cache is
+    // different from an active transfer: visitors can depart again at once.
+    const loadingFromRoom = state.mode === 'inside' && state.outdoorsLoading;
+    const canVisit = !state.outdoorsLoading && (!state.outdoorsReady || state.landmarksReady);
+    travel.disabled = !ready || (loadingFromRoom && !state.travel);
+    focusButtons.forEach(button => { button.disabled = !ready || !(button.dataset.worldFocus === 'cat' ? state.catReady : canVisit); });
     walkButtons.forEach(button => { button.disabled = !ready; });
-    travelLabel.textContent = state.travel ? '移動を止める' : state.mode === 'outside' ? '部屋へ戻る' : !state.outdoorsReady ? (state.outdoorsError ? '屋外を再読み込み' : '屋外を読み込み中…') : '外へ歩く';
+    travelLabel.textContent = state.travel ? '移動を止める' : state.mode === 'outside' ? '部屋へ戻る'
+      : loadingFromRoom ? '屋外を読み込み中…' : state.outdoorsError && !state.outdoorsReady ? '屋外を再読み込み' : '外へ歩く';
     travel.classList.toggle('is-travelling', !!state.travel);
-    retryRow.hidden = !state.outdoorsReady || !state.outdoorsError || state.landmarksReady;
-    retry.disabled = !engine || !firstFrame || state.outdoorsLoading;
-    locationName.textContent = state.mode === 'outside' ? (state.district || '屋外') : '書斎';
+    const failedPlace = subjects['landmark-' + state.requestedPlace]?.label || '行き先';
+    const showRetry = ready && state.outdoorsError && !state.outdoorsLoading;
+    if (showRetry && retryRow.hidden) {
+      retryRow.replaceChildren(failedPlace + 'を読み込めませんでした。', retry);
+      retry.textContent = 'もう一度読み込む';
+      places.open = true;
+    }
+    retryRow.hidden = !showRetry;
+    retry.disabled = !ready || state.outdoorsLoading;
+    locationName.textContent = state.outdoorsLoading && state.requestedPlace
+      ? failedPlace + 'を読み込み中…' : state.mode === 'outside' ? (state.district || '屋外') : '書斎';
     motion.setAttribute('aria-pressed', String(state.paused));
     motion.setAttribute('aria-label', state.paused ? '風景と猫の動きを再開する' : '風景と猫の動きを止める');
     motionLabel.textContent = state.paused ? '停止中' : '動いています';
@@ -83,7 +124,8 @@
       captionLink.hidden = !subject.href;
       if (subject.href) { captionLink.href = subject.href; captionLink.textContent = subject.link + ' ↗'; }
     }
-    if (firstFrame && state.seated) announce('書斎を表示しています。机の小物を選ぶか、席を立って外を歩けます。');
+    if (showRetry) announce(failedPlace + 'を読み込めませんでした。行き先からもう一度読み込めます。');
+    else if (firstFrame && state.seated) announce('書斎を表示しています。机の小物を選ぶか、席を立って外を歩けます。');
     else if (firstFrame && state.posture === 'standing-up') announce('席を立っています。');
     else if (firstFrame) announce(state.travel ? (subject?.label || (state.mode === 'inside' ? '屋外' : '書斎')) + 'へ歩いています。途中で止められます。' : (subject?.label || locationName.textContent) + '。ドラッグで見回し、矢印キーで歩けます。');
   }
@@ -130,7 +172,7 @@
     for (const button of [...deskButtons, ...walkButtons, ...focusButtons, seat, travel, retry]) button.disabled = true;
     stand.disabled = false; standLabel.textContent = '外をのぞいてみる';
     if (standDetail) standDetail.textContent = '早稲田と唐津の4か所';
-    modeStatus.textContent = message; entryNote.hidden = true;
+    modeStatus.textContent = message; modeStatus.hidden = false; entryNote.hidden = true;
     modeChanged();
   }
   function fail(error) {
@@ -200,7 +242,8 @@
   });
   retry.addEventListener('click', () => {
     if (!engine || retry.disabled || retryRow.hidden) return;
-    engine.prewarmExterior?.(); refresh();
+    releasePad(); closePanels(); engine.prewarmExterior?.(); refresh();
+    canvas.focus({ preventScroll: true });
   });
   focusButtons.forEach(button => button.addEventListener('click', () => {
     if (!engine || button.disabled) return;
@@ -299,7 +342,7 @@
   async function openGarden(key) {
     const revision = modeRevision;
     try {
-      tourImport ??= import('./study-tour.js?v=20261118-study2');
+      tourImport ??= import('./study-tour.js?v=20261225-1');
       const { createGardenTour } = await tourImport;
       if (disposed || mode !== '2d' || revision !== modeRevision) return;
       tour ??= createGardenTour(stand, { onExplore: key => {
@@ -337,9 +380,11 @@
       visitingEngine = null;
       if (document.hidden || pageSuspended) return;
       if (arrived === false) {
-        if (backend === 'native') { backendFailed(new Error('Outdoor arrival failed')); return; }
-        showIllustration('この場所を開けませんでした。「外をのぞいてみる」からもう一度選んでください。');
-        stand.focus({ preventScroll: true });
+        // A failed destination does not mean that the current renderer failed.
+        // Keep the working room or previous district and retry only the visit.
+        requestedPlace = null;
+        refresh(); showHome(state.seated);
+        if (!entryNote.hidden) entryRetry.focus({ preventScroll: true });
       } else requestedPlace = null;
     });
   }
@@ -384,11 +429,11 @@
       if (kind === 'native') {
         rendererContext ??= canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
         if (!rendererContext || rendererContext.isContextLost?.()) throw new Error('WebGL2 is unavailable');
-        const url = '../scene/world.bundle.js?v=20261118-study2' + (loadFailures ? '&retry=' + loadFailures : '');
+        const url = '../scene/world.bundle.js?v=20261225-1' + (loadFailures ? '&retry=' + loadFailures : '');
         const { mountWorld } = await import(url);
         mount = mountWorld;
       } else {
-        const url = './blender-software-world.js?v=20261118-study2' + (loadFailures ? '&retry=' + loadFailures : '');
+        const url = './blender-software-world.js?v=20261225-1' + (loadFailures ? '&retry=' + loadFailures : '');
         const { mountSoftwareWorld } = await import(url);
         mount = mountSoftwareWorld;
       }
@@ -421,7 +466,10 @@
     applyMode('3d');
     standLabel.textContent = '席を立つ';
     if (standDetail) standDetail.textContent = '早稲田と唐津を歩く';
-    if (engine) resumeEngine();
+    if (engine) {
+      resumeEngine();
+      engine.retryStudyAssets?.();
+    }
     else {
       modeStatus.textContent = '3Dの書斎を読み込んでいます…';
       world.classList.add('is-loading');
