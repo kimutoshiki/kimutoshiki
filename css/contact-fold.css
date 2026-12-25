@@ -1,0 +1,211 @@
+/* A movable sheet sits between a hinged back and a stationary front pocket.
+   Both positions keep the link and address above the pocket. */
+#main .contact-card {
+  --paper-lift: calc(var(--edge) * -.62);
+  padding: var(--edge) 4% 0;
+  overflow: clip;
+  border-radius: 0 0 .6rem .6rem;
+  background: linear-gradient(#94c9e4, #c7e9f8) bottom / 100% calc(100% - var(--flap) + 1px) no-repeat;
+}
+#main .contact-card::before {
+  background:
+    repeating-linear-gradient(120deg, #fff4 0 3px, transparent 3px 11px),
+    linear-gradient(#c6eafb, #91c5e5);
+}
+#main .contact-card::after,
+#main .contact-card-head::before,
+#main .contact-card-head::after { content: none; }
+#main .contact-letter {
+  position: relative;
+  padding: 1.2rem 3.4% calc(var(--pocket) * .92);
+  border: 1px solid #d2e6f0;
+  border-radius: .4rem;
+  outline: 1px solid var(--edge-blue);
+  outline-offset: -7px;
+  background: #fff;
+  box-shadow: 0 -3px 13px #26395221, inset 0 -2.5rem 2.5rem -2.5rem #83b7d44a;
+  transform-origin: 50% 98%;
+}
+#main .contact-card-head {
+  display: grid;
+  place-items: center;
+  min-height: 2.25rem;
+}
+#main .contact-card .email-label, #main .copy-status { grid-area: 1/1; }
+#main .contact-card .email-label {
+  font: 700 1.3rem/1.35 var(--display);
+  letter-spacing: .035em;
+  color: var(--wine);
+}
+#main .copy-status {
+  position: relative;
+  font: 600 .95rem/1.4 var(--font);
+  color: var(--wine);
+  text-wrap: balance;
+}
+#main .contact-card-head:has(.copy-status:not(:empty)) :is(.email-label, .letter-stamp) { visibility: hidden; }
+@media (min-width: 23rem) {
+  #main .contact-letter:has(.copy-email.copied) .contact-card-head .letter-stamp { visibility: visible; }
+}
+#main .letter-stamp {
+  position: absolute;
+  right: 4%;
+  top: .72rem;
+  width: min(25%, 5.3rem);
+  height: auto;
+  filter: drop-shadow(1px 2px 1px #2639521e);
+  pointer-events: none;
+}
+#main .contact-card .email-address {
+  font: 600 clamp(1.06rem, 2.1vw, 1.8rem)/1.4 var(--font);
+  margin: .72rem 0 1.12rem;
+  user-select: all;
+  -webkit-user-select: all;
+}
+#main .letter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  align-items: center;
+  justify-content: center;
+}
+#main .letter-actions :is(.contact-btn, .copy-email) {
+  min-height: 46px;
+  letter-spacing: normal;
+  font: 600 1rem/1.4 var(--font);
+  padding: .64rem 1.1rem;
+  border-radius: 2rem;
+}
+#main .copy-email:not([hidden]) {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: .46rem;
+  color: var(--wine);
+  background: var(--mist);
+  border: 1px solid #90b6cd;
+  box-shadow: 0 2px 0 #9ac6dc;
+  cursor: pointer;
+}
+#main .copy-email:is(:hover, .copied) {
+  color: #234d45;
+  background: var(--mint);
+  border-color: #70b5a5;
+  box-shadow: 0 2px 0 #82c8bb;
+}
+#main .copy-email:not(.copied) .copy-check, #main .copy-email.copied g { display: none; }
+#main .contact-card button:focus-visible { outline: 3px solid var(--wine); outline-offset: 4px; }
+
+/* The folded corners are one layer, with a lighter triangular fold on top. */
+#main .letter-pocket {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--pocket);
+  pointer-events: none;
+  filter: drop-shadow(0 -2px 2px #26395217);
+}
+#main .letter-pocket::before, #main .letter-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(93deg, #c6edff, #88c7e6 48%, #9bd3ec 52%, #b9e8fc);
+}
+#main .letter-pocket::after {
+  clip-path: polygon(0 100%, 50% 40%, 100% 100%);
+  background:
+    repeating-linear-gradient(90deg, #85aecb 0 6px, transparent 6px 11px) 50% calc(100% - .65rem) / 100% 1px no-repeat,
+    linear-gradient(#c5ebfb, #e8f7ff);
+}
+#main .contact-card .contact-dot {
+  background: radial-gradient(circle at 25% 18%, #ffe5ec, #ffb5ca 63%, #ee90a9);
+  box-shadow: 0 3px 0 #e184a0, 1px 6px 7px #26395232, inset 0 2px 1px #fff8;
+  border-radius: 47% 55% 49% 51% / 56% 46% 52% 45%;
+}
+#main .contact-card .contact-dot::before {
+  content: "";
+  inset: 11%;
+  border: 1px solid #d37490;
+  background: linear-gradient(135deg, #ffbbd1, #ffdbe4);
+  box-shadow: inset 1px 2px 2px #b5416338, 0 1px 1px #fff8;
+}
+#main .contact-card .contact-dot::after { color: #8b405c; text-shadow: 0 1px #fff; }
+#main .letter-toggle {
+  position: absolute;
+  bottom: calc(var(--pocket) * .44 - var(--seal) * .5);
+  left: calc(50% - var(--seal) * .5);
+  z-index: 2;
+  width: var(--seal);
+  height: var(--seal);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+#main .letter-toggle span {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .3rem);
+  transform: translateY(-50%) rotate(-4deg);
+  display: grid;
+  align-items: center;
+  width: max-content;
+  min-height: 44px;
+  color: var(--wine);
+  font: 600 1rem/1.4 var(--memo);
+  text-decoration: underline dashed #78a7c1;
+  text-underline-offset: .22rem;
+}
+#main .letter-raised .contact-letter { transform: translateY(var(--paper-lift)); }
+#main .letter-raised .contact-dot { transform: rotate(9deg); }
+#main .letter-raised .letter-stamp { transform: rotate(-7deg); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) #main .contact-card.in-view .contact-letter {
+    animation: sheet-unfold .82s .08s cubic-bezier(.18,.7,.24,1) backwards;
+    transition: transform .48s cubic-bezier(.23,.77,.28,1.28), box-shadow .44s;
+  }
+  html:not([data-motion="off"]) #main .letter-raised .contact-letter {
+    box-shadow: 0 -1px 4px #2639521a, 2px 4px 16px #26395229;
+  }
+  html:not([data-motion="off"]) #main .letter-stamp { transition: transform .52s cubic-bezier(.2,.73,.24,1.4); }
+  html:not([data-motion="off"]) #main .contact-letter:has(.copy-email.copied) .stamp-ink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: postmark .46s ease-out;
+  }
+  html:not([data-motion="off"]) #main .contact-card:has(.letter-toggle:active) .contact-dot {
+    transform: scale(.9);
+    transition-duration: .08s;
+  }
+}
+@keyframes postmark {
+  from { opacity: 0; transform: scale(1.6) rotate(-18deg); }
+  68% { opacity: .95; transform: scale(.93) rotate(3deg); }
+}
+@keyframes sheet-unfold {
+  from { transform: perspective(850px) translateY(2.5rem) rotateX(-21deg); }
+  72% { transform: perspective(850px) translateY(-.35rem) rotateX(2deg); }
+  to { transform: none; }
+}
+@media (max-width: 52rem) {
+  #main .contact-card .email-address { font-size: clamp(1.03rem, 4.8vw, 1.55rem); }
+}
+@media (max-width: 26rem) {
+  #main .contact-letter { padding-inline: .65rem; }
+  #main .letter-actions { gap: .65rem; }
+  #main .letter-actions :is(.contact-btn, .copy-email) { font-size: .94rem; padding-inline: .76rem; }
+  #main .letter-toggle span { font-size: .9rem; }
+}
+@media (max-width: 22rem) {
+  #main .letter-actions :is(.contact-btn, .copy-email) { padding-inline: .65rem; }
+  #main .copy-email svg { display: none; }
+}
+@media print, (forced-colors: active) {
+  #main .contact-card { padding: 0; filter: none; }
+  #main .contact-letter { padding: 1rem; }
+  #main .contact-card :is(.letter-toggle, .letter-stamp, .contact-dot, .letter-pocket) { display: none; }
+}
+@media print {
+  #main .letter-actions, #main .copy-status { display: none; }
+}

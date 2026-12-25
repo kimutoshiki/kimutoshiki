@@ -26,6 +26,8 @@
 <link rel="stylesheet" href="css/astral-chapters.css?v=pastel1">
 <link rel="stylesheet" href="css/star-library.css?v=fold1">
 <link rel="stylesheet" href="css/paper-tabs.css?v=fold1">
+<link rel="stylesheet" href="css/profile-fold.css?v=leaf1">
+<script defer src="js/profile-fold.js?v=leaf1"></script>
 <script defer src="js/paper-tabs.js?v=fold1"></script>
 <script defer src="js/paper-press.js?v=pastel1"></script>
 </head>
@@ -70,13 +72,18 @@
 </div>
 </section>
 <!-- ====== TIMELINE ====== -->
-<section class="timeline-section has-decor">
+<section class="timeline-section has-decor" aria-labelledby="path-heading">
 <div class="section-header reveal">
 <span class="section-eyebrow">Timeline</span>
-<h2 class="section-title">学びの道のり</h2>
+<h2 class="section-title" id="path-heading">学びの道のり</h2>
+<fieldset class="path-order" hidden>
+<legend>年表の並び順</legend>
+<label><input type="radio" name="path-order" value="recent" checked aria-controls="study-path"><span>新しい順</span></label>
+<label><input type="radio" name="path-order" value="early" aria-controls="study-path"><span>古い順</span></label>
+</fieldset>
 </div>
 <div class="timeline-wrap">
-<ol class="timeline-v">
+<ol class="timeline-v" id="study-path">
 <li class="timeline-v-item reveal">
 <div class="timeline-year font-en">2025 - Present</div>
 <div class="timeline-body">
