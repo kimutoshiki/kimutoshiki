@@ -144,6 +144,10 @@ body.study-detail{--ink:#30261f;--wine:#782d40;--paper:#faf6ed;--muted:#625546;-
   .personal::after{width:24%;opacity:.75;right:-9%}
   .frontispiece{right:4%}
 }
+@media(max-width:520px){
+  .study-detail:is([data-page=profile],[data-page=research]) .page-heading-inner{grid-template-columns:minmax(0,1fr) max(86px,27%)}
+  .study-detail:is([data-page=profile],[data-page=research]) .heading-photo figcaption{max-width:6.1em;margin-inline:auto;text-wrap:wrap}
+}
 @media(max-width:410px){
   .study-detail .header-inner,.study-detail .header-tools{gap:8px}
   .study-detail .menu-toggle{font-size:13px;padding-left:7px;gap:2px}
@@ -185,7 +189,9 @@ body.study-detail{--ink:#30261f;--wine:#782d40;--paper:#faf6ed;--muted:#625546;-
   html:not([data-motion=off]) :is(.nav-mobile[open] nav,#navigation.active){transform-origin:center top;animation:flutter .3s ease-out}
   html:not([data-motion=off]) .section-line::after{transform-origin:left;animation:ink-line .8s .1s backwards}
 }
-@view-transition{navigation:auto}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+}
 ::view-transition-old(root){animation-duration:.16s}
 ::view-transition-new(root){animation:fade-leaf .28s both ease-out}
 html[data-motion=off]{scroll-behavior:auto}

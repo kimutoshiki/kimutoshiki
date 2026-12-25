@@ -23,9 +23,12 @@
 <link rel="alternate icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/site-fonts.css?v=20261118-fieldwalk"/>
-<link rel="stylesheet" href="css/portfolio.css?v=20261225-p1">
-<link rel="stylesheet" href="css/study-cat.css?v=20261225-p1">
+<link rel="stylesheet" href="css/portfolio.css?v=20261225-f1">
+<link rel="stylesheet" href="css/study-cat.css?v=20261225-f1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kimutoshiki.com/#website","url":"https://kimutoshiki.com/","name":"木村紀喜のホームページ","alternateName":["木村紀喜","Toshiki Kimura"],"inLanguage":"ja","publisher":{"@id":"https://kimutoshiki.com/#person"}},{"@type":"Person","@id":"https://kimutoshiki.com/#person","name":"木村紀喜","alternateName":["木村 紀喜","Toshiki Kimura"],"url":"https://kimutoshiki.com/","description":"早稲田大学教職大学院で小学校教育、授業づくり、生成AIの教育利用を研究。佐賀県唐津市出身。","sameAs":["https://github.com/kimutoshiki"]}]}</script>
+<script>try{if(localStorage.getItem("kimutoshiki.reduceMotion")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.motion="off"}catch{}</script>
+<link rel="stylesheet" href="css/binding.css?v=20261225-f2">
+<link rel="stylesheet" href="css/diorama.css?v=20261225-f1">
 </head>
 <body id="top">
 <a class="skip-link" href="#main">本文へ</a>
@@ -47,7 +50,7 @@
       <a href="blog.html">ブログ</a>
       <a href="photos.html">写真</a>
       <a href="contact.html">お問い合わせ</a>
-        <a href="#memories">思い出の地図</a><a href="#architecture">早稲田と唐津の風景</a>
+
       </nav>
     </details>
   </div>
@@ -56,6 +59,7 @@
   <section class="opening" aria-labelledby="name">
     <div class="personal">
       <div class="personal-inner">
+        <span class="gold-cloud" aria-hidden="true"></span>
         <img class="frontispiece" src="images/study/skyline.svg" alt="" width="268" height="67">
         <h1 id="name">木村 紀喜</h1>
         <p class="latin-name" lang="en">Toshiki Kimura</p>
@@ -71,12 +75,13 @@
           width="1536" height="1024" fetchpriority="high" alt="木の机に大隈講堂、大隈重信像、唐津城、旧唐津銀行の模型と緑の手帖。足元には猫が一匹。">
         <div class="window-weather" aria-hidden="true"></div>
         <div class="sunlight" aria-hidden="true"></div>
+        <div class="lantern-light" aria-hidden="true"></div>
         <span class="nameplate" aria-hidden="true">木村 紀喜</span>
         <a href="profile.html" class="desk-sign" aria-label="木村 紀喜のプロフィール"></a>
         <a class="desk-object" data-object="profile" href="profile.html" aria-label="大隈重信像からプロフィール"><span>プロフィール</span></a>
         <a class="desk-object" data-object="research" href="research.html" aria-label="大隈講堂から研究・活動"><span>研究・活動</span></a>
         <a class="desk-object" data-object="photos" href="photos.html" aria-label="唐津城から写真"><span>写真</span></a>
-        <a class="desk-object" data-object="bank" href="#architecture" aria-label="旧唐津銀行から早稲田と唐津の風景"><span>早稲田と唐津の風景</span></a>
+        <a class="desk-object" data-object="bank" href="blog.html" aria-label="旧唐津銀行からブログ"><span>ブログ</span></a>
         <a class="desk-object" data-object="blog" href="blog.html" aria-label="机の上の緑の手帖を開く"><span>手帖を開く</span></a>
         <a class="desk-object" data-object="contact" href="contact.html" aria-label="封筒からお問い合わせ"><span>お問い合わせ</span></a>
         <button type="button" class="desk-object" data-object="lamp" hidden aria-label="卓上ランプで書斎の光を変える"><span>光を変える</span></button>
@@ -115,25 +120,9 @@
           <a href="photos.html#photo-kyukeisha-karatsu"><figure><img loading="lazy" decoding="async" src="images/journeys/kyukeisha-karatsu-thumb.webp" alt="東京唐津くんち" width="320" height="320"><figcaption>久敬社</figcaption></figure></a>
           <a href="photos.html#photo-paris-blue-hour"><figure><img loading="lazy" decoding="async" src="images/journeys/paris-blue-hour-thumb.webp" alt="エッフェル塔からの夜景" width="320" height="320"><figcaption>パリ</figcaption></figure></a>
         </div>
-        <div class="folio-links"><a href="#memories">思い出の地図 <span aria-hidden="true">↓</span></a><a href="#architecture">早稲田と唐津の風景 <span aria-hidden="true">↓</span></a></div>
+
       </section>
     </div>
-    <section id="memories" class="feature" aria-labelledby="memory-title">
-      <div class="section-line"><h2 id="memory-title">思い出の地図</h2><a href="photos.html">写真一覧 <svg class="quill-arrow" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><path d="M0 8h22m-7-7 7 7-7 7"/></svg></a></div>
-      <div id="memory-map"><p class="static-fallback"><a href="photos.html">地名から写真を探す</a></p></div>
-    </section>
-    <section id="architecture" class="feature" aria-labelledby="architecture-title">
-      <div class="section-line"><h2 id="architecture-title">早稲田と唐津の風景</h2>
-        <div id="corners" role="group" aria-label="風景と絵葉書の季節飾り" hidden><span>季節飾り</span>
-          <button type="button" value="" aria-pressed="true">なし</button>
-          <button type="button" value="spring" aria-label="春の桜" aria-pressed="false">春</button>
-          <button type="button" value="summer" aria-label="夏の青葉" aria-pressed="false">夏</button>
-          <button type="button" value="autumn" aria-label="秋の紅葉" aria-pressed="false">秋</button>
-          <button type="button" value="winter" aria-label="冬の雪" aria-pressed="false">冬</button>
-        </div>
-      </div>
-      <div id="architecture-view"><p class="static-fallback"><a href="images/outdoors/okuma-auditorium-1536.webp">大隈講堂</a>　<a href="images/outdoors/okuma-statue-1536.webp">大隈重信像</a>　<a href="images/outdoors/karatsu-castle-1536.webp">唐津城</a>　<a href="images/outdoors/karatsu-bank-1536.webp">旧唐津銀行</a></p></div>
-    </section>
   </div>
 </main>
 <footer class="colophon">
@@ -143,6 +132,6 @@
       <a href="photos.html">写真</a>
       <a href="contact.html">お問い合わせ</a></nav><a href="#top">上へ ↑</a></div>
 </footer>
-<script type="module" src="js/portfolio.js?v=20261225-p1"></script>
+<script type="module" src="js/portfolio.js?v=20261225-f1"></script>
 </body>
 </html>

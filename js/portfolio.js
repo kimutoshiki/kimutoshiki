@@ -1,4 +1,5 @@
-import {mountWindow} from './study-window.js?v=20261225-p1';
+import {mountWindow} from './study-window.js?v=20261225-f1';
+import {mountDiorama} from './diorama.js?v=20261225-f1';
 import {mountCat} from './study-cat.js?v=20261225-p1';
 import {readNotebookArticles} from './notebook-articles.js';
 
@@ -29,28 +30,9 @@ function whenNear(element,load){
   },{rootMargin:'160px'});
   observer.observe(element);
 }
-function enhance(id,styles,load,mount){
-  const root=document.getElementById(id), fallback=root.firstElementChild;
-  let revision=0;
-  async function start(){
-    root.setAttribute('aria-busy','true');
-    try{
-      const [module]=await Promise.all([load(revision++),...styles.map(loadSheet)]);
-      module[mount](root);
-      fallback?.remove();
-    }catch{
-      const retry=document.createElement('button');
-      retry.type='button';retry.textContent='もう一度読み込む';retry.onclick=start;
-      root.replaceChildren(fallback,retry);
-    }finally{root.removeAttribute('aria-busy');}
-  }
-  whenNear(root,start);
-}
-enhance('memory-map',['memory-map'],n=>import('./memory-map.js?v=20261225-p1'+(n?'&retry='+n:'')),'mountMap');
-enhance('architecture-view',['architecture','keepsake'],n=>import('./architecture.js?v=20261225-p1'+(n?'&retry='+n:'')),'mountArchitecture');
-
 // The server supplies links to real entries even without scripts or on a failed request.
 whenNear(document.querySelector('#recent-entries'),async()=>{
+  document.querySelector('.current').classList.add('in-view');
   try{
     const articles=await readNotebookArticles();
     const entries=articles.slice(0,3).map(post=>{
@@ -90,3 +72,4 @@ document.querySelector('[data-object=blog]').onclick=readBook;
 document.querySelector('.desk-tools').hidden=false;
 mountWindow();
 mountCat(document.getElementById('study-cat'));
+mountDiorama();

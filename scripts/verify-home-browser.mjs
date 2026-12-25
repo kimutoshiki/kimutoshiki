@@ -3,7 +3,7 @@ import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { PHOTO_CATALOG } from '../scene/photo-catalog.js';
+
 
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4173/';
 const output = join(process.env.REVIEW_OUTPUT || 'work','portfolio');
@@ -18,6 +18,7 @@ async function screen(width,height,js=true) {
   page.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
   page.on('request',r=>{
     if(/\.gl(b|tf)$|\.wasm$|\/(?:scene|js)\/world[-.]|three\.|software-world|study-tour|js\/vendor\//.test(new URL(r.url()).pathname))models.push(r.url());
+    if(/\/(architecture|memory-map|keepsake|seasonal-frame)\.(css|js)/.test(r.url()))errors.push(r.url());
   });
   if(js)await page.addInitScript(()=>{
     const get=HTMLCanvasElement.prototype.getContext;
@@ -46,11 +47,23 @@ async function screen(width,height,js=true) {
     if(!js){
       await page.click('.entry-links a[href="research.html"]');
       await page.waitForURL('**/research.html');
+      await page.waitForSelector('h1');
+      assert.equal(await page.innerText('h1'),'研究・活動');
+      await page.waitForTimeout(650); // Don't close the tab mid-transition.
       console.log('No scripting: navigation OK');
       return;
     }
     const initial=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>({name:e.name,bytes:e.encodedBodySize})));
     assert(!initial.some(r=>r.name.includes('/outdoors/')||r.name.includes('/atlas/')||r.name.includes('notebook-render')));
+    if(width===390){
+      await page.waitForSelector('.flier.flying');
+      await page.waitForFunction(()=>document.querySelector('.flier').getBoundingClientRect().x < innerWidth*.45);
+      const bulb=await page.locator('.lantern-body').boundingBox();
+      await page.touchscreen.tap(bulb.x+bulb.width/2,bulb.y+bulb.height/2);
+      assert.equal(await page.getAttribute('html','data-light'),'dusk');
+    }
+    await page.waitForSelector('.flier:not(.flying)');
+    await page.waitForSelector('.theatre.opened');
     await shot('home');
     await tap('.cat-touch');
     assert(await page.locator('#study-cat').getAttribute('data-gift'));
@@ -77,38 +90,18 @@ async function screen(width,height,js=true) {
     assert.match(await page.innerText('.notebook-counter'),/3–4/);
     await page.keyboard.press('Escape');
     await page.waitForSelector('.notebook-inspect',{state:'detached'});
-    await page.evaluate(()=>document.querySelector('#memories').scrollIntoView());
-    await page.waitForSelector('.mm-labels button');
-    let locations=0,posts=0;
-    const all=width===390||width===1440;
-    for(const sheet of await page.locator('.mm-sheets button').all()){
-      await sheet.click();
-      const labels=page.locator('.mm-labels button');
-      for(let i=0;i<(all?await labels.count():1);i++){
-        await labels.nth(i).click();
-        await page.waitForFunction(()=>document.querySelector('.mm-photo img')?.naturalWidth>0);
-        const href=await page.locator('.mm-photo').getAttribute('href');
-        assert(PHOTO_CATALOG.some(p=>href==='photos.html#photo-'+p.id));
-        if(await page.locator('.mm-post').isVisible())posts++;
-        locations++;
-      }
+    assert.equal(await page.locator('#memories,#architecture,.arch-card,.mm-sheet').count(),0);
+    const expected={profile:'profile',research:'research',photos:'photos',bank:'blog',contact:'contact'};
+    for(const [key,dest] of Object.entries(expected)){
+      assert.equal(await page.locator('[data-object='+key+']').getAttribute('href'),dest+'.html');
     }
-    if(all){assert.equal(locations,17);assert.equal(posts,4);}
-    await page.evaluate(()=>document.querySelector('#architecture').scrollIntoView());
-    await page.waitForSelector('.arch-photo:enabled');
-    await tap('#corners [value=spring]');
-    await page.waitForTimeout(460);
-    await shot('spring');
+    await page.waitForSelector('.flier:not(.flying)');
+    await tap('.flier');
+    if(system)assert(await page.locator('.flier.turned').count());
+    else await page.waitForSelector('.flier.flying');
     await overflow();
-    await tap('.arch-details button:first-child');
-    assert.equal(await page.locator('.arch-zoomed').count(),1);
-    await page.keyboard.press('Escape');
-    await tap('.arch-card');
-    await page.waitForSelector('.postcard-dialog[open]');
-    await overflow();
-    await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(()=>window.webglRequests),0);
-    console.log('PASS',width,height,locations+' locations',initial.length+' requests',initial.reduce((n,r)=>n+r.bytes,0)+' bytes');
+    console.log('PASS',width,height,initial.length+' requests',initial.reduce((n,r)=>n+r.bytes,0)+' bytes');
   }finally{await page.close();}
 }
 try{

@@ -110,6 +110,12 @@ export function mountWindow(){
     try{localStorage.setItem('kimutoshiki.reduceMotion',chosen?'1':'0');}catch{}
   };
   limited.addEventListener('change',()=>changeMotion(chosen));
+  function restoreMotion(){
+    try{chosen=localStorage.getItem('kimutoshiki.reduceMotion')==='1';}catch{}
+    changeMotion(chosen);
+  }
+  window.addEventListener('storage',restoreMotion);
+  window.addEventListener('pageshow',restoreMotion);
   changeMotion(chosen);
   document.addEventListener('visibilitychange',update);
   window.addEventListener('pageshow',update);

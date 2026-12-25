@@ -8,6 +8,7 @@ const blog=await text('blog.html');
 const links=['profile','research','blog','photos','contact'].map(k=>k+'.html');
 const nav=html.match(/<nav\b[^>]*id="home-menu"[^>]*>([\s\S]+?)<\/nav>/)[1];
 assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),links);
+assert.doesNotMatch(html,/思い出の地図|早稲田と唐津の風景|#architecture|#memories/);
 assert.match(html,/<h1 id="name">木村 紀喜<\/h1>/);
 assert.match(html,/class="nameplate"[^>]*>木村 紀喜</);
 const seen=new Set();
@@ -44,5 +45,5 @@ for(const post of ready.slice(0,3)){
   assert(current.includes('blog.html#'+id)&&current.includes(title),'Refresh the static entry for '+id);
 }
 for(const [,id] of html.matchAll(/href="photos.html#photo-([^"]+)"/g))assert(PHOTO_CATALOG.some(p=>p.id===id));
-for(const file of ['architecture','memory-map','keepsake','notebook','study-cat'])await checkFile('css/'+file+'.css');
+for(const file of ['binding','chapters','collections','correspondence','diorama','notebook','study-cat'])await checkFile('css/'+file+'.css');
 console.log('Native links, dependencies and static excerpts OK.',seen.size,'paths.',ready.length,'published entries.');
