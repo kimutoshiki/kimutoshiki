@@ -19,9 +19,6 @@
 [data-light=night] .craft-tool:not(:hover,:focus-visible) .cutout {
   opacity:.88;
 }
-.craft-result {
-  position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
-}
 .desk-pencils {
   left:12%; top:33.5%; width:9.4%; height:15%;
   transform-origin:50% 100%;
@@ -31,30 +28,6 @@
   content:""; display:block; position:absolute; left:33%; top:67%; width:38%; height:34%;
   border-radius:6% 6% 2% 2%; box-shadow:inset -.4cqw 0 #d9817844,inset .25cqw 0 #ffebe240;
   background:linear-gradient(90deg,#ffc1bc99,#e8908bae),url(../images/materials/plaster.webp) 0 0 / 17cqw;
-}
-.desk-pad {
-  /* Rasterize the SVG at reading size and shrink it when closed. */
-  --rise:14.5cqw; --shrink:.3125;
-  --hang:translate(-50%,-50%) translate(-10.15cqw,var(--rise));
-  left:50%; top:calc(45.17cqw - var(--rise)); width:48%; aspect-ratio:360/232;
-  transform:var(--hang) rotate(-5deg) scale(var(--shrink));
-}
-.pad-art {
-  width:100%; height:auto; display:block; overflow:visible;
-  filter:drop-shadow(.08cqw .38cqw .22cqw #182e4850);
-}
-.pad-lead {
-  transform-origin:0 0; transform-box:view-box;
-  transform:translate(253px,183px) rotate(-48deg);
-  filter:drop-shadow(1px 3px 1px #412b1844);
-}
-.desk-pad.inked .pad-lead { transform:translate(156px,180px) rotate(-7deg); }
-#study-artwork .desk-pad.is-writing {
-  z-index:10; transform:translate(-50%,-50%) translate(0,0) rotate(-2deg) scale(1);
-}
-.desk-pad.is-writing .pad-art { filter:drop-shadow(.04cqw .54cqw .51cqw #142b4954); }
-@container (max-width: 600px) {
-  .desk-pad { --rise:16.5cqw; --shrink:.25; width:60%; }
 }
 /* A folded seedling on the bookshelf, a flight from the pad of sticky notes. */
 .desk-seed {
@@ -142,29 +115,15 @@
   #study-artwork [data-object=castle] { height:16.9%; }
   #study-artwork [data-object=bank] { top:35%; height:11.9%; min-height:24px; }
   #study-artwork [data-object=lamp] { height:22.9%; }
-  #study-artwork :is([data-object=blog],[data-object=contact],[data-object=pen]) {
+  #study-artwork :is([data-object=blog],[data-object=contact]) {
     top:47.2%; height:11%; min-height:24.5px;
   }
 }
 @container (max-width: 368px) {
   .pencil-case:has([aria-expanded=true]) { top:50%; }
-  .desk-pad { --shrink:.22; --rise:16.25cqw; top:27.8cqw; }
 }
 /* Let the ball catch a little light without changing the cat's lighting. */
 [data-light=night] #study-artwork .cat-paper { z-index:1; opacity:.87; }
-@media (hover:hover) and (pointer:fine) {
-  #study-artwork .craft-tool:not(.desk-pad):is(:hover,:focus-visible)::before {
-    content:attr(aria-label); position:absolute; inset:auto auto calc(100% + .65cqw) 50%;
-    translate:-50% 0; padding:.27rem .7rem; white-space:nowrap; pointer-events:none;
-    font:500 14px/1.55 var(--font); border-radius:10px; color:#263952;
-    background:#fffefa; border:1px solid #b6d8ea; box-shadow:0 2px 5px #3f597533;
-  }
-  #study-artwork .desk-seed:is(:hover,:focus-visible)::before { left:auto; right:-14%; translate:0; }
-  #study-artwork .desk-pencils:is(:hover,:focus-visible)::before { left:15%; translate:0; }
-  #study-artwork .drawer-pull[aria-expanded=true]::before,
-  #study-artwork .desk-pencils.tipped::before,
-  #study-artwork .desk-memo.launched::before { display:none; }
-}
 /* Adapted from Animate.css v4.1.1 (swing, headShake) and Magic.css
    (perspectiveUpReturn, spaceInUp). MIT notices at the end of this sheet. */
 @keyframes palette-swing {
@@ -214,14 +173,10 @@
   100% { opacity:0; transform:scale(.46) rotateY(180deg); }
 }
 @media(prefers-reduced-motion:no-preference) {
-  html:not([data-motion=off]) .desk-pad {
-    transition:transform .42s cubic-bezier(.24,.72,.21,1.06),z-index 0s .4s;
-  }
-  html:not([data-motion=off]) #study-artwork .desk-pad.is-writing { transition-delay:0s; }
-  html:not([data-motion=off]) .craft-tool:not(.desk-pad) .cutout {
+  html:not([data-motion=off]) .craft-tool .cutout {
     transition:transform .4s cubic-bezier(.17,.8,.3,1.35),opacity .25s ease,translate .32s ease;
   }
-  html:not([data-motion=off]) .desk-pencils.tipped .cutout { animation:pencil-rattle .94s ease-in-out; }
+  html:not([data-motion=off]) .desk-pencils[aria-expanded=true] .cutout { animation:pencil-rattle .94s ease-in-out; }
   html:not([data-motion=off]) .desk-memo.launched .memo-fold { animation:memo-flight 3.2s linear both; }
   html:not([data-motion=off]) .desk-memo.launched { z-index:6; }
   html:not([data-motion=off]) .desk-seed[aria-pressed=true] i { animation:cut-petal 1.35s ease-out both; }
@@ -240,7 +195,6 @@
   html:not([data-motion=off]) .color-pencil:is(:hover,:focus-visible) i { translate:0 -15%; }
   html:not([data-motion=off]) .drawer-pull:is(:hover,:focus-visible) .cutout { animation:palette-swing .76s both; }
   @media(hover:hover) {
-    html:not([data-motion=off]) .desk-pad:not(.is-writing):hover { transform:var(--hang) rotate(-9deg) scale(calc(var(--shrink) * 1.08)); }
     html:not([data-motion=off]) #study-artwork :is(.desk-seed,.desk-pencils,.desk-memo):hover .cutout { translate:0 -10%; }
   }
 }
@@ -291,3 +245,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
+#desk-colors [data-pencil=default] b {
+  display:block; width:60%; margin:auto; aspect-ratio:1; border-radius:50%;
+  background:conic-gradient(#ef9099,#ffe291,#85d8bd,#8ecbf1,#bc9be5,#ef9099);
+  box-shadow:inset 0 0 0 .14cqw #fff9,0 .13cqw .2cqw #42527338;
+}
+#desk-colors [aria-pressed=true] { box-shadow:inset 0 0 0 max(2px,.3cqw) var(--lead,#355675); }
+#desk-colors .color-pencil:focus-visible { z-index:1; }
+@container (max-width:390px) {
+  .pencil-case:has([aria-expanded=true]) { left:45%; width:49%; }
+}

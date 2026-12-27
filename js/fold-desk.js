@@ -4,7 +4,6 @@
 const pieces = {
   blog: [527, 518, 255, 50, 'M546 518H771L782 568H527V565Z'],
   contact: [818, 528, 194, 54, 'M819 528H988L1012 580L830 581Z'],
-  pen: [1095, 539, 133, 16, 'M1096 547L1107 540H1221Q1228 540 1226 554H1107L1096 549Z'],
   profile: [578, 257, 120, 259, 'M579 515V503L585 490H591V480H603V437H600V423L608 417H616V410H621V394H610L613 361L601 345L612 302L629 288L625 282V269L616 267V264L635 258L655 264V267L645 269V284L642 290L658 301L667 345L662 346L666 393H657V410H664V417H675L678 437H675V479H684L686 489H694L697 503L694 515Z'],
   research: [299, 302, 263, 218, 'M313 487V304L323 320L331 320L338 302L345 320H352L358 303L366 321L373 304L376 355V401L405 382H508L542 404V465Q559 466 558 486L562 487V502L544 520H378V499H300Q299 484 313 487Z'],
   castle: [743, 313, 234, 205, 'M747 517L744 487H805V469H814V428H793V423L819 410V403Q805 403 804 397L831 386V379Q818 378 818 372Q851 367 848 347Q834 347 830 342Q849 341 854 314L858 316L860 322H894L897 314L902 320Q906 341 923 342Q920 348 907 348V364L936 372Q935 378 925 379V387L949 397Q948 404 932 403V410L963 424L959 428H947V469L969 487L976 503V517Z'],
@@ -33,14 +32,6 @@ export function mountFolds() {
   layer.setAttribute('aria-hidden', 'true');
   art.insertBefore(layer, art.querySelector('.sunlight'));
 
-  const pen = document.createElement('button');
-  pen.className = 'desk-object';
-  pen.type = 'button';
-  pen.dataset.object = 'pen';
-  pen.setAttribute('aria-label', 'ペンでハートを描く');
-  pen.innerHTML = '<span>ハートを描く</span>';
-  art.querySelector('[data-object=contact]').after(pen);
-
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const still = () => quiet.matches || document.documentElement.dataset.motion === 'off';
   const folds = new Map();
@@ -52,7 +43,7 @@ export function mountFolds() {
     const [x, y, w, h] = pieces[name];
     const piece = document.createElement('div');
     piece.className = 'desk-fold df-' + name;
-    if (!['blog','contact','pen'].includes(name)) piece.classList.add('df-model');
+    if (!['blog','contact'].includes(name)) piece.classList.add('df-model');
     Object.assign(piece.style, {
       left: x/1536*100+'%', top: y/1024*100+'%',
       width: w/1536*100+'%', height: h/1024*100+'%'
@@ -65,8 +56,7 @@ export function mountFolds() {
         <i class="df-flap"></i>
         <i class="df-note">
           <svg viewBox="0 0 100 66" fill="none" stroke-linecap="round">
-            <path d="M13 41H87M13 50H72" stroke="#9dc5dc" stroke-width="2.4"/>
-            <path class="df-ink" d="M14 30Q37 36 56 19C69 7 47 4 50 21C37-1 27 20 49 29Q62 34 85 23" stroke="#e4718c" stroke-width="3"/>
+            <path d="M13 24H48M13 35H87M13 46H78" stroke="#9dc5dc" stroke-width="2.4"/>
           </svg>
         </i>
         <i class="df-pocket"></i>`);
@@ -78,27 +68,16 @@ export function mountFolds() {
     return piece;
   }
 
-  // A pen press demonstrates the letter without following the contact link.
-  // No pointer capture, navigation delays or changes to link activation.
-  let current, timer;
+  let current;
   function rest() {
-    clearTimeout(timer);
     current = null;
-    for (const piece of folds.values()) piece.classList.remove('df-up', 'df-writing');
+    for (const piece of folds.values()) piece.classList.remove('df-up');
   }
-  function lift(name, write = false) {
-    if (still() && !write) return;
+  function lift(name) {
+    if (still()) return;
     if (current !== name) rest();
     current = name;
-    const piece = getFold(name);
-    piece?.classList.add('df-up');
-    if (write) {
-      const envelope = getFold('contact');
-      envelope?.classList.add('df-up', 'df-writing');
-      piece?.classList.add('df-writing');
-      clearTimeout(timer);
-      timer = setTimeout(rest, 1850);
-    }
+    getFold(name)?.classList.add('df-up');
   }
   for (const name of Object.keys(pieces)) {
     const link = art.querySelector('[data-object=' + name + ']');
@@ -107,15 +86,13 @@ export function mountFolds() {
     link.addEventListener('pointerdown', () => lift(name));
     link.addEventListener('focus', () => { if (link.matches(':focus-visible')) lift(name); });
     const leave = () => {
-      if (current === name && !folds.get(name)?.classList.contains('df-writing')) rest();
+      if (current === name) rest();
     };
     link.addEventListener('pointerleave', leave);
     link.addEventListener('pointercancel', leave);
     link.addEventListener('blur', leave);
-    if (name !== 'pen') link.addEventListener('click', rest);
+    link.addEventListener('click', rest);
   }
-  pen.addEventListener('click', () => lift('pen', true));
-  pen.addEventListener('keydown', e => { if (e.key === 'Escape') rest(); });
   window.addEventListener('pagehide', rest);
   quiet.addEventListener('change', rest);
   new MutationObserver(rest).observe(document.documentElement, {attributes:true, attributeFilter:['data-motion']});

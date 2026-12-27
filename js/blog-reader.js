@@ -39,6 +39,7 @@
   function setOpen(post, open) {
     post.header.setAttribute('aria-expanded', String(open));
     post.content.hidden = !open;
+    post.item.classList.toggle('unfolded', open);
   }
 
   const posts = Array.from(document.querySelectorAll('.blog-item[id]'), item => {
@@ -47,7 +48,7 @@
     const title = item.querySelector('.blog-title').textContent.trim();
     const date = item.querySelector('.blog-date').textContent;
     const text = item.querySelector('.blog-content-inner').textContent.trim();
-    // Same eligibility as the desk notebook (js/notebook-articles.js).
+    // Titles with no published text are searchable but cannot expand.
     const pending = /^(本文は)?準備中[。.!！…\s]*$/.test(text);
     const ready = Boolean(title && text && !pending);
     const post = { item, header, content, ready, keywords: normalize([title, date, text].join(' ')) };
@@ -112,8 +113,11 @@
     if (!post) return;
     if (post.item.hidden) clearFilters();
     if (post.ready) setOpen(post, true);
-    post.header.focus({ preventScroll: true });
-    requestAnimationFrame(() => post.item.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    requestAnimationFrame(() => {
+      if ('#' + encodeURIComponent(post.item.id) !== location.hash) return;
+      post.header.focus({ preventScroll: true });
+      post.item.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
   }
 
   filters.forEach(button => button.addEventListener('click', () => {
@@ -127,5 +131,7 @@
   window.addEventListener('hashchange', openLinkedPost);
   tools.hidden = false;
   update();
-  openLinkedPost();
+  // Browsers can reset focus when they resolve the fragment after deferred scripts.
+  if (document.readyState === 'complete') openLinkedPost();
+  else window.addEventListener('pageshow', openLinkedPost, { once: true });
 })();

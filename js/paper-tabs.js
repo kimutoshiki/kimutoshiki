@@ -3,7 +3,7 @@
   const tabs = {
     profile: ['ランドセル', 'bag', 'books'],
     research: ['地球儀', 'globe', 'lens'],
-    blog: ['ノート', 'notebook', 'pencils'],
+    blog: ['色鉛筆', 'pencils', 'notes'],
     contact: ['折り紙の船', 'ship', 'tulip']
   };
   const heading = document.querySelector('#main .page-heading-inner');
@@ -14,7 +14,7 @@
     sticker.type = 'button';
     sticker.className = 'paper-tab';
     sticker.hidden = true;
-    sticker.setAttribute('aria-label', tab[0] + 'のシールをめくる');
+    sticker.setAttribute('aria-label', tab[0] + 'のシール');
     sticker.setAttribute('aria-pressed', 'false');
     for (const name of tab.slice(1)) {
       const cut = document.createElement('span');

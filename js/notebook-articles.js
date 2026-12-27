@@ -1,24 +1,49 @@
-// Article titles, dates and excerpts come from the same page visitors will read.
-// The front page and notebook share one request for the published entries.
-const articleCache=Symbol.for("kimutoshiki.study.notebookArticles");
-export function readNotebookArticles(){
+// Read the public index once. A date and a direct link are independent of
+// whether a post has enough text to print in the notebook.
+const articleCache=Symbol.for("kimutoshiki.blog.index");
+const pending=/^(本文は)?準備中[。.!！…\s]*$/;
+function readBlog(){
   if(!document[articleCache])document[articleCache]=fetch('blog.html',{credentials:'same-origin',cache:'no-cache'}).then(async response=>{
     if(!response.ok)throw new Error('Blog request failed');
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
-    const articles=[];
-    for(const item of doc.querySelectorAll('.blog-item[id]')){
-      const text=selector=>item.querySelector(selector)?.textContent.replace(/\s+/g,' ').trim()||'';
-      const title=text('.blog-title'),body=text('.blog-content-inner');
-      if(!title||!body||/^(本文は)?準備中[。.!！…\s]*$/.test(body))continue;
-      const chars=Array.from(body);
-      articles.push({title,date:text('.blog-date'),category:text('.cat-badge'),
-        excerpt:chars.slice(0,118).join('')+(chars.length>118?'…':''),
-        href:'blog.html#'+encodeURIComponent(item.id)});
-    }
-    if(!articles.length)throw new Error('No published articles');
-    return articles;
+    return Array.from(doc.querySelectorAll('.blog-item[id]'),item=>{
+      const text=selector=>item.querySelector(selector)?.textContent.trim()||'';
+      return {id:item.id,title:text('.blog-title'),date:text('.blog-date'),
+        category:text('.cat-badge'),body:text('.blog-content-inner')};
+    });
   }).catch(error=>{delete document[articleCache];throw error;});
   return document[articleCache];
+}
+
+export function latestArticles(posts){
+  const entries=[];
+  for(const {id,title,date,category,body} of posts){
+    const parts=/^(\d{4})[.\/-](\d{1,2})[.\/-](\d{1,2})$/.exec(date);
+    if(!id?.trim()||!parts||parts[1]==='0000')continue;
+    const dateTime=[parts[1],parts[2].padStart(2,'0'),parts[3].padStart(2,'0')].join('-');
+    const day=new Date(dateTime+'T00:00:00Z');
+    if(!Number.isFinite(day.getTime())||day.toISOString().slice(0,10)!==dateTime)continue;
+    const state=pending.test(body)?'準備中':!body&&title?'見出しのみ':'';
+    entries.push({title,date,dateTime,category,state,href:'blog.html#'+encodeURIComponent(id)});
+  }
+  // Equal dates keep their source order. An article ID is not a date.
+  return entries.sort((a,b)=>b.dateTime.localeCompare(a.dateTime)).slice(0,3);
+}
+
+export async function readLatestArticles(){
+  return latestArticles(await readBlog());
+}
+
+export async function readNotebookArticles(){
+  const articles=[];
+  for(const {id,title,date,category,body} of await readBlog()){
+    if(!title||!body||pending.test(body))continue;
+    const chars=Array.from(body.replace(/\s+/g,' '));
+    articles.push({title,date,category,excerpt:chars.slice(0,118).join('')+(chars.length>118?'…':''),
+      href:'blog.html#'+encodeURIComponent(id)});
+  }
+  if(!articles.length)throw new Error('No published articles');
+  return articles;
 }
 
 export function printNotebookEntries(atlas,posts,index,font){

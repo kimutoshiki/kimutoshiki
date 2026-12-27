@@ -2,7 +2,7 @@
 // Each hinge reuses the responsive image, including the exact stripe pattern.
 // The wall, rug and back are only exposed while the paper pieces are lifted.
 const paperBall = `
-  <button type="button" class="cat-ball-touch" aria-label="猫と紙のボールで遊ぶ"></button>
+  <button type="button" class="cat-ball-touch" aria-label="折り紙のボール"></button>
   <svg class="cat-paper" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="ball-shadow">
@@ -117,8 +117,7 @@ const puppet = `
   </svg>`;
 
 const detail = `
-  <button type="button" class="cat-touch" aria-label="書斎の猫をなでる"></button>
-  <span role="status" class="cat-news" aria-atomic="true"></span>
+  <button type="button" class="cat-touch" aria-label="猫"></button>
   <svg class="cat-detail" viewBox="180 630 530 394" aria-hidden="true" focusable="false">
     <defs>
       <clipPath id="study-cat-eyes">
@@ -178,7 +177,6 @@ export function mountCat(container) {
   container.innerHTML = paperBall + puppet + detail;
   const cat = container.querySelector('.cat-touch');
   const ball = container.querySelector('.cat-ball-touch');
-  const news = container.querySelector('.cat-news');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.documentElement;
   const listeners = new AbortController();
@@ -206,7 +204,6 @@ export function mountCat(container) {
     delete container.dataset.near;
     delete container.dataset.blink;
     delete container.dataset.gift;
-    news.textContent = '';
   }
   function blink(kind) {
     if (!active() || still() || container.dataset.blink) return;
@@ -241,10 +238,8 @@ export function mountCat(container) {
     settle();
     container.dataset.roll = '';
     move('roll', 2700);
-    news.textContent = still() ? '猫が紙のボールを見つけました。' : '猫が前足で紙のボールを転がし、目で追っています。';
     gift = setTimeout(() => {
       delete container.dataset.roll;
-      news.textContent = '';
       schedule();
     }, still() ? 1700 : 2700);
   }
@@ -254,8 +249,7 @@ export function mountCat(container) {
     if (!active() || still()) return;
     settle();
     move('plane', 3200);
-    news.textContent = '猫が付箋の紙飛行機に前足を伸ばしています。';
-    gift = setTimeout(() => { news.textContent = ''; schedule(); }, 3200);
+    gift = setTimeout(schedule, 3200);
   }, { signal });
   cat.addEventListener('click', event => {
     event.stopPropagation();
@@ -273,10 +267,8 @@ export function mountCat(container) {
       // Reset the shared hinges even if an ear twitch was nearly over.
       for (const animation of container.getAnimations({ subtree: true })) animation.currentTime = 0;
     }
-    news.textContent = (still() ? '猫をなでました。' : '猫が紙の蝶にじゃれています。') + '引き出しに' + (red ? 'さくら色' : 'ミント色') + 'の肉球のしおりが掛かっています。';
     gift = setTimeout(() => {
       delete container.dataset.gift;
-      news.textContent = '';
       schedule();
     }, 4800);
   }, { signal });

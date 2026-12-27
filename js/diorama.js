@@ -107,8 +107,7 @@ export function mountDiorama(){
   const lamp=art.querySelector('[data-object=lamp]');
   function hint(){
     const label=lamp.querySelector('span').textContent;
-    strings.title='提灯 · '+label;
-    strings.setAttribute('aria-label','提灯で書斎の光を'+label);
+    strings.setAttribute('aria-label','書斎の光、'+label);
   }
   hint();
   new MutationObserver(hint).observe(lamp,{subtree:true,childList:true});

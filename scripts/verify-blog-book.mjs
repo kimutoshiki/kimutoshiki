@@ -1,128 +1,84 @@
-// Verify the reading copy independently of the existing searchable archive.
+// Check both the static archive and its progressive enhancements.
 import assert from 'node:assert/strict';
 import { chromium } from '@playwright/test';
-import { mkdir } from 'node:fs/promises';
-import { join } from 'node:path';
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:4173';
-const folder = process.env.REVIEW_OUTPUT;
-if (folder) await mkdir(folder,{recursive:true});
 const browser = await chromium.launch({headless:true, executablePath:process.env.CHROMIUM_PATH});
 const errors = [];
 try {
-  for (const width of [1366,390,320,820,844,1024]) {
+  for (const width of [1366,390,320,820,844]) {
     const phone = width < 900;
     const height = width===844 ? 390 : phone ? 844 : 920;
     const page = await browser.newPage({viewport:{width,height},locale:'ja-JP',isMobile:phone,hasTouch:phone});
-    page.setDefaultTimeout(6800);
+    page.setDefaultTimeout(8000);
     page.on('pageerror',e=>errors.push(e.message));
     page.on('response',r=>{if (r.status()>=400) errors.push([r.url(),r.status()]);});
-    const shot = async name => {
-      if (folder) await page.screenshot({path:join(folder,name+'-'+width+'.png')});
-    };
-    await page.goto(base+'/blog.html',{waitUntil:'load'});
-    await page.waitForSelector('.journal-spread .leaf-copy');
-    await page.evaluate(()=>document.fonts.ready);
-    await page.waitForTimeout(550);
-    await shot('start');
-    const next = page.locator('.journal-controls [data-step="1"]');
-    const prev = page.locator('.journal-controls [data-step="-1"]');
-    const first = page.locator('.journal-spread .journal-page').first();
-    const stage = page.locator('.journal-stage');
-    const pin = first.locator('.leaf-ribbon');
-    const items = await page.locator('.blog-item:has(.blog-header[aria-expanded])').evaluateAll(list=>list.map(el=>[el.id,el.querySelector('.blog-content-inner').textContent.trim()]));
-    assert.equal(await page.locator('.journal-index option').count(),items.length+1);
-    assert.equal(await page.locator('.journal-spread [data-number]').count(),width > 800 ? 2 : 1);
-    await page.locator('.journal').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-    await shot('book');
-    if (width===390) {
-      const client = await page.context().newCDPSession(page);
-      const box = await stage.boundingBox();
-      const pt = i=>({x:box.x+box.width*i,y:box.y+box.height*.58});
-      for (const [type,x] of [['touchStart',.84],['touchMove',.6],['touchMove',.33],['touchEnd',0]])
-        await client.send('Input.dispatchTouchEvent',{type,touchPoints:x?[pt(x)]:[]});
-    } else await next.click();
-    await page.waitForSelector('.leaf-motion',{state:'attached'});
-    await page.waitForTimeout(110);
-    if (width===1366||width===390) await shot('turn');
-    await page.waitForSelector('.leaf-motion',{state:'detached'});
-    const n = Number(await first.getAttribute('data-number'));
-    assert.equal(n,width>800?2:1);
-    await stage.press('ArrowLeft');
-    assert.equal(await first.getAttribute('data-number'),'0');
-    await stage.press('ArrowRight');
-    await page.waitForSelector('.leaf-motion',{state:'detached'});
-    await pin.click();
-    assert.equal(await pin.getAttribute('aria-pressed'),'true');
-    const saved = await first.locator('p').textContent();
-    const labels = await page.evaluate(()=>[...document.querySelectorAll('.journal-index,[data-jump],[data-index],.journal-controls')].map(el=>el.getBoundingClientRect().toJSON()));
-    for (let i=0;i<labels.length;i++) for (let j=0;j<i;j++) {
-      const a=labels[i],b=labels[j];
-      if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1) errors.push([width,'controls overlap',i,j]);
-    }
-    await page.reload({waitUntil:'load'});
-    await page.waitForSelector('[data-jump]');
-    await page.evaluate(()=>document.fonts.ready);
-    await page.locator('[data-jump]').click();
-    assert.equal(await first.locator('p').textContent(),saved);
-    if(width===390){
-      await page.setViewportSize({width:900,height:740});
-      await page.waitForTimeout(350);
-      assert((await page.locator('.journal-spread').innerText()).includes(saved.slice(0,10)));
-      await page.setViewportSize({width,height});
-      await page.waitForTimeout(350);
-      assert.equal(await first.locator('p').textContent(),saved);
-      await page.locator('[data-jump]').click();
-      assert.equal(await first.locator('p').textContent(),saved);
-    }
-    await page.locator('.motion-switch').click();
-    await page.locator('.journal-index select').selectOption(items.at(-1)[0]);
-    assert.equal(await page.locator('.leaf-motion').count(),0);
-    await page.locator('.journal-index select').selectOption(items[0][0]);
-    assert.equal(await prev.getAttribute('aria-disabled'),'true');
-    const check = await page.evaluate(()=>{
-      const pages = [], overflow = [], texts = [];
-      const forward = document.querySelector('.journal-controls [data-step="1"]');
-      for (let i=0;i<500;i++) {
-        for(const leaf of document.querySelectorAll('.journal-spread [data-number]')){
-          const num=Number(leaf.dataset.number);
-          pages.push(num);
-          const copy = leaf.querySelector('.leaf-copy');
-          if (copy.scrollHeight>copy.clientHeight+2 || copy.scrollWidth>copy.clientWidth+1)
-            overflow.push([num,copy.scrollHeight-copy.clientHeight,copy.scrollWidth-copy.clientWidth]);
-          const motif = leaf.querySelector('.leaf-coda');
-          if (leaf.classList.contains('leaf-short')) {
-            const gap = motif.getBoundingClientRect().top - leaf.querySelector('p').getBoundingClientRect().bottom;
-            if (gap < 0 || !motif.dataset.paper) overflow.push([num,'sticker',gap]);
-          }
-          const link = leaf.querySelector('h3 a');
-          if (!link.parentElement.hidden) texts.push([link.hash.slice(1),'']);
-          texts.at(-1)[1]+=leaf.querySelector('p').textContent;
-        }
-        if (forward.getAttribute('aria-disabled')==='true') break;
-        forward.click();
-      }
-      return {pages,overflow,texts,extra:document.documentElement.scrollWidth-innerWidth};
+    await page.addInitScript(()=>{
+      Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copiedLink=text;}}});
     });
-    console.log(width,check.pages.length,'pages',check.texts.length,'entries',check.overflow.length,'overflow',JSON.stringify(check.overflow.slice(0,5)));
-    assert.deepEqual(check.texts,items);
-    assert(check.pages.every((n,i)=>n===i));
-    if(check.overflow.length||check.extra>1) errors.push([width,check.overflow.length,check.extra]);
-    await page.locator('[data-index]').click();
-    await page.check('#blog-written');
-    assert.equal(await page.locator('.blog-item:visible').count(),items.length);
-    await page.fill('#blog-search','2026');
-    await page.locator('.blog-header[role=button]:visible').first().click();
-    await page.locator('.read-in-book:visible').first().click();
-    assert.equal(await first.getAttribute('data-number'),'0');
-    await first.locator('h3 a').click();
-    await page.waitForURL('**/blog.html#'+items[0][0]);
-    await page.waitForSelector('#'+items[0][0]+' .blog-content:visible');
+    await page.goto(base+'/blog.html');
+    await page.waitForSelector('#blog-tools');
+    await page.evaluate(()=>document.fonts.ready);
+    assert.equal(await page.locator('.journal,.journal-stage,.journal-controls').count(),0);
+    const items = page.locator('.blog-item[id]');
+    const total = await items.count();
+    const ready = await items.locator('.blog-header[role=button]').count();
+    const pending = await items.locator('.blog-state').count();
+    assert(total >= 44 && ready >= 14);
+    assert.equal(ready + pending,total);
+    const visible = page.locator('.blog-item:visible');
+    await page.locator('#blog-written').check();
+    assert.equal(await visible.count(),ready);
+    await page.locator('[data-filter=activity]').click();
+    assert.equal(await page.locator('.blog-item:visible:not([data-category=activity])').count(),0);
+    await page.locator('#blog-search').fill('２０２６/０６/１５ リテラシー');
+    assert.equal(await visible.count(),1);
+    const post = page.locator('#post-20260615-8');
+    const header = post.locator('.blog-header');
+    const detail = post.locator('.blog-content');
+    assert(await header.locator('.toggle-icon').isVisible());
+    await header.click();
+    assert(await detail.isVisible());
+    assert(await detail.locator('.source-link').isVisible());
+    await header.press('Space');
+    assert(await detail.isHidden());
+    await post.locator('.blog-copy').click();
+    assert.equal(await page.evaluate(()=>window.copiedLink),base+'/blog.html#post-20260615-8');
+    await page.locator('#blog-search').fill('xxxxxx_nomatch');
+    assert(await page.locator('#blog-empty').isVisible());
+    await page.locator('#blog-reset').click();
+    assert.equal(await visible.count(),total);
+    await page.goto(base+'/blog.html#post-20260615-8');
+    await detail.waitFor({state:'visible'});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth===innerWidth));
+    const latest = await items.evaluateAll(list=>list.map(item=>({
+      id:item.id,date:item.querySelector('.blog-date').textContent.trim()
+    })).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(p=>'blog.html#'+p.id));
+    await page.goto(base+'/');
+    const links = page.locator('#recent-entries a');
+    await links.first().scrollIntoViewIfNeeded();
+    await page.waitForSelector('.current.in-view');
+    assert.deepEqual(await links.evaluateAll(list=>list.map(a=>a.getAttribute('href'))),latest);
+    await links.first().click();
+    await page.waitForURL(base+'/'+latest[0]);
+    await page.waitForSelector(latest[0].slice('blog.html'.length)+' .blog-header:focus');
+    console.log('PASS',width,ready,'published,',pending,'titles, search, disclosure, copy, latest links');
     await page.close();
   }
-  const raw = await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:750}});
-  await raw.goto(base+'/blog.html');
-  assert(await raw.locator('.blog-content-inner:visible').count()>0);
-  assert.equal(await raw.locator('.journal').count(),0);
+
+  // Move an old entry forward only inside this browser. Static fallback links cannot pass this check.
+  const page = await browser.newPage();
+  await page.route('**/blog.html',async route=>{
+    const response = await route.fetch();
+    await route.fulfill({response,body:(await response.text()).replace('2025.06.03','2099.01.01')});
+  });
+  await page.goto(base+'/');
+  await page.locator('#recent-entries').scrollIntoViewIfNeeded();
+  await page.waitForSelector('#recent-entries li:first-child [href="blog.html#post-20250603-44"]',{timeout:8000});
+  await page.close();
+  const plain = await browser.newPage({javaScriptEnabled:false});
+  await plain.goto(base+'/blog.html#post-20260615-8');
+  assert(await plain.locator('#post-20260615-8 .blog-content').isVisible());
+  await plain.close();
   assert.deepEqual(errors,[]);
-  console.log('PASS article text, paging, bookmarks, touch, keyboard, deep links, no-script');
+  console.log('PASS automatic date ordering, static reading and no browser errors');
 } finally { await browser.close(); }

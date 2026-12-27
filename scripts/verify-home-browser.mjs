@@ -37,6 +37,9 @@ async function screen(width,height,js=true) {
     await overflow();
     assert.equal(await page.locator('#home-menu a').count(),4);
     assert.equal(await page.locator('#recent-entries li a').count(),3);
+    for(const selector of ['a#book-open','a[data-object=blog]']){
+      assert.equal(await page.locator(selector).getAttribute('href'),'blog.html');
+    }
     assert(await page.locator('#study-image').evaluate(e=>e.naturalWidth>0));
     assert.equal(await page.locator('#world-canvas, #world-stand, [data-study-mode], [data-walk]').count(),0);
     if(width<=940){
@@ -54,7 +57,7 @@ async function screen(width,height,js=true) {
       return;
     }
     const initial=await page.evaluate(()=>performance.getEntriesByType('resource').map(e=>({name:e.name,bytes:e.encodedBodySize})));
-    assert(!initial.some(r=>r.name.includes('/outdoors/')||r.name.includes('/atlas/')||r.name.includes('notebook-render')));
+    assert(!initial.some(r=>r.name.includes('/outdoors/')||r.name.includes('/atlas/')));
     if(width===390){
       await page.waitForSelector('.flier.flying');
       await page.waitForFunction(()=>document.querySelector('.flier').getBoundingClientRect().x < innerWidth*.45);
@@ -95,8 +98,6 @@ async function screen(width,height,js=true) {
       assert.equal(await page.getAttribute('.scrap-left','aria-pressed'),'true');
       await tap('.scrap-left');
       assert.equal(await page.getAttribute('.scrap-left','aria-pressed'),'false');
-      await tap('[data-object=pen]');
-      await page.waitForSelector('.df-contact.df-writing .df-ink',{state:'attached'});
     }
     await tap('#season-open');
     for(const season of ['spring','summer','autumn','winter','auto']){
@@ -115,18 +116,6 @@ async function screen(width,height,js=true) {
     if(!system)await tap('#motion');
     await page.keyboard.press('Escape');
     await tap('[data-object=lamp]');
-    await tap(width===390?'[data-object=blog]':'#book-open');
-    await page.waitForSelector('.notebook-entry-list a');
-    await page.waitForSelector('.notebook-inspect .folio-cuts');
-    assert.match(await page.innerText('.notebook-counter'),/1–2/);
-    await page.keyboard.press('ArrowRight');
-    assert.match(await page.innerText('.notebook-counter'),/3–4/);
-    await page.getByRole('button',{name:'前のページ',exact:true}).click();
-    assert.match(await page.innerText('.notebook-counter'),/1–2/);
-    await page.keyboard.press('ArrowRight');
-    assert.match(await page.innerText('.notebook-counter'),/3–4/);
-    await page.keyboard.press('Escape');
-    await page.waitForSelector('.notebook-inspect',{state:'detached'});
     assert.equal(await page.locator('#memories,#architecture,.arch-card,.mm-sheet').count(),0);
     const expected={profile:'profile',research:'research',bank:'blog',contact:'contact'};
     assert.equal(await page.locator('[data-object=castle]').getAttribute('href'),'research.html#activities');
@@ -140,6 +129,11 @@ async function screen(width,height,js=true) {
     else await page.waitForSelector('.flier.flying');
     await overflow();
     assert.equal(await page.evaluate(()=>window.webglRequests),0);
+    // Activate both direct blog links across the touch and desktop runs.
+    await tap(width===390||width===1440?'[data-object=blog]':'#book-open');
+    await page.waitForURL(new URL('blog.html',base).href);
+    assert.equal(await page.innerText('h1'),'ブログ');
+    assert(await page.locator('#blog-posts .blog-item[id]').count()>0);
     console.log('PASS',width,height,initial.length+' requests',initial.reduce((n,r)=>n+r.bytes,0)+' bytes');
   }finally{await page.close();}
 }

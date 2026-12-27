@@ -1,3 +1,28 @@
+// The title is the disclosure control, leaving any source links independent.
+(() => {
+  document.querySelectorAll('.theme-card').forEach((card,i)=>{
+    const title=card.querySelector('.theme-title');
+    const detail=card.querySelector('.theme-desc');
+    if (!title || !detail) return;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='theme-toggle';
+    button.append(...title.childNodes);
+    title.append(button);
+    detail.id ||= 'theme-details-'+i;
+    detail.hidden=true;
+    button.setAttribute('aria-controls',detail.id);
+    button.setAttribute('aria-expanded','false');
+    card.addEventListener('click', event => {
+      if (!event.target.closest('button,a,.theme-desc') && !window.getSelection()?.toString()) button.click();
+    });
+    button.onclick=()=>{
+      detail.hidden=!detail.hidden;
+      button.setAttribute('aria-expanded',String(!detail.hidden));
+    };
+  });
+})();
+
 // The list on the page remains the single source of the larger reading sheets.
 (() => {
   const cards = [...document.querySelectorAll('#activities .activity-card')];
@@ -43,13 +68,14 @@
     open.type = 'button';
     open.className = 'practice-open';
     open.setAttribute('aria-haspopup', 'dialog');
-    open.setAttribute('aria-label', card.querySelector('h3').textContent + 'を大きく読む');
-    open.textContent = '大きく読む';
+    open.setAttribute('aria-label', card.querySelector('h3').textContent);
+    open.innerHTML = '<span aria-hidden="true">↗</span>';
     open.addEventListener('click', () => {
       turn(index);
       reader.showModal();
     });
     card.append(open);
+    card.classList.add('practice-ready');
   });
   close.addEventListener('click', () => reader.close());
   back.addEventListener('click', () => turn(current - 1, true));

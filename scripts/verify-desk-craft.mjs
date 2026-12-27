@@ -32,6 +32,39 @@ async function check(width) {
     }));
     assert.deepEqual(misses,[],'Covered controls at '+width+' '+JSON.stringify(misses));
   }
+  const cup='.desk-pencils', drawer='.drawer-pull';
+  const palette=()=>value('html','data-palette');
+  async function checkCase(open){
+    assert.equal(await page.locator('#desk-colors').isVisible(),open);
+    for(const control of [cup,drawer])assert.equal(await value(control,'aria-expanded'),String(open));
+  }
+  async function openCase(control,keyboard=false){
+    if(keyboard)await page.locator(control).press('Enter');
+    else await tap(control);
+    await checkCase(true);
+    const selected='#desk-colors .color-pencil[aria-pressed=true]';
+    assert.equal(await page.locator(selected).count(),1);
+    assert.equal(await value(selected,'data-pencil'),await palette()||'default');
+    if(keyboard)assert.equal(await page.locator(selected+':focus').count(),1);
+  }
+  async function selectColor(control,color,keyboard=false){
+    const pencil='.color-pencil[data-pencil="'+color+'"]';
+    if(keyboard)await page.locator(pencil).press('Enter');
+    else await tap(pencil);
+    await checkCase(false);
+    assert.equal(await page.locator(control+':focus').count(),1);
+    assert.equal(await palette(),color==='default'?null:color);
+    if(reduce)assert.equal(await page.locator('#study-artwork.fresh-color').count(),0);
+  }
+  async function noTooltips(){
+    // Destination labels on links are intentional. Toys have no visible text.
+    const visible=await page.locator('#study-artwork [title], #study-artwork [role=tooltip], button.desk-object span').evaluateAll(nodes=>
+      nodes.filter(n=>n.title||n.textContent.trim()&&n.checkVisibility({opacityProperty:true,visibilityProperty:true}))
+        .map(n=>n.title||n.textContent.trim()));
+    assert.deepEqual(visible,[],'Unexpected desk hint at '+width);
+    assert.equal(await page.locator('.desk-pad,[data-object=pen],.notebook-inspect').count(),0);
+    assert.equal(await page.locator('.craft-tool').evaluateAll(nodes=>nodes.some(n=>getComputedStyle(n,'::before').content.includes('配色'))),false);
+  }
   try {
     await page.addInitScript(()=>sessionStorage.setItem('kimutoshiki.paper-flight','1'));
     await page.goto(base,{waitUntil:'networkidle'});
@@ -39,7 +72,17 @@ async function check(width) {
     await page.evaluate(()=>document.fonts.ready);
     assert(await page.evaluate(()=>['Hachi Maru Pop','Klee One'].every(f=>[...document.fonts].some(font=>font.family.includes(f)&&font.status==='loaded'))));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-    await hitTargets('.craft-tool,.desk-object,.cat-touch,.cat-ball-touch,.desk-tools button,.flier');
+    await hitTargets('.craft-tool,.desk-object,.cat-touch,.cat-ball-touch,.desk-tools button,#book-open,.flier');
+    if(!touch){
+      await page.locator('[data-object=contact]').hover();
+      await page.waitForSelector('.df-contact.df-up',{state:'attached'});
+      await noTooltips();
+      await page.keyboard.press('Tab');
+      await page.locator('[data-object=blog]').focus();
+      await page.waitForSelector('[data-object=blog]:focus-visible');
+      await page.waitForSelector('.df-blog.df-up',{state:'attached'});
+      await noTooltips();
+    }
     await tap('.cat-ball-touch');
     await page.waitForSelector('#study-cat[data-roll]',{state:'attached'});
     if(!reduce){
@@ -62,46 +105,48 @@ async function check(width) {
     } else {
       assert.equal(await page.locator('.desk-memo.folded').count(),1);
     }
-    await tap('.drawer-pull');
+    assert.equal(await palette(),null);
+    assert.deepEqual(await page.locator('#desk-colors .color-pencil').evaluateAll(nodes=>
+      nodes.map(n=>n.dataset.pencil).sort()),['blue','default','green','red','violet']);
+    await openCase(drawer);
     await page.waitForTimeout(680);
-    assert.equal(await value('.drawer-pull','aria-expanded'),'true');
-    await hitTargets('.color-pencil,.drawer-pull,.desk-tools button');
+    await hitTargets('.color-pencil,.drawer-pull,.desk-tools button,#book-open');
+    await noTooltips();
     await shot('case');
-    await tap('.color-pencil:nth-child(3)');
-    await page.waitForSelector('.desk-pad.is-writing');
-    assert.equal(await value('.drawer-pull','aria-expanded'),'false');
-    assert.equal(await page.locator('.pad-ink path').first().evaluate(n=>getComputedStyle(n).stroke),'rgb(35, 119, 101)');
-    assert.match(await page.locator('.craft-result').textContent(),/^(こんにちは|おはよう|こんばんは)$/);
-    if(reduce){
-      assert.equal(await page.locator('.desk-pad').evaluate(n=>n.getAnimations({subtree:true}).length),0);
-    } else {
-      await page.waitForTimeout(930);
-      const a=await page.locator('.pad-lead').evaluate(n=>getComputedStyle(n).transform);
-      await page.waitForTimeout(240);
-      assert.notEqual(a,await page.locator('.pad-lead').evaluate(n=>getComputedStyle(n).transform));
-      await shot('writing');
-      await page.waitForFunction(()=>document.querySelector('.pad-lead').getAnimations().length===0);
-      await shot('greeting');
+    await selectColor(drawer,'blue');
+    await openCase(cup);
+    await selectColor(cup,'red');
+    for(const control of [cup,drawer]){
+      await openCase(control,true);
+      await page.keyboard.press('Escape');
+      await checkCase(false);
+      assert.equal(await page.locator(control+':focus').count(),1);
+      assert.equal(await palette(),'red');
     }
-    await page.waitForSelector('.desk-pad.is-writing',{state:'detached'});
-    await tap('.desk-pencils');
-    assert.equal(await page.locator('.craft-result').textContent(),'ありがとう');
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.desk-pad.is-writing').count(),0);
-    await page.locator('.desk-pad').press('Enter');
-    assert.equal(await page.locator('.craft-result').textContent(),'またね！');
-    await page.keyboard.press('Escape');
-    await page.locator('.drawer-pull').press('Enter');
-    await page.keyboard.press('Tab');
-    assert.equal(await page.locator('.color-pencil:focus').count(),1);
-    await page.keyboard.press('Escape');
-    assert.equal(await page.locator('.drawer-pull:focus').count(),1);
-    assert.equal(await page.locator('#desk-colors').isVisible(),false);
+    await openCase(cup,true);
+    await selectColor(cup,'green',true);
+    await openCase(drawer);
+    await selectColor(drawer,'violet');
     await tap('.desk-seed');
     assert.equal(await value('.desk-seed','aria-pressed'),'false');
-    assert.equal(await page.locator('.pad-ink').evaluate(n=>n.getAnimations({subtree:true}).length),0);
+    if(width===1440){
+      // Use the same browser storage while going directly to every page.
+      for(const file of ['profile.html','research.html','blog.html','contact.html','index.html']){
+        await page.goto(new URL(file,base).href);
+        assert.equal(await palette(),'violet',file);
+      }
+      await page.reload();
+      assert.equal(await palette(),'violet');
+      await page.waitForSelector('.theatre.opened');
+    }
+    await openCase(drawer,true);
+    await selectColor(drawer,'default',true);
+    if(width===1440){
+      await page.reload();
+      assert.equal(await palette(),null,'Original colors after reload');
+    }
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
-    console.log('PASS',width,reduce?'reduced':'motion','desk, writing, cat, colors, touch targets and keyboard');
+    console.log('PASS',width,reduce?'reduced':'motion','desk, cat, colors, touch targets and keyboard');
   }finally{ await page.close(); }
 }
 try {

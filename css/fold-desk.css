@@ -18,20 +18,11 @@
   transform-origin: left center;
   transition: transform .34s cubic-bezier(.2,.75,.26,1), filter .32s;
 }
-#study-artwork [data-object=pen] {
-  left: 69.3%;
-  top: 52%;
-  height: 4.7%;
-  width: 12.8%;
-  cursor: pointer;
-}
-#study-artwork [data-object=pen] span { bottom: calc(100% + 5.9cqw); }
 #study-artwork [data-object=contact] span { bottom: calc(100% + 5.45cqw); }
 #study-artwork [data-object=blog] span { bottom: calc(100% + 3.1cqw); }
 #study-artwork :is([data-object=profile],[data-object=research],[data-object=castle],[data-object=bank]) span {
   bottom: calc(100% + 1.7cqw);
 }
-#study-artwork [data-object=pen]:focus-visible { outline: 2px solid #355675; }
 
 /* A hinged lilac cover and three independently fanned leaves. */
 .df-blog > i {
@@ -91,35 +82,6 @@
   transition-delay: .13s;
 }
 .df-contact.df-up .df-note svg { transform: scaleY(.94); }
-.df-contact.df-writing .df-ink { animation: df-trace .66s .49s ease-in-out both; }
-@keyframes df-trace {
-  from { stroke-dasharray: 170; stroke-dashoffset: 170; }
-  to { stroke-dasharray: 170; stroke-dashoffset: 0; }
-}
-
-/* The pen lifts from its shallow tray, then follows the handwritten loop. */
-.df-pen::before {
-  content: "";
-  position: absolute;
-  inset: -2% -1% 0 -1%;
-  border-radius: 10% 5% 2% 8%;
-  background: linear-gradient(#d68080,#ffb4ad 47%,#f09f9d);
-}
-.df-pen.df-up canvas {
-  transform: translate(-3%,-86%) rotate(-12deg);
-  filter: drop-shadow(.2cqw .54cqw .2cqw #42587862);
-}
-.df-pen.df-writing { z-index: 1; }
-.df-pen.df-writing canvas { animation: df-sign 1.65s ease-in-out; }
-@keyframes df-sign {
-  0%,100% { transform: translate(-3%,-86%) rotate(-12deg); }
-  28% { transform: translate(-170%,-474%) rotate(-27deg); }
-  43% { transform: translate(-137%,-524%) rotate(-28deg); }
-  50% { transform: translate(-145%,-568%) rotate(-33deg); }
-  57% { transform: translate(-155%,-528%) rotate(-28deg); }
-  71% { transform: translate(-104%,-510%) rotate(-20deg); }
-}
-
 /* A small upward pivot keeps the cut-out buildings seated on their bases. */
 .df-model canvas { transform-origin: 50% 100%; }
 .df-model.df-up canvas {

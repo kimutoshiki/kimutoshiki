@@ -30,13 +30,6 @@
   outline-offset: -2px;
   box-shadow: 0 0 0 2px #4c2c18;
 }
-#study-cat .cat-news {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
 #study-cat .cat-detail {
   position: absolute;
   left: 11.71875%;
