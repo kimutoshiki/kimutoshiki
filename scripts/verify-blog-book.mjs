@@ -55,8 +55,9 @@ try {
     })).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(p=>'blog.html#'+p.id));
     await page.goto(base+'/');
     const links = page.locator('#recent-entries a');
-    await links.first().scrollIntoViewIfNeeded();
-    await page.waitForSelector('.current.in-view');
+    await page.locator('#recent-entries').scrollIntoViewIfNeeded();
+    await page.waitForFunction(expected=>[...document.querySelectorAll('#recent-entries a')]
+      .every((link,i)=>link.getAttribute('href')===expected[i]),latest);
     assert.deepEqual(await links.evaluateAll(list=>list.map(a=>a.getAttribute('href'))),latest);
     await links.first().click();
     await page.waitForURL(base+'/'+latest[0]);
@@ -77,7 +78,7 @@ try {
   await page.close();
   const plain = await browser.newPage({javaScriptEnabled:false});
   await plain.goto(base+'/blog.html#post-20260615-8');
-  assert(await plain.locator('#post-20260615-8 .blog-content').isVisible());
+  assert(await plain.locator('.blog-item').filter({hasText:'生成AIリテラシー認定機構'}).first().locator('.blog-content').isVisible());
   await plain.close();
   assert.deepEqual(errors,[]);
   console.log('PASS automatic date ordering, static reading and no browser errors');

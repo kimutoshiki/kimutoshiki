@@ -6,7 +6,12 @@ function readBlog(){
   if(!document[articleCache])document[articleCache]=fetch('blog.html',{credentials:'same-origin',cache:'no-cache'}).then(async response=>{
     if(!response.ok)throw new Error('Blog request failed');
     const doc=new DOMParser().parseFromString(await response.text(),'text/html');
-    return Array.from(doc.querySelectorAll('.blog-item[id]'),item=>{
+    let items=doc.querySelectorAll('.blog-posts > .blog-item');
+    if(doc.querySelector('.blog-posts > .blog-item:not([id])')){
+      const {identifyArticles}=await import('./blog-ids.js?v=editor1');
+      items=identifyArticles(doc);
+    }
+    return Array.from(items,item=>{
       const text=selector=>item.querySelector(selector)?.textContent.trim()||'';
       return {id:item.id,title:text('.blog-title'),date:text('.blog-date'),
         category:text('.cat-badge'),body:text('.blog-content-inner')};

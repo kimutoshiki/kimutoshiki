@@ -3,7 +3,7 @@ import {mountDiorama} from './diorama.js?v=paper3';
 import {mountCat} from './study-cat.js?v=paper3';
 import {mountCraft} from './desk-craft.js?v=paper3';
 import {mountFolds} from './fold-desk.js?v=paper3';
-import {readLatestArticles} from './notebook-articles.js?v=latest1';
+import {readLatestArticles} from './notebook-articles.js?v=editor1';
 
 const mobile=document.querySelector('.nav-mobile');
 document.addEventListener('click',e=>{

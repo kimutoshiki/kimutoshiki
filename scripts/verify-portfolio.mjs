@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import {readFile,access} from 'node:fs/promises';
 import {latestArticles} from '../js/notebook-articles.js';
+import {articleIds} from '../js/blog-ids.js';
+import {blogLayout} from '../js/blog-layout.js';
 const base=new URL('../',import.meta.url);
 const text=file=>readFile(new URL(file,base),'utf8');
 const html=await text('index.html');
 const blog=await text('blog.html');
+const exported=blog.includes('src="js/main.js"');
 const links=['profile','research','blog','contact'].map(k=>k+'.html');
 const nav=html.match(/<nav\b[^>]*id="home-menu"[^>]*>([\s\S]+?)<\/nav>/)[1];
 assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),links);
@@ -26,7 +29,7 @@ async function checkFile(path){
   }
 }
 for(const file of ['index.html',...links]){
-  const page=await text(file);
+  const page=file==='blog.html' && exported ? blogLayout : await text(file);
   assert.doesNotMatch(page,/href="(?:\.\/)?photos\.html|写真帖|写真一覧/);
   assert.match(page,/js\/palette\.js/);
   assert.doesNotMatch(page,/js\/blog-book|css\/blog-book|詳しく読む|ハートを描く/);
@@ -46,7 +49,7 @@ await checkFile('fonts/OFL-ZenMaruGothic.txt');
 const current=html.split('id="recent-entries"')[1].split('</ul>')[0];
 // Compare the complete no-script list, in order, with the public blog.
 const posts=Array.from(blog.matchAll(/<article\b[^>]*class="blog-item"[^>]*>[\s\S]*?<\/article>/g),([article])=>({
-  id:article.match(/\bid="([^"]+)"/)[1],
+  id:article.match(/^<article\b[^>]*\bid="([^"]+)"/)?.[1],
   date:article.match(/class="blog-date">([^<]*)</)[1].trim(),
   category:article.match(/class="cat-badge[^"]*">([^<]*)</)[1].trim(),
   title:article.match(/class="blog-title">([^<]*)</)[1].trim(),
@@ -60,8 +63,17 @@ const fallback=Array.from(current.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g),([,ro
   title:row.match(/<strong[^>]*>([^<]*)</)[1].trim(),
   state:row.match(/class="entry-state">([^<]*)</)?.[1].trim()||''
 }));
-assert.equal(fallback.length,Math.min(3,posts.length));
-assert.deepEqual(fallback,latestArticles(posts),'Refresh #recent-entries from blog.html');
+if (exported) {
+  // The remote editor cannot write new fallback cards into index.html.
+  const ids=articleIds(posts);
+  assert.equal(new Set(ids).size,posts.length);
+  assert.match(blog,/href="css\/blog\.css"/);
+  for(const file of ['js/main.js','css/common.css','css/blog.css']) await checkFile(file);
+} else {
+  assert.equal(fallback.length,Math.min(3,posts.length));
+  assert.deepEqual(fallback,latestArticles(posts),'Refresh #recent-entries from blog.html');
+  assert.equal(blog.replace(/<article class="blog-item"[\s\S]*<\/article>/,'<!-- editor-articles -->').trim(),blogLayout.trim());
+}
 
 // Titles and bodies do not determine recency. Invalid dates cannot displace
 // real entries, and equal days preserve the order chosen by the author.

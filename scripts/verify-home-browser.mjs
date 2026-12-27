@@ -132,6 +132,7 @@ async function screen(width,height,js=true) {
     // Activate both direct blog links across the touch and desktop runs.
     await tap(width===390||width===1440?'[data-object=blog]':'#book-open');
     await page.waitForURL(new URL('blog.html',base).href);
+    await page.waitForSelector('#blog-tools');
     assert.equal(await page.innerText('h1'),'ブログ');
     assert(await page.locator('#blog-posts .blog-item[id]').count()>0);
     console.log('PASS',width,height,initial.length+' requests',initial.reduce((n,r)=>n+r.bytes,0)+' bytes');

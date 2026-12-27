@@ -1,277 +1,36 @@
-/* =========================================================
-   blog.html — Pop Diplomacy
-   ========================================================= */
+/* The same sheets, in the same order, as js/blog-layout.js. */
+@import url("./site-fonts.css?v=20261118");
+@import url("./campus.css?v=20260905-landmarks");
+@import url("./study-pages.css?v=20261106-craft1");
+@import url("./material-finish.css?v=20261106-craft1");
+@import url("./reading.css?v=20261118");
+@import url("./blog-reader.css?v=20261225");
+@import url("./binding.css?v=20261225-f2");
+@import url("./collections.css?v=20261225-f1");
+@import url("./astral-chapters.css?v=pastel1");
+@import url("./star-library.css?v=fold1");
+@import url("./paper-tabs.css?v=craft1");
+@import url("./classroom.css?v=craft1");
+@import url("./hand-lettering.css?v=desk2");
+@import url("./paper-details.css?v=paper3");
 
-/* ===== HERO (他ページと同じサイズ) ===== */
-.blog-hero {
-    background-image: url('../images/kyukeisha.jpg');
-    background-size: cover;
-    background-position: center;
+/* An editor export must also be readable when scripts are disabled or late. */
+body:not(.study-detail) .blog-container { max-width:66rem; margin:auto; padding:1rem; opacity:1; transform:none; }
+body:not(.study-detail) :is(.filter-container,.menu-toggle,.toggle-icon,.hero-overlay) { display:none; }
+body:not(.study-detail) .site-header { position:static; height:auto; }
+body:not(.study-detail) .header-inner { display:block; padding:.9rem 1rem; height:auto; }
+body:not(.study-detail) #navigation {
+  display:block; position:static; visibility:visible; opacity:1; transform:none;
+  height:auto; width:auto; pointer-events:auto; padding:0;
 }
-.blog-hero::before {
-    background-image: url('../images/kyukeisha.jpg');
-    background-size: cover;
-    background-position: center;
-}
-
-/* ===== コンテナ ===== */
-.blog-container {
-    max-width: 920px;
-    margin: 0 auto;
-}
-.blog-hero + .page-content,
-.blog-hero ~ .page-content {
-    padding-top: 56px;
-    padding-bottom: 64px;
-}
-
-/* ===== フィルター ===== */
-.filter-container {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 48px;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 14px 18px;
-    background: var(--paper);
-    border: 2.5px solid var(--navy);
-    border-radius: var(--radius-pill);
-    box-shadow: 6px 6px 0 var(--navy);
-    width: fit-content;
-    margin-left: auto;
-    margin-right: auto;
-}
-.filter-btn {
-    padding: 10px 24px;
-    border: 2.5px solid var(--navy);
-    background: var(--paper);
-    color: var(--navy);
-    border-radius: var(--radius-pill);
-    box-shadow: 3px 3px 0 var(--navy);
-    font-family: "BIZ UDPGothic", "Kiwi Maru", sans-serif;
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: transform var(--dur-base) var(--ease-bounce),
-                box-shadow var(--dur-base),
-                background var(--dur-base);
-}
-.filter-btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 5px 5px 0 var(--pop-pink);
-    background: var(--pop-yellow);
-}
-.filter-btn.active {
-    background: var(--navy);
-    color: var(--cream);
-    box-shadow: 3px 3px 0 var(--pop-pink);
-}
-.filter-btn.active:hover {
-    background: var(--navy);
-    color: var(--cream);
-    box-shadow: 5px 5px 0 var(--pop-pink);
-}
-
-/* ===== カテゴリバッジ ===== */
-.cat-badge {
-    display: inline-block;
-    font-family: "Fredoka", "BIZ UDPGothic", sans-serif;
-    font-size: 0.78rem;
-    font-weight: 400;
-    padding: 6px 14px;
-    border: 2.5px solid var(--navy);
-    border-radius: var(--radius-pill);
-    color: var(--navy);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-    box-shadow: 2px 2px 0 var(--navy);
-}
-.cat-notice   { background: var(--pop-blue); }
-.cat-activity { background: var(--pop-yellow); }
-.cat-thought  { background: var(--pop-mint); }
-
-/* ===== 記事リスト ===== */
-.blog-posts {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-}
-
-/* ===== 記事カード ===== */
-.blog-item {
-    background: var(--paper);
-    border: 2.5px solid var(--navy);
-    border-radius: var(--radius-lg);
-    box-shadow: 6px 6px 0 var(--navy);
-    overflow: hidden;
-    transition: transform var(--dur-base) var(--ease-bounce),
-                box-shadow var(--dur-base);
-}
-.blog-item:nth-child(4n+1) { background: #FFF6FA; }
-.blog-item:nth-child(4n+2) { background: #F2FBFF; }
-.blog-item:nth-child(4n+3) { background: #FFFCEB; }
-.blog-item:nth-child(4n+4) { background: #F2FBF6; }
-
-.blog-item:hover {
-    transform: translate(-4px, -4px);
-    box-shadow: 11px 11px 0 var(--pop-pink);
-}
-
-/* ===== 記事ヘッダー ===== */
-.blog-header {
-    padding: 24px 32px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    transition: background var(--dur-fast) var(--ease-out),
-                box-shadow var(--dur-base);
-}
-.blog-header:hover {
-    background: rgba(255, 216, 61, 0.22);
-}
-.blog-header.active {
-    box-shadow: inset 6px 0 0 var(--pop-pink);
-    background: rgba(255, 92, 138, 0.08);
-}
-
-.blog-title-area { flex: 1; min-width: 0; }
-.blog-meta {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-}
-.blog-date {
-    font-family: "Fredoka", sans-serif;
-    color: var(--navy);
-    font-weight: 700;
-    font-size: 0.95rem;
-    letter-spacing: 0.04em;
-}
-.blog-title {
-    font-family: "Kiwi Maru", "Zen Maru Gothic", sans-serif;
-    font-size: 1.4rem;
-    font-weight: 500;
-    color: var(--ink);
-    line-height: 1.65;
-    margin: 0;
-}
-
-/* ===== 開閉アイコン ===== */
-.toggle-icon {
-    width: 40px; height: 40px;
-    border: 2.5px solid var(--navy);
-    border-radius: 50%;
-    background: var(--pop-yellow);
-    box-shadow: 3px 3px 0 var(--navy);
-    position: relative;
-    flex-shrink: 0;
-    transition: transform var(--dur-base) var(--ease-bounce),
-                background var(--dur-base);
-}
-.toggle-icon::before,
-.toggle-icon::after {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    background: var(--navy);
-    transform: translate(-50%, -50%);
-    transition: width var(--dur-base) var(--ease-out),
-                height var(--dur-base) var(--ease-out),
-                transform var(--dur-base) var(--ease-out),
-                background-color var(--dur-base) var(--ease-out);
-    border-radius: 2px;
-}
-.toggle-icon::before { width: 15px; height: 2.5px; }
-.toggle-icon::after  { width: 2.5px; height: 15px; }
-
-.blog-header:hover .toggle-icon {
-    transform: rotate(90deg) scale(1.05);
-    background: var(--pop-mint);
-}
-.blog-header.active .toggle-icon {
-    background: var(--pop-pink);
-    transform: rotate(135deg);
-    box-shadow: 3px 3px 0 var(--navy);
-}
-.blog-header.active .toggle-icon::before,
-.blog-header.active .toggle-icon::after {
-    background: var(--cream);
-}
-
-/* ===== アコーディオン内容 ===== */
-.blog-content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.5s var(--ease-io);
-}
-.blog-content.active {
-    max-height: 2400px;
-}
-.blog-content-inner {
-    margin: 0 24px 24px;
-    padding: 28px 32px;
-    background: #FFFCEB;
-    border: 2px dashed var(--navy);
-    border-radius: var(--radius-md);
-    color: var(--ink-2);
-    line-height: 2.05;
-    font-size: 1rem;
-    white-space: pre-line;
-    font-family: inherit;
-}
-
-/* ===== 空記事プレースホルダ ===== */
-.blog-content-inner:empty::before {
-    content: '（準備中）';
-    color: var(--ink-3);
-    font-style: italic;
-    font-size: 0.9rem;
-}
-
-/* ===== レスポンシブ ===== */
-@media (max-width: 860px) {
-    .filter-container {
-        padding: 10px 14px;
-        gap: 6px;
-        box-shadow: 4px 4px 0 var(--navy);
-    }
-    .filter-btn {
-        padding: 7px 14px;
-        font-size: 0.78rem;
-        box-shadow: 2px 2px 0 var(--navy);
-    }
-    .filter-btn:hover {
-        box-shadow: 4px 4px 0 var(--pop-pink);
-    }
-
-    .blog-item:hover {
-        transform: translate(-3px, -3px);
-        box-shadow: 8px 8px 0 var(--pop-pink);
-    }
-
-    .blog-header {
-        padding: 20px 18px;
-        gap: 12px;
-        align-items: flex-start;
-    }
-    .blog-title { font-size: 1.1rem; }
-    .blog-meta { gap: 10px; }
-
-    .toggle-icon {
-        width: 36px; height: 36px;
-        margin-top: 2px;
-    }
-    .toggle-icon::before { width: 13px; }
-    .toggle-icon::after  { height: 13px; }
-
-    .blog-content-inner {
-        margin: 0 16px 16px;
-        padding: 20px 22px;
-        font-size: 0.95rem;
-    }
-}
+body:not(.study-detail) #navigation ul { display:flex; flex-flow:row wrap; gap:.5rem 1rem; padding:0; }
+body:not(.study-detail) #navigation a { font-size:1rem; padding:.3rem 0; }
+body:not(.study-detail) .blog-hero { padding:2rem 1rem; min-height:0; height:auto; background:#e6f5ff; }
+body:not(.study-detail) .blog-intro > * { opacity:1; color:#315678; transform:none; }
+body:not(.study-detail) .blog-posts { display:grid; gap:1rem; }
+body:not(.study-detail) .blog-item { padding:1rem; border-radius:.4rem; background:#e7f8f2; overflow-wrap:anywhere; }
+body:not(.study-detail) .blog-item[data-category=thought] { background:#f1edff; }
+body:not(.study-detail) .blog-item[data-category=notice] { background:#fff4d8; }
+body:not(.study-detail) .blog-header { padding:.4rem 0; }
+body:not(.study-detail) .blog-content { display:block; max-height:none; height:auto; opacity:1; }
+body:not(.study-detail) .blog-content-inner { padding:.4rem 0; white-space:pre-line; }
